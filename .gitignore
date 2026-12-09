@@ -4,3 +4,5 @@ state/*.token
 data/raw/
 __pycache__/
 .pytest_cache/
+.claude/*.local.md
+.claude/settings.local.json
