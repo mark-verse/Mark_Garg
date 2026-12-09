@@ -1,0 +1,5 @@
+MODE: PAPER
+AUTO_PUSH: false
+capital_inr: null   # NEEDS HUMAN DECISION
+broker: null        # NEEDS HUMAN DECISION
+max_orders_per_sec: 2

@@ -1,0 +1,1 @@
+trade_id,date,mode,strategy,underlying,instruments,side,qty,lots,entry_time,entry_price,exit_time,exit_price,gross_pnl,charges,net_pnl,R_multiple,regime,plan_followed,notes

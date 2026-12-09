@@ -1,0 +1,6 @@
+.env
+*.token
+state/*.token
+data/raw/
+__pycache__/
+.pytest_cache/
