@@ -1,4 +1,11 @@
-# Unverified placeholders from PROMPT.md; refresh from broker charges page.
+# UNVERIFIED: STT from PROMPT.md; other rates are from memory of NSE/SEBI schedules
+# (Oct 2024 revision). Refresh from the broker's charges page before any backtest is trusted.
 stt_futures_sell_pct: 0.05
 stt_options_sell_pct: 0.15
+exch_futures_pct: 0.00173
+exch_options_pct: 0.03503
+sebi_per_crore: 10
+stamp_futures_buy_pct: 0.002
+stamp_options_buy_pct: 0.003
+brokerage_per_order: 20
 gst_pct: 18
