@@ -1,10 +1,11 @@
 # PROGRESS
-Status (EOD 2026-12-16): today net PnL ₹0 (no trades) · cumulative ₹0 · drawdown 0% · open RCAs 0 · first task tomorrow: verify config/costs.yaml, check the 29 failed bhavcopy dates in fetch_log.csv are all holidays (download finished: 510 days ok, 2024-11-21→2026-12-15), then design S1 width sensitivity on 50/150 and a bid/ask-aware fill model. Iteration-2 commit is local only (push 403); today's later edits are uncommitted per human instruction.
+Status (EOD 2026-12-16): today net PnL ₹0 (no trades) · cumulative ₹0 · drawdown 0% · open RCAs 1 (RCA-20261218-01, S1 rejected) · first task tomorrow: verify config/costs.yaml, check the 29 failed bhavcopy dates in fetch_log.csv are all holidays (download finished: 510 days ok, 2024-11-21→2026-12-15), then design S1 width sensitivity on 50/150 and a bid/ask-aware fill model. Iteration-2 commit is local only (push 403); today's later edits are uncommitted per human instruction.
 
 | iter | IST | phase | OOS PF | expectancy | maxDD | net PnL | open RCAs |
 |---|---|---|---|---|---|---|---|
 | 1 | 19:22 | shutdown-window scaffold | n/a | n/a | n/a | 0 | 0 |
-| 2 | 2026-12-16 19:08 | review: data + backtest engine + S1 trial 1 (IS only) | OOS n/a; IS PF 3.00 (58 tr) | IS ₹121/tr | IS 0.49% | 0 | 0 |
+| 2 | 2026-12-16 19:08 | review: data + backtest engine + S1 IS trials | IS PF 3.00 (58 tr) | IS ₹121/tr | IS ₹2,445 | 0 | 0 |
+| 3 | 2026-12-18 20:15 | RCA + fix attempts on S1 | **OOS PF 0.45 (49 tr); best variant V2 PF 0.39 (10 tr)** | OOS −₹338/tr | OOS ₹22,143 | 0 | 1 |
 
 ## Iteration 1
 Repo was empty; created layout and placeholder files. No code, no tests (pytest not run — none exist), no backtests, no data.
@@ -17,6 +18,11 @@ Repo was empty; created layout and placeholder files. No code, no tests (pytest 
 - Robustness trials 2–7 (IS): otm −20% → PF 0.77, net −₹5,023 (FAIL); otm +20% → PF 2.34; 2× costs → PF 2.05 (pass); 10% slippage → PF 0.93 (FAIL); width 80/120 → no trades (NIFTY strikes are 50 apart). S1 fails robustness and stays RESEARCH.
 - NOT COMMITTED: human asked to leave the commit; iteration-2 commit (code) exists locally but push failed with GitHub 403 after environment switch.
 - Next: verify costs, get bid/ask or intraday data to model real fills; consider other structures. Previously planned: run S1 in-sample trials only (log each in TRIALS.md), then ±20% sensitivity, 2× costs, Monte Carlo; OOS once, at the end.
+
+## Iteration 3 (2026-12-18, human-directed after-hours work): RCA + fix attempt on S1
+- Result: **S1 FAILED out-of-sample** (2026, 49 trades, net −₹16,569, PF 0.45, maxDD ₹22,143). IS was +₹7,024 (PF 3.00) — small-sample luck. Four fixes tried (stop, edge filter, both, width 50); none validated. Details: rca/RCA-20261218-01.md, backtests/TRIALS.md, backtests/results/compare_*_20261218.txt.
+- S1 set to REJECTED, disabled in config. Open RCAs: 1 (RCA-20261218-01, OPEN, no verified fix).
+- Needs: capital figure (₹5L is my assumption; all 49 OOS trades exceed the 1% per-trade risk rule at that capital), verified costs, intraday + bid/ask + IV data, and a new strategy idea.
 
 ## NEEDS HUMAN DECISION
 - Verify config/costs.yaml against your broker's charges page.

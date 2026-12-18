@@ -1,17 +1,27 @@
 """EOD backtester for a defined-risk NIFTY bull-put credit spread, expiry to expiry.
 
-Rules (deliberately simple, parameters logged per trial in backtests/TRIALS.md):
+Baseline rules (V0):
 - Entry: at the CLOSE of the first trading day after an expiry, on the next weekly expiry.
 - Short put: highest strike <= underlying * (1 - otm_pct). Long put: short - width.
 - Fill: close price -/+ slippage_pct of premium (sell lower, buy higher). EOD data has no bid/ask.
 - Exit: hold to expiry; settle at intrinsic vs the expiry-day underlying close (proxy for
-  the official settlement price; recorded as an approximation).
+  the official settlement price).
 - Costs: src.backtest.costs on both legs at entry; STT on exercised ITM intrinsic at expiry.
-Signals use only data dated on or before the entry day (no look-ahead).
+
+Optional rules added after RCA-20261218-01 (all default OFF so V0 is reproducible):
+- min_edge_ratio (theta): enter only if credit_after_slippage >= theta * fair value of the
+  spread under trailing realised vol (Black-76, zero drift). Uses closes up to the PRIOR day
+  only. If vol history is insufficient the trade is skipped (never guessed).
+- spot_stop: exit at the close of any day where the underlying closes <= short strike, buying
+  back the spread at that day's close marks (+/- slippage). Required by PROMPT.md §6 (every
+  position needs an exit rule).
+Signals use only data dated before the entry day (vol) / on the decision day (marks).
 """
 from __future__ import annotations
 from collections import defaultdict
+from datetime import date
 from src.backtest.costs import charges
+from src.backtest.fairvalue import put_spread_fair, realised_vol
 
 
 def _chain(rows, day, expiry):
@@ -20,13 +30,18 @@ def _chain(rows, day, expiry):
 
 
 def run(rows_by_day: dict[str, list[dict]], otm_pct: float, width: float, slippage_pct: float,
-        rates: dict, min_oi: float = 0.0) -> list[dict]:
+        rates: dict, min_oi: float = 0.0, *, min_edge_ratio: float | None = None,
+        vol_lookback: int = 20, spot_stop: bool = False,
+        entry_start: str | None = None, entry_end: str | None = None):
     days = sorted(rows_by_day)
+    spot_by_day = {d: rows_by_day[d][0]["UndrlygPric"] for d in days if rows_by_day[d]}
     trades, skipped = [], defaultdict(int)
     expiries = sorted({r["XpryDt"] for d in days for r in rows_by_day[d] if r["FinInstrmTp"] == "IDO"})
     for i, day in enumerate(days):
         if i == 0 or days[i - 1] not in expiries:
             continue  # enter only the day after an expiry
+        if (entry_start and day < entry_start) or (entry_end and day > entry_end):
+            continue
         rows = rows_by_day[day]
         nxt = [e for e in expiries if e > day]
         if not nxt:
@@ -49,15 +64,47 @@ def run(rows_by_day: dict[str, list[dict]], otm_pct: float, width: float, slippa
         credit = s_px - l_px
         if credit <= 0:
             skipped["no_credit"] += 1; continue
-        exp_rows = [r for r in rows_by_day[exp] if r["FinInstrmTp"] == "IDO" and r["XpryDt"] == exp]
-        settle = exp_rows[0]["UndrlygPric"]
-        iv_s = max(ks - settle, 0.0); iv_l = max(kl - settle, 0.0)
-        gross = (credit - (iv_s - iv_l)) * lot
-        cost = charges("sell", "option", s_px, lot, rates)["total"] + charges("buy", "option", l_px, lot, rates)["total"]
-        cost += iv_l * lot * rates["stt_options_sell_pct"] / 100  # STT on exercised long leg intrinsic
+        fair = edge = None
+        if min_edge_ratio is not None:
+            hist = [spot_by_day[d] for d in days[:i]]  # closes strictly before entry day
+            sig = realised_vol(hist, vol_lookback)
+            if sig is None:
+                skipped["insufficient_vol_history"] += 1; continue
+            T = (date.fromisoformat(exp) - date.fromisoformat(day)).days / 365.0
+            fair = put_spread_fair(spot, ks, kl, sig, T)
+            edge = credit / fair if fair > 0 else float("inf")
+            if edge < min_edge_ratio:
+                skipped["edge_below_theta"] += 1; continue
+        entry_cost = (charges("sell", "option", s_px, lot, rates)["total"]
+                      + charges("buy", "option", l_px, lot, rates)["total"])
+        exit_day, reason = exp, "expiry"
+        if spot_stop:
+            for d2 in days[i + 1:]:
+                if d2 >= exp:
+                    break
+                if spot_by_day[d2] <= ks:
+                    c2 = _chain(rows_by_day[d2], d2, exp)
+                    if ks in c2 and kl in c2:
+                        exit_day, reason = d2, "spot_stop"
+                        buy_s = c2[ks]["ClsPric"] * (1 + slippage_pct)
+                        sell_l = c2[kl]["ClsPric"] * (1 - slippage_pct)
+                        break
+                    skipped["stop_marks_missing"] += 1
+        if reason == "spot_stop":
+            gross = (credit - (buy_s - sell_l)) * lot
+            cost = entry_cost + charges("buy", "option", buy_s, lot, rates)["total"] \
+                + charges("sell", "option", sell_l, lot, rates)["total"]
+            settle = spot_by_day[exit_day]
+        else:
+            exp_rows = [r for r in rows_by_day[exp] if r["FinInstrmTp"] == "IDO" and r["XpryDt"] == exp]
+            settle = exp_rows[0]["UndrlygPric"]
+            iv_s = max(ks - settle, 0.0); iv_l = max(kl - settle, 0.0)
+            gross = (credit - (iv_s - iv_l)) * lot
+            cost = entry_cost + iv_l * lot * rates["stt_options_sell_pct"] / 100  # STT on exercised long leg
         max_loss = (width - credit) * lot
         net = gross - cost
-        trades.append(dict(entry=day, expiry=exp, spot=spot, short=ks, long=kl, lot=lot,
-                           credit=credit, settle=settle, gross=gross, charges=cost, net=net,
-                           max_loss=max_loss, R=net / max_loss if max_loss > 0 else None))
+        trades.append(dict(entry=day, expiry=exp, exit=exit_day, reason=reason, spot=spot, short=ks,
+                           long=kl, lot=lot, credit=credit, fair=fair, edge=edge, settle=settle,
+                           gross=gross, charges=cost, net=net, max_loss=max_loss,
+                           R=net / max_loss if max_loss > 0 else None))
     return trades, dict(skipped)

@@ -34,3 +34,31 @@ def test_max_loss_when_through_both_strikes():
 def test_slippage_reduces_credit():
     a, _ = run(data(25200), 0.02, 100, 0.0, R); b, _ = run(data(25200), 0.02, 100, 0.05, R)
     assert b[0]["credit"] < a[0]["credit"]
+
+
+def _stop_data(spot_mid):
+    d = data(25200)
+    d["2026-01-08"] = [row("2026-01-08", "2026-01-13", 24500, 90, spot_mid), row("2026-01-08", "2026-01-13", 24400, 60, spot_mid)]
+    return d
+
+
+def test_spot_stop_exits_when_close_at_or_below_short_strike():
+    t, _ = run(_stop_data(24490), 0.02, 100, 0.0, R, spot_stop=True)
+    assert t[0]["reason"] == "spot_stop" and t[0]["exit"] == "2026-01-08"
+    assert t[0]["gross"] == pytest.approx((15 - 30) * 65)   # buy back spread at 30, credit was 15
+
+
+def test_spot_stop_not_triggered_when_above_short_strike():
+    t, _ = run(_stop_data(24600), 0.02, 100, 0.0, R, spot_stop=True)
+    assert t[0]["reason"] == "expiry"
+
+
+def test_edge_filter_skips_when_vol_history_missing():
+    t, sk = run(data(25200), 0.02, 100, 0.0, R, min_edge_ratio=1.0)
+    assert t == [] and sk["insufficient_vol_history"] == 1
+
+
+def test_defaults_reproduce_baseline():
+    a, _ = run(data(25200), 0.02, 100, 0.05, R)
+    b, _ = run(data(25200), 0.02, 100, 0.05, R, min_edge_ratio=None, spot_stop=False)
+    assert a == b

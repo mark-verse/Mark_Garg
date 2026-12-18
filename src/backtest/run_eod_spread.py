@@ -26,16 +26,20 @@ if __name__ == "__main__":
     a.add_argument("--otm", type=float, required=True); a.add_argument("--width", type=float, required=True)
     a.add_argument("--slip", type=float, default=0.05); a.add_argument("--capital", type=float, required=True)
     a.add_argument("--start"); a.add_argument("--end"); a.add_argument("--cost-mult", type=float, default=1.0)
+    a.add_argument("--edge", type=float, default=None, help="min credit/fair-value ratio (theta)")
+    a.add_argument("--lookback", type=int, default=20); a.add_argument("--stop", action="store_true")
+    a.add_argument("--entry-start"); a.add_argument("--entry-end"); a.add_argument("--tag", default="")
     x = a.parse_args()
     rates = yaml.safe_load(open("config/costs.yaml"))
     if x.cost_mult != 1.0:
         rates = {k: (v * x.cost_mult if isinstance(v, (int, float)) else v) for k, v in rates.items()}
         rates["gst_pct"] = rates["gst_pct"] / x.cost_mult  # GST rate itself is not a cost to stress
     data = load(start=x.start, end=x.end)
-    trades, skipped = run(data, x.otm, x.width, x.slip, rates)
+    trades, skipped = run(data, x.otm, x.width, x.slip, rates, min_edge_ratio=x.edge, vol_lookback=x.lookback,
+                          spot_stop=x.stop, entry_start=x.entry_start, entry_end=x.entry_end)
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     pathlib.Path("backtests/results").mkdir(parents=True, exist_ok=True)
-    out = f"backtests/results/eod_spread_{stamp}.csv"
+    out = f"backtests/results/eod_spread_{x.tag or stamp}.csv"
     if trades:
         with open(out, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(trades[0])); w.writeheader(); w.writerows(trades)
