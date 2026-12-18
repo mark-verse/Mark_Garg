@@ -62,3 +62,13 @@ def test_defaults_reproduce_baseline():
     a, _ = run(data(25200), 0.02, 100, 0.05, R)
     b, _ = run(data(25200), 0.02, 100, 0.05, R, min_edge_ratio=None, spot_stop=False)
     assert a == b
+
+
+def test_phantom_expiry_is_ignored_and_gate_unknown_means_no_trade():
+    d = data(25200)
+    # a far-dated contract listed under an old calendar leaves a date on which nothing ever expires
+    d["2026-01-06"].append(row("2026-01-06", "2026-01-08", 24500, 30, 25000))
+    t, _ = run(d, 0.02, 100, 0.0, R)
+    assert len(t) == 1 and t[0]["expiry"] == "2026-01-13"
+    t2, sk = run(d, 0.02, 100, 0.0, R, entry_gate={})
+    assert t2 == [] and sk["gate_closed_or_unknown"] == 1

@@ -32,16 +32,23 @@ def _chain(rows, day, expiry):
 def run(rows_by_day: dict[str, list[dict]], otm_pct: float, width: float, slippage_pct: float,
         rates: dict, min_oi: float = 0.0, *, min_edge_ratio: float | None = None,
         vol_lookback: int = 20, spot_stop: bool = False,
-        entry_start: str | None = None, entry_end: str | None = None):
+        entry_start: str | None = None, entry_end: str | None = None,
+        entry_gate: dict[str, bool] | None = None):
     days = sorted(rows_by_day)
     spot_by_day = {d: rows_by_day[d][0]["UndrlygPric"] for d in days if rows_by_day[d]}
     trades, skipped = [], defaultdict(int)
-    expiries = sorted({r["XpryDt"] for d in days for r in rows_by_day[d] if r["FinInstrmTp"] == "IDO"})
+    # An expiry is real only if that contract traded ON its expiry date. Far-dated contracts listed
+    # under an older expiry calendar were later re-dated by NSE and leave phantom dates (e.g. 2026-03-26)
+    # in the rows; counting them made results depend on how much history was loaded (RCA-04).
+    expiries = sorted({r["XpryDt"] for d in days for r in rows_by_day[d]
+                       if r["FinInstrmTp"] == "IDO" and r["XpryDt"] == r["TradDt"]})
     for i, day in enumerate(days):
         if i == 0 or days[i - 1] not in expiries:
             continue  # enter only the day after an expiry
         if (entry_start and day < entry_start) or (entry_end and day > entry_end):
             continue
+        if entry_gate is not None and not entry_gate.get(day, False):
+            skipped["gate_closed_or_unknown"] += 1; continue  # unknown gate => no trade, never guessed
         rows = rows_by_day[day]
         nxt = [e for e in expiries if e > day]
         if not nxt:
