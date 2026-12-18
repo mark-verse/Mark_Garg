@@ -100,3 +100,37 @@ IS skips/data failures: skip_size_below_1_lot 1,391 (candidates whose one lot ri
 OOS: skip_size_below_1_lot 1,807; 8% drawdown halt hit 2026-06-05. NIFTY-only/indices-only are positive on 7/9 trades (sign flipped vs IS −1,465/−5,787): far below the 100-trade gate, treated as noise.
 **Gate outcome: NO VALIDATED STRATEGY.** M0 fails ≥100 trades (39 IS/52 OOS), PF≥1.3 (0.03/0.08), drawdown ≤10% only because the 8% halt stops trading, and does not beat the random control (OOS M0 −83,986 vs random median −82,830, range −87,269…−78,759; IS M0 −81,306 vs median −83,880, range −95,273…−80,453). Cross-sectional 'best underlying' ranking by premium richness adds no demonstrable value.
 S2 configs tried: 7 variants + 10 random seeds ×2 windows + 10 IS sensitivities.
+
+## S3 PRE-REGISTRATION (futures signal research) — written BEFORE any S3 run (human: "find the best strategy to make profit")
+Why: S1/S2 root cause = option-spread edge ≈ 0 before friction while friction (slippage, 4 fills/spread) is large (RCA-20261218-02). Futures have far lower friction (≈0.05% STT sell side + ~1–3 bps spread), so test directional/relative-value signals on liquid futures instead.
+Data: NSE official F&O bhavcopy futures rows (STF/IDF), 2024-11-21→2026-12-18 (data/raw/fo_fut, fetch log shows holidays).
+Stage 1 (signal research, no position caps): each day t rank the top-60 futures by trailing 20-day traded value; long top 6 / short bottom 6 by signal; decision at close t, ENTER at close t+1 (lag 1), hold H days, exit at close, same contract, never into the last 3 days before expiry. Costs: real src/backtest/costs.py charges + 3 bps slippage per side (stress: 2× costs and 6 bps; lag 0).
+Signals (7 cross-sectional + 1 time-series; sign and holding period fixed now): REV1 −ret1d H=3; REV5 −ret5d H=5; MOM20 ret(t−20..t−1) H=10; MOM60 ret(t−60..t−5) H=20; OIPRICE ret5d with sign by dOI5d (OI-confirmed moves continue, OI-unconfirmed fade) H=5; BASIS −z(annualised basis) H=5; LOWVOL −vol20 H=20; TS-NIFTY long NIFTY if close>50d SMA else flat.
+IS decisions 2025-03-03→2025-12-31; OOS decisions 2026-01-01→2026-12-18, run ONCE. 8 hypotheses ⇒ multiple-testing risk: gates fixed now:
+(1) IS net mean > 0 with t ≥ 2.0 AND random-rank permutation p ≤ 0.05 (200 shuffles); (2) OOS net mean > 0 and t ≥ 1.0; (3) still > 0 at 2× costs in IS and OOS; (4) positive at lag 0 and lag 1; (5) avg over start offsets > 0. Fail → NOT VALIDATED. Expected false positives under the null with 7 tests at t≥2 ≈ 0.3 — a pass would still need paper-trading confirmation (≥20 days, §7).
+Disclosures: 2026 results of S1/S2 already seen (OOS not information-free); IS is only ~10 months (H=20 signals have ~10 periods ⇒ very low power); legs with >12% 1-day underlying moves are dropped; stage-2 constraints (≤3 positions, 1% risk, stops, margin) not yet applied.
+
+## S3 RESULTS (backtests/results/xs_is_20261218.txt, xs_oos_20261218.txt; reproduce: python -m src.research.run_xs --window is --perm 200 / --window oos). Top-60 liquid futures, long 6 / short 6, 3 bps slippage per side + real charges.
+### In-sample (decisions 2025-03-03→2025-12-31)
+| signal | n | net bps/period | gross bps | t | hit | Sharpe | avg-offset net bps | 2x cost net bps | lag0 net bps | perm p | dropped legs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| REV1 (-ret1d), H=3 | 68 | -9.1 | +3.3 | -0.84 | 41% | -0.93 | -13.7 | -21.4 | -31.1 | 0.338 | 2 |
+| REV5 (-ret5d), H=5 | 40 | -0.9 | +11.5 | -0.05 | 52% | -0.06 | -9.5 | -13.3 | -12.2 | 0.224 | 4 |
+| MOM20 (ret t-20..t-1), H=10 | 20 | +4.5 | +17.0 | +0.09 | 60% | +0.11 | -0.9 | -8.0 | +39.6 | 0.289 | 6 |
+| MOM60 (ret t-60..t-5), H=20 | 10 | -71.1 | -58.7 | -0.72 | 30% | -0.81 | -70.7 | -83.5 | -127.3 | 0.806 | 4 |
+| OIPRICE (ret5d, sign by dOI5d), H=5 | 40 | -24.6 | -12.2 | -1.51 | 48% | -1.70 | -14.8 | -37.0 | -18.7 | 0.821 | 6 |
+| BASIS (-z annualised basis), H=5 | 40 | -31.1 | -18.7 | -1.77 | 35% | -1.99 | -32.2 | -43.4 | -27.9 | 0.891 | 4 |
+| LOWVOL (-vol20), H=20 | 10 | -93.1 | -80.6 | -1.67 | 30% | -1.87 | -129.8 | -105.5 | -123.2 | 0.905 | 6 |
+TS-NIFTY trend (long NIFTY index if close>50d SMA, else flat; NIFTY index returns as futures proxy): {'n': 206, 'flips': 13, 'mean_bps_day': 2.8858, 't': 0.7095, 'ann_ret': 0.0594, 'buyhold': 0.1664, 'sharpe': 0.7848}
+### Out-of-sample (decisions 2026-01-01→2026-12-18; run once)
+| signal | n | net bps/period | gross bps | t | hit | Sharpe | avg-offset net bps | 2x cost net bps | lag0 net bps | perm p | dropped legs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| REV1 (-ret1d), H=3 | 78 | -20.8 | -8.5 | -1.58 | 38% | -1.64 | -15.0 | -33.1 | -19.3 |  | 3 |
+| REV5 (-ret5d), H=5 | 47 | -69.0 | -56.7 | -2.90 | 32% | -3.00 | -44.7 | -81.3 | -55.1 |  | 2 |
+| MOM20 (ret t-20..t-1), H=10 | 23 | +20.9 | +33.3 | +0.48 | 61% | +0.50 | -2.6 | +8.6 | +2.3 |  | 3 |
+| MOM60 (ret t-60..t-5), H=20 | 11 | +91.8 | +104.2 | +0.95 | 73% | +1.02 | +78.3 | +79.4 | +91.8 |  | 2 |
+| OIPRICE (ret5d, sign by dOI5d), H=5 | 47 | +5.3 | +17.6 | +0.29 | 40% | +0.30 | -5.0 | -7.1 | -0.6 |  | 2 |
+| BASIS (-z annualised basis), H=5 | 47 | +1.4 | +13.7 | +0.07 | 49% | +0.07 | -6.5 | -10.9 | -8.5 |  | 1 |
+| LOWVOL (-vol20), H=20 | 11 | -49.7 | -37.6 | -0.61 | 45% | -0.65 | -65.7 | -61.9 | -28.7 |  | 1 |
+TS-NIFTY trend (long NIFTY index if close>50d SMA, else flat; NIFTY index returns as futures proxy): {'n': 237, 'flips': 24, 'mean_bps_day': -1.165, 't': -0.3356, 'ann_ret': -0.0276, 'buyhold': -0.0155, 'sharpe': -0.346}
+**Gate outcome: NO VALIDATED SIGNAL.** In-sample, no signal has net mean > 0 with t ≥ 2 and permutation p ≤ 0.05 (best: MOM20 +4.5 bps, t 0.09, p 0.29). OOS: only MOM20/MOM60/OIPRICE/BASIS are positive, none with t ≥ 1 except MOM60 (t 0.95 on 11 periods, and −71 bps in-sample: sign flips); REV5 is significantly NEGATIVE OOS (t −2.90) while ≈0 in-sample ⇒ the sign of short-term effects is unstable across regimes. TS-NIFTY trend: IS +5.9% vs buy&hold +16.6%; OOS −2.8% vs buy&hold −1.6%. Per the pre-registered rule nothing is promoted and nothing is re-signed or re-tuned after seeing OOS (flipping REV5 would be fitting to OOS). Gross edge per period is 3–17 bps vs round-trip friction ≈13 bps (IS).

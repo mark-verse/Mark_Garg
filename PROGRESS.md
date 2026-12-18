@@ -5,6 +5,7 @@ Status (EOD 2026-12-16): today net PnL ₹0 (no trades) · cumulative ₹0 · dr
 |---|---|---|---|---|---|---|---|
 | 1 | 19:22 | shutdown-window scaffold | n/a | n/a | n/a | 0 | 0 |
 | 2 | 2026-12-16 19:08 | review: data + backtest engine + S1 IS trials | IS PF 3.00 (58 tr) | IS ₹121/tr | IS ₹2,445 | 0 | 0 |
+| 5 | 2026-12-19 | futures signal research S3 | **no signal passes; OOS signs flip** | best IS +4.5 bps/period (t 0.09) | – | 0 | 3 |
 | 4 | 2026-12-18 20:50 | all-NSE ranked spread (S2) | **OOS PF 0.08 (52 tr), = random** | OOS −₹1,615/tr | OOS ₹85,006 (halted) | 0 | 2 |
 | 3 | 2026-12-18 20:15 | RCA + fix attempts on S1 | **OOS PF 0.45 (49 tr); best-PF variant V3 PF 0.47 (10 tr, still a loss)** | OOS −₹338/tr | OOS ₹22,143 | 0 | 1 |
 
@@ -30,6 +31,12 @@ Repo was empty; created layout and placeholder files. No code, no tests (pytest 
 - Result: **S2 FAILED IS and OOS.** OOS 52 trades, −₹83,986, PF 0.08 — same as random picks (median −₹82,830). No gross edge even at zero friction (IS diagnostic). Ranking adds nothing demonstrable. Details: rca/RCA-20261218-02.md, backtests/TRIALS.md.
 - Open RCAs: 2 (S1, S2). Both strategies rejected; no strategy in PAPER.
 - Caveats: capital ₹10L and 10% slippage are assumptions; EOD data has no bid/ask; no ban list/earnings calendar.
+
+## Iteration 5 (2026-12-18/19, human-directed): root cause across S1–S3 + futures signal research (S3)
+- Built: `src/data/fetch_fut.py` (all-underlying futures bhavcopy, 513 days), `src/research/xs_futures.py` + `run_xs.py` (8 pre-registered signals, permutation test, 2× cost / lag 0 / offset checks). 35 tests pass.
+- Result: **no signal validated** (IS best +4.5 bps/period t 0.09; OOS signs flip; REV5 t −2.9 OOS). TS-NIFTY trend lags buy&hold. RCA: rca/RCA-20261218-03.md (root causes: no gross edge, friction ≥ edge, regime instability/low power, EOD data too coarse).
+- Open RCAs: 3 (S1, S2, S3-general). Nothing in PAPER, nothing LIVE.
+- NEEDS: intraday + bid/ask + IV + events data, or a decision to run PAPER forward tests; capital; real broker costs.
 
 ## NEEDS HUMAN DECISION
 - Verify config/costs.yaml against your broker's charges page.
