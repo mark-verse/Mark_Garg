@@ -5,7 +5,7 @@ Status (EOD 2026-12-16): today net PnL ₹0 (no trades) · cumulative ₹0 · dr
 |---|---|---|---|---|---|---|---|
 | 1 | 19:22 | shutdown-window scaffold | n/a | n/a | n/a | 0 | 0 |
 | 2 | 2026-12-16 19:08 | review: data + backtest engine + S1 IS trials | IS PF 3.00 (58 tr) | IS ₹121/tr | IS ₹2,445 | 0 | 0 |
-| 3 | 2026-12-18 20:15 | RCA + fix attempts on S1 | **OOS PF 0.45 (49 tr); best variant V2 PF 0.39 (10 tr)** | OOS −₹338/tr | OOS ₹22,143 | 0 | 1 |
+| 3 | 2026-12-18 20:15 | RCA + fix attempts on S1 | **OOS PF 0.45 (49 tr); best-PF variant V3 PF 0.47 (10 tr, still a loss)** | OOS −₹338/tr | OOS ₹22,143 | 0 | 1 |
 
 ## Iteration 1
 Repo was empty; created layout and placeholder files. No code, no tests (pytest not run — none exist), no backtests, no data.
