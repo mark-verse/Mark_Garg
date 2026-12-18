@@ -52,3 +52,51 @@ OOS (entries 2026-01-01→, expiry ≤ 2026-12-18; run ONCE; 49 baseline trades,
 V2 vs V0 per trade (OOS): 10 kept (−3,893); 39 removed (net −12,676): 34 winners, 5 losers (2026-02-25 −5,276; 03-18 −6,189; 03-25 −6,113; 05-06 −6,219; 01-07 −22). Remaining loser 2026-09-23 −6,422.
 **Selection outcome (per the pre-registered rule): NO FIX VALIDATED.** S1 fails OOS (PF 0.45, 6 losers of 49, five ≈ full max loss on 2.4–4.2% falls in 4 trading days); no variant has positive OOS expectancy; V2 cuts total loss only by trading ~5× less (per-trade expectancy −389 vs −338, i.e. not better).
 Trials counted so far for S1: 7 earlier + variants V0e,V1,V2,V3,V4 (5) + 4 V2 sensitivities + 8 V0e/V2 stress runs = 24 distinct configs (V0 = earlier trial 1).
+
+## S2 PRE-REGISTRATION 2026-12-18 ~20:25 IST (human request: not NIFTY-only; pick the best underlying each day). Written BEFORE any S2 backtest was run.
+Strategy S2 = cross-sectional EOD defined-risk credit spread over ALL NSE F&O underlyings (stock + index options from the official bhavcopy; src/backtest/multi_spread.py).
+Daily: for every underlying with options expiring 10–40 calendar days ahead, build a put spread (short ≈1.0σ, long ≈1.5σ below spot, σ = trailing 20-day realised vol, scaled by √(DTE/365)) and the mirrored call spread; score = market credit (after 10% slippage) ÷ Black-76 fair value at that realised vol ("how rich is the premium vs realised risk"). Open the top-ranked candidates (≤3 open positions, one per underlying), lots sized so max loss ≤ 1% of capital (skip if even 1 lot is larger), hold 5 trading days then exit at the close (always before expiry; stock options are physically settled), halts per §6 (daily 2%, weekly 4%, 8% drawdown). Assumed capital ₹10L (NOT set by the human). Costs: config/costs.yaml (unverified), 4 orders per spread.
+Data/period: IS = entries 2024-12-23→2025-12-12 (first 20 trading days = vol warm-up; exits ≤ 2025-12-31); OOS = entries 2026-01-01→2026-12-04, run ONCE (exits ≤ 2026-12-18).
+Variants (all fixed now): M0 rank by edge (primary); M1 random selection control (10 seeds, same filters/sizing — tests whether "picking the best" adds anything); M2 M0 + stop at 60% of max loss; M3 M0 with edge ≥ 1.0; M5 NIFTY only; M6 indices only; M7 stocks only. IS-only sensitivities: z_short 0.8/1.2, hold 3/8, slip 5%/15%, lookback 15/30, max_positions 1, 2× costs.
+Validation gates (fixed now, IS then OOS): ≥100 trades, PF ≥ 1.3, expectancy > 0 and PF > 1 at 2× costs, max drawdown ≤ 10% of capital, M0 beats the random-control median in net PnL and PF, ±20%-type sensitivities stay profitable. Fail any gate → NO VALIDATED STRATEGY; no re-tuning on OOS.
+Disclosures: (1) I already saw S1's 2026 NIFTY results (a bearish/volatile year with several 3–4% falls), so OOS is not information-free for design. (2) No ban list, no earnings/event calendar, no bid/ask: stock-option fills at EOD close ± 10% slippage are an assumption. (3) One-sided pre-selection: index and stock chains use the bhavcopy's own strike set. (4) Directional-view rule (§6 'never two positions on the same directional view'): up to 3 simultaneous spreads on different underlyings is my interpretation; max_positions=1 is reported as a sensitivity. NEEDS HUMAN DECISION.
+S2 integrity fix (2026-12-18, found during IS review BEFORE any OOS run): exit buy-back with 10% slippage on both legs could exceed the spread width (trade losses > defined max loss, e.g. ITC R −1.42). Capped buy-back at width (a vertical spread cannot be worth more than its width); regression test test_loss_never_exceeds_defined_max_loss_plus_costs. All S2 numbers below use the fixed code.
+
+## S2 RESULTS (copied from backtests/results/compare_multi_{is,oos}_20261218.txt; reproduce: python -m src.analytics.compare_multi --window is --sens --seeds 10 / --window oos --seeds 10)
+Assumptions: capital ₹10L (not set by human), slippage 10% of premium per leg per fill, unverified costs, 1% risk sizing, ≤3 positions, halts on.
+### In-sample (entries 2024-12-23→2025-12-12)
+| variant | trades | net ₹ | exp ₹/tr | exp R | PF | win | avg loss ₹ | maxDD ₹ (% of ₹10L) |
+|---|---|---|---|---|---|---|---|---|
+| M0 rank by edge | 39 | -81,306 | -2,085 | -0.241 | 0.03 | 15% | -2,547 | 81,499 (8.1%) |
+| M2 rank + stop 0.6 | 46 | -81,137 | -1,764 | -0.201 | 0.05 | 22% | -2,379 | 81,248 (8.1%) |
+| M3 rank, edge>=1.0 | 49 | -82,763 | -1,689 | -0.210 | 0.06 | 31% | -2,584 | 83,373 (8.3%) |
+| M5 NIFTY only | 13 | -1,465 | -113 | -0.011 | 0.79 | 62% | -1,415 | 4,333 (0.4%) |
+| M6 indices only | 23 | -5,787 | -252 | -0.028 | 0.61 | 61% | -1,666 | 7,197 (0.7%) |
+| M7 stocks only | 34 | -86,418 | -2,542 | -0.294 | 0.03 | 12% | -2,963 | 86,418 (8.6%) |
+| M1 RANDOM control (10 seeds) | – | net: median -83,880, min -95,273, max -80,453 | | | PF median 0.04 | | | |
+| M0 z_short 0.8 | 59 | -90,167 | -1,528 | -0.178 | 0.08 | 36% | -2,588 | 90,167 (9.0%) |
+| M0 z_short 1.2 | 52 | -81,503 | -1,567 | -0.192 | 0.02 | 15% | -1,898 | 81,503 (8.2%) |
+| M0 hold 3 | 36 | -84,699 | -2,353 | -0.278 | 0.02 | 17% | -2,874 | 85,026 (8.5%) |
+| M0 hold 8 | 54 | -82,242 | -1,523 | -0.195 | 0.08 | 28% | -2,280 | 82,242 (8.2%) |
+| M0 slip 5% | 85 | -86,266 | -1,015 | -0.129 | 0.17 | 41% | -2,072 | 86,266 (8.6%) |
+| M0 slip 15% | 39 | -85,326 | -2,188 | -0.249 | 0.01 | 13% | -2,537 | 85,326 (8.5%) |
+| M0 lookback 15 | 48 | -93,710 | -1,952 | -0.240 | 0.05 | 25% | -2,734 | 93,710 (9.4%) |
+| M0 lookback 30 | 75 | -82,840 | -1,105 | -0.136 | 0.12 | 32% | -1,841 | 83,377 (8.3%) |
+| M0 max_positions 1 | 47 | -44,001 | -936 | -0.113 | 0.12 | 26% | -1,428 | 45,361 (4.5%) |
+| M0 2x costs | 34 | -82,985 | -2,441 | -0.283 | 0.02 | 12% | -2,829 | 82,985 (8.3%) |
+
+IS skips/data failures: skip_size_below_1_lot 1,391 (candidates whose one lot risks >1% of ₹10L), data_failure_no_exit_marks 2, 8% drawdown halt hit 2025-04-04 (entries stop after that). Diagnostic (halts off, IS only, not selection): no friction (slip 0%, costs 0) → 135 trades, gross −₹11,239, 62% win ⇒ NO gross edge even before friction; slip 10% alone → gross −₹178,922; real costs add ≈₹15–16k.
+### Out-of-sample (entries 2026-01-01→2026-12-04; run once)
+| variant | trades | net ₹ | exp ₹/tr | exp R | PF | win | avg loss ₹ | maxDD ₹ (% of ₹10L) |
+|---|---|---|---|---|---|---|---|---|
+| M0 rank by edge | 52 | -83,986 | -1,615 | -0.196 | 0.08 | 46% | -3,250 | 85,006 (8.5%) |
+| M2 rank + stop 0.6 | 53 | -89,371 | -1,686 | -0.210 | 0.08 | 43% | -3,233 | 89,855 (9.0%) |
+| M3 rank, edge>=1.0 | 64 | -88,673 | -1,386 | -0.169 | 0.10 | 45% | -2,829 | 89,157 (8.9%) |
+| M5 NIFTY only | 7 | +4,695 | +671 | +0.082 | 4.20 | 86% | -1,467 | 1,467 (0.1%) |
+| M6 indices only | 9 | +4,858 | +540 | +0.067 | 3.11 | 78% | -1,153 | 2,307 (0.2%) |
+| M7 stocks only | 50 | -94,889 | -1,898 | -0.228 | 0.05 | 42% | -3,461 | 95,374 (9.5%) |
+| M1 RANDOM control (10 seeds) | – | net: median -82,830, min -87,269, max -78,759 | | | PF median 0.05 | | | |
+
+OOS: skip_size_below_1_lot 1,807; 8% drawdown halt hit 2026-06-05. NIFTY-only/indices-only are positive on 7/9 trades (sign flipped vs IS −1,465/−5,787): far below the 100-trade gate, treated as noise.
+**Gate outcome: NO VALIDATED STRATEGY.** M0 fails ≥100 trades (39 IS/52 OOS), PF≥1.3 (0.03/0.08), drawdown ≤10% only because the 8% halt stops trading, and does not beat the random control (OOS M0 −83,986 vs random median −82,830, range −87,269…−78,759; IS M0 −81,306 vs median −83,880, range −95,273…−80,453). Cross-sectional 'best underlying' ranking by premium richness adds no demonstrable value.
+S2 configs tried: 7 variants + 10 random seeds ×2 windows + 10 IS sensitivities.

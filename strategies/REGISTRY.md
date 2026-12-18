@@ -3,3 +3,4 @@
 | id | strategy | status | data basis | OOS trades | PF | expectancy | maxDD | notes |
 |---|---|---|---|---|---|---|---|---|
 | S1 | NIFTY weekly bull-put credit spread, expiry-to-expiry, EOD entry | **REJECTED (failed OOS)** | NSE EOD bhavcopy only | 49 | 0.45 | −₹338/tr | ₹22,143 (4.4% of assumed ₹5L) | OOS 2026: −₹16,569. IS +₹7,024 was small-sample luck. 24 configs tried; no fix validated (RCA-20261218-01). Do not paper-trade. |
+| S2 | Cross-sectional EOD credit spread across all NSE F&O underlyings, ranked by credit/fair-value (src/backtest/multi_spread.py) | **REJECTED (failed IS & OOS)** | NSE EOD bhavcopy (all F&O) | 52 | 0.08 | −₹1,615/tr | ₹85,006 (8.5% of assumed ₹10L, halted) | OOS −₹83,986; same as random picks (−₹82,830 median). No gross edge before friction (IS diagnostic). RCA-20261218-02. |

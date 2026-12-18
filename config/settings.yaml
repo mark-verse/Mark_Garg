@@ -3,4 +3,4 @@ AUTO_PUSH: true
 capital_inr: null   # NEEDS HUMAN DECISION
 broker: null        # NEEDS HUMAN DECISION
 max_orders_per_sec: 2
-disabled_strategies: [S1]   # RCA-20261218-01: failed OOS, no validated fix
+disabled_strategies: [S1, S2]   # RCA-20261218-01/02: failed OOS, no validated fix

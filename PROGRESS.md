@@ -1,10 +1,11 @@
 # PROGRESS
-Status (EOD 2026-12-16): today net PnL ₹0 (no trades) · cumulative ₹0 · drawdown 0% · open RCAs 1 (RCA-20261218-01, S1 rejected) · first task tomorrow: verify config/costs.yaml, check the 29 failed bhavcopy dates in fetch_log.csv are all holidays (download finished: 510 days ok, 2024-11-21→2026-12-15), then design S1 width sensitivity on 50/150 and a bid/ask-aware fill model. Iteration-2 commit is local only (push 403); today's later edits are uncommitted per human instruction.
+Status (EOD 2026-12-16): today net PnL ₹0 (no trades) · cumulative ₹0 · drawdown 0% · open RCAs 2 (S1, S2 rejected) · first task tomorrow: verify config/costs.yaml, check the 29 failed bhavcopy dates in fetch_log.csv are all holidays (download finished: 510 days ok, 2024-11-21→2026-12-15), then design S1 width sensitivity on 50/150 and a bid/ask-aware fill model. Iteration-2 commit is local only (push 403); today's later edits are uncommitted per human instruction.
 
 | iter | IST | phase | OOS PF | expectancy | maxDD | net PnL | open RCAs |
 |---|---|---|---|---|---|---|---|
 | 1 | 19:22 | shutdown-window scaffold | n/a | n/a | n/a | 0 | 0 |
 | 2 | 2026-12-16 19:08 | review: data + backtest engine + S1 IS trials | IS PF 3.00 (58 tr) | IS ₹121/tr | IS ₹2,445 | 0 | 0 |
+| 4 | 2026-12-18 20:50 | all-NSE ranked spread (S2) | **OOS PF 0.08 (52 tr), = random** | OOS −₹1,615/tr | OOS ₹85,006 (halted) | 0 | 2 |
 | 3 | 2026-12-18 20:15 | RCA + fix attempts on S1 | **OOS PF 0.45 (49 tr); best-PF variant V3 PF 0.47 (10 tr, still a loss)** | OOS −₹338/tr | OOS ₹22,143 | 0 | 1 |
 
 ## Iteration 1
@@ -23,6 +24,12 @@ Repo was empty; created layout and placeholder files. No code, no tests (pytest 
 - Result: **S1 FAILED out-of-sample** (2026, 49 trades, net −₹16,569, PF 0.45, maxDD ₹22,143). IS was +₹7,024 (PF 3.00) — small-sample luck. Four fixes tried (stop, edge filter, both, width 50); none validated. Details: rca/RCA-20261218-01.md, backtests/TRIALS.md, backtests/results/compare_*_20261218.txt.
 - S1 set to REJECTED, disabled in config. Open RCAs: 1 (RCA-20261218-01, OPEN, no verified fix).
 - Needs: capital figure (₹5L is my assumption; all 49 OOS trades exceed the 1% per-trade risk rule at that capital), verified costs, intraday + bid/ask + IV data, and a new strategy idea.
+
+## Iteration 4 (2026-12-18, human-directed): all-NSE cross-sectional strategy S2
+- Built: `src/data/fetch_all.py` (all F&O underlyings, 513 days of options data 2024-11-21→2026-12-18; 29 holidays/404 logged), `src/backtest/multi_spread.py` (daily scan of ~245–264 underlyings, ranks by credit ÷ realised-vol fair value, 1% risk sizing, ≤3 positions, §6 halts), `src/analytics/compare_multi.py`. 30 tests pass.
+- Result: **S2 FAILED IS and OOS.** OOS 52 trades, −₹83,986, PF 0.08 — same as random picks (median −₹82,830). No gross edge even at zero friction (IS diagnostic). Ranking adds nothing demonstrable. Details: rca/RCA-20261218-02.md, backtests/TRIALS.md.
+- Open RCAs: 2 (S1, S2). Both strategies rejected; no strategy in PAPER.
+- Caveats: capital ₹10L and 10% slippage are assumptions; EOD data has no bid/ask; no ban list/earnings calendar.
 
 ## NEEDS HUMAN DECISION
 - Verify config/costs.yaml against your broker's charges page.

@@ -1,0 +1,14 @@
+days 278, (day,symbol) books 59970, symbols 245
+| variant | trades | net ₹ | exp ₹/tr | exp R | PF | win | avg loss ₹ | maxDD ₹ (% of ₹10L) |
+|---|---|---|---|---|---|---|---|---|
+| M0 rank by edge | 52 | -83,986 | -1,615 | -0.196 | 0.08 | 46% | -3,250 | 85,006 (8.5%) |
+| M2 rank + stop 0.6 | 53 | -89,371 | -1,686 | -0.210 | 0.08 | 43% | -3,233 | 89,855 (9.0%) |
+| M3 rank, edge>=1.0 | 64 | -88,673 | -1,386 | -0.169 | 0.10 | 45% | -2,829 | 89,157 (8.9%) |
+| M5 NIFTY only | 7 | +4,695 | +671 | +0.082 | 4.20 | 86% | -1,467 | 1,467 (0.1%) |
+| M6 indices only | 9 | +4,858 | +540 | +0.067 | 3.11 | 78% | -1,153 | 2,307 (0.2%) |
+| M7 stocks only | 50 | -94,889 | -1,898 | -0.228 | 0.05 | 42% | -3,461 | 95,374 (9.5%) |
+| M1 RANDOM control (10 seeds) | – | net: median -82,830, min -87,269, max -78,759 | | | PF median 0.05 | | | |
+seeds nets: [-82843, -84420, -78759, -80375, -82817, -82482, -85979, -87269, -80107, -83872]
+M0 skips/data failures: {'skip_size_below_1_lot': 1807, 'halt_drawdown_8pct': '2026-06-05'}
+most-traded underlyings: [('TMPV', 6, -10344), ('CIPLA', 4, -6362), ('POWERGRID', 4, -6069), ('PATANJALI', 4, 470), ('BAJAJFINSV', 3, -4021), ('SBICARD', 3, -4149), ('NESTLEIND', 2, -4860), ('MAXHEALTH', 2, -3477)]
+distinct underlyings traded: 30 | puts: 25 calls: 27 | reasons: {'time': 51, 'early_expiry_guard': 1}
