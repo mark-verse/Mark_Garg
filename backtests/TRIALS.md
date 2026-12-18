@@ -134,3 +134,19 @@ TS-NIFTY trend (long NIFTY index if close>50d SMA, else flat; NIFTY index return
 | LOWVOL (-vol20), H=20 | 11 | -49.7 | -37.6 | -0.61 | 45% | -0.65 | -65.7 | -61.9 | -28.7 |  | 1 |
 TS-NIFTY trend (long NIFTY index if close>50d SMA, else flat; NIFTY index returns as futures proxy): {'n': 237, 'flips': 24, 'mean_bps_day': -1.165, 't': -0.3356, 'ann_ret': -0.0276, 'buyhold': -0.0155, 'sharpe': -0.346}
 **Gate outcome: NO VALIDATED SIGNAL.** In-sample, no signal has net mean > 0 with t ≥ 2 and permutation p ≤ 0.05 (best: MOM20 +4.5 bps, t 0.09, p 0.29). OOS: only MOM20/MOM60/OIPRICE/BASIS are positive, none with t ≥ 1 except MOM60 (t 0.95 on 11 periods, and −71 bps in-sample: sign flips); REV5 is significantly NEGATIVE OOS (t −2.90) while ≈0 in-sample ⇒ the sign of short-term effects is unstable across regimes. TS-NIFTY trend: IS +5.9% vs buy&hold +16.6%; OOS −2.8% vs buy&hold −1.6%. Per the pre-registered rule nothing is promoted and nothing is re-signed or re-tuned after seeing OOS (flipping REV5 would be fitting to OOS). Gross edge per period is 3–17 bps vs round-trip friction ≈13 bps (IS).
+
+## S4 PRE-REGISTRATION (2026-12-18, new connector data: NSE index files incl. India VIX; written BEFORE any VIX analysis was run)
+Source: https://archives.nseindia.com/content/indices/ind_close_all_DDMMYYYY.csv (same NSE index data the NSE connector exposes; EOD close only). 513 days downloaded, 0 missing. India VIX = NSE's 30-day implied-vol index for NIFTY options (annualised %). First time we have a REAL implied-vol series (S1's edge filter used trailing realised vol as a stand-in).
+Question: does selling NIFTY volatility have a measurable premium, and does a VIX-based gate isolate it? Only if H1 passes IS do we build any trade on it.
+- H1 (unconditional VRP): every 5th trading day t, VRP_t = VIX_t/100 − RV_fwd, RV_fwd = zero-mean annualised (√252) stdev of NIFTY 50 close-to-close log returns over days t+1..t+5. Non-overlapping, so t-stat on mean VRP is valid.
+- H2 (conditional): same, restricted to days with VIX_t/(RV trailing 20d, same definition) ≥ 1.2.
+- Gates: IS (2024-11-21→2025-12-31): mean VRP > 0 with t ≥ 2 and ≥ 30 obs for H1; H2 must also beat H1's mean and have ≥ 15 obs. OOS 2026: mean VRP > 0 (t ≥ 1), run ONCE. A mean VRP > 0 is NECESSARY, not sufficient: real trade P&L must also clear costs/slippage and tail losses (S1 lost via 2 big breaches despite PF 3.0 IS).
+- Disclosure: 2026 NIFTY realised vol (~15%) was seen earlier; OOS is not information-free.
+
+## S4 RESULTS (backtests/results/vrp_is_oos_20261218.txt; reproduce: python -m src.research.vrp --oos). Real India VIX vs forward 5-day realised NIFTY vol, non-overlapping.
+| window | H1 mean VRP (vol-pts) | t | hit>0 | H2 (VIX/RVback≥1.2) mean | n(H2) |
+|---|---|---|---|---|---|
+| IS 2024-11-21→2025-12-31 | +2.9 to +3.1 (5 phases) | 4.3–5.0 | 84–88% | +3.30 (t 9.2) | 31 |
+| OOS 2026 (once) | +1.3 to +1.6 (5 phases) | 1.7–2.0 | 55–67% | +1.89 (t 1.71) | 17 |
+Gate outcome: H1 PASSES (IS t≥2, n≥30; OOS mean>0 t≥1). H2 passes its IS gate, and in OOS is again higher than its complement (1.89 vs 1.03) but not significantly. Conclusion: a real, persistent NIFTY variance risk premium exists (implied ≈ 13–15%, realised ≈ 10–14%), but it SHRANK from ~3.0 to ~1.4 vol-pts OOS (≈22% → ≈9% of implied vol).
+What this does NOT show: that a tradeable P&L exists. Premium ≈ 9% of option value OOS vs modelled 5% slippage + STT/charges + tail losses; VIX is a 30-day IV, weekly-option IV differs; EOD only (no bid/ask). S1 IS PF 3.0 / OOS PF 0.45 is consistent with this premium shrinking while tail losses stayed. NOT a promotion: no trade rule validated; the next step (VIX-gated trade backtest) is a NEW pre-registration, not run.

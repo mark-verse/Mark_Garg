@@ -1,0 +1,19 @@
+days 513 2024-11-21 -> 2026-12-18
+== IS ==
+H1 all days (phase 0)              n= 52 mean VRP=  2.90 vol-pts  t= 4.65  hit(>0)=85%  median=  3.04
+H1 all days (phase 1)              n= 51 mean VRP=  3.05 vol-pts  t= 4.49  hit(>0)=88%  median=  3.15
+H1 all days (phase 2)              n= 51 mean VRP=  3.06 vol-pts  t= 4.28  hit(>0)=86%  median=  3.52
+H1 all days (phase 3)              n= 51 mean VRP=  3.10 vol-pts  t= 4.95  hit(>0)=88%  median=  3.78
+H1 all days (phase 4)              n= 51 mean VRP=  3.00 vol-pts  t= 4.83  hit(>0)=84%  median=  3.33
+H2 ratio>=1.2 (phase 0)            n= 31 mean VRP=  3.30 vol-pts  t= 9.20  hit(>0)=94%  median=  3.36
+complement ratio<1.2 (phase 0)     n= 21 mean VRP=  2.32 vol-pts  t= 1.58  hit(>0)=71%  median=  2.84
+mean iv 13.4  mean rv_fwd 10.4
+== OOS ==
+H1 all days (phase 0)              n= 47 mean VRP=  1.34 vol-pts  t= 1.81  hit(>0)=55%  median=  1.66
+H1 all days (phase 1)              n= 47 mean VRP=  1.34 vol-pts  t= 1.74  hit(>0)=55%  median=  1.93
+H1 all days (phase 2)              n= 46 mean VRP=  1.39 vol-pts  t= 1.67  hit(>0)=59%  median=  2.19
+H1 all days (phase 3)              n= 46 mean VRP=  1.62 vol-pts  t= 1.87  hit(>0)=63%  median=  2.73
+H1 all days (phase 4)              n= 46 mean VRP=  1.45 vol-pts  t= 2.02  hit(>0)=67%  median=  2.48
+H2 ratio>=1.2 (phase 0)            n= 17 mean VRP=  1.89 vol-pts  t= 1.71  hit(>0)=53%  median=  2.01
+complement ratio<1.2 (phase 0)     n= 30 mean VRP=  1.03 vol-pts  t= 1.04  hit(>0)=57%  median=  1.59
+mean iv 15.1  mean rv_fwd 13.6
