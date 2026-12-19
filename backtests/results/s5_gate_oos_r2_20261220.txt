@@ -1,0 +1,9 @@
+BASELINE {'trades': 49, 'net_pnl': -16568.76819805239, 'expectancy': -338.1381264908651, 'win_rate': 0.8775510204081632, 'avg_win': 317.9395679029934, 'avg_loss': -5040.02826964685, 'profit_factor': 0.4520940719771881, 'max_dd_inr': 22142.73173694953, 'max_dd_pct': 4.428546347389906, 'top5_share': None}
+GATED    {'trades': 17, 'net_pnl': -2498.0872774344793, 'expectancy': -146.94631043732232, 'win_rate': 0.8823529411764706, 'avg_win': 263.0523453594714, 'avg_loss': -3221.936228913275, 'profit_factor': 0.6123313591658117, 'max_dd_inr': 6421.710628838977, 'max_dd_pct': 1.2843421257677954, 'top5_share': None} {'gate_closed_or_unknown': 33}
+GATED 2x costs net: -3385
+gated entries: ['2026-01-07', '2026-01-14', '2026-01-21', '2026-01-28', '2026-03-11', '2026-05-13', '2026-05-20', '2026-05-27', '2026-06-10', '2026-07-01', '2026-08-19', '2026-08-26', '2026-09-02', '2026-09-09', '2026-09-16', '2026-09-23', '2026-09-30']
+skipped-by-gate trades' net (baseline trades not taken): -14071
+C2 random subsets of size 17: p(random >= gated net -2498) = 0.429; random median -6842
+cache hits (base, gated, gated2x): [True, True, True]
+EXCLUDED from both windows (never silent): none
+losers: [('2026-01-07', -22), ('2026-09-23', -6422)]

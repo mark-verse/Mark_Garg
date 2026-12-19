@@ -50,3 +50,11 @@ Repo was empty; created layout and placeholder files. No code, no tests (pytest 
   - 17-Dec: NIFTY 25660.25; unrealised net if closed −₹106.
   - 18-Dec: NIFTY 25728.55; unrealised net if closed +₹225 (gross +₹324).
 - Final result only after the 22-Dec expiry. Uncommitted, per human instruction.
+
+## Iteration 8 (2026-12-20, human-directed): rigor build-out (12 rules), no new strategy
+- Built (all in docs/DECISIONS.md D-001..D-022, each with the failure it answers and a Guard test): tri-state core (`src/core/tri.py`), fixed-shape reports (`report.py`), IST clock/phases, network probe with host fallback (`net.py`), dependency registry (`config/dependencies.yaml`), parameter ledger (`config/parameters.yaml`: 21 params, **12 GUESS**), delta cache, IS/OOS partition that lists exclusions, two-source trading calendar (760 days: 516 TRADING, 243 CLOSED, 1 UNKNOWN), delta sync, data-quality checks, entry gate (`src/risk/gate.py`, unknown => block), paper broker (append-only journal), health checks, daily runner, P&L presentation layer, strategy registry (default-deny), layering test.
+- Docs: docs/FAILURE_MODES.md (64 rows, each tied to a test; plus a Known-untested list), docs/EXCLUSIONS.md.
+- Verification: 124 tests incl. docs-trace; mutation spot checks: 9 mutants of key rules, all killed (2 survived the first time = real test gaps -> test added: single PRESENT source + UNKNOWN is UNKNOWN).
+- Result change: restoring 3 weekend sessions REVERSED the S4 H2 OOS finding (see TRIALS.md CORRECTION R2). S5 stays REJECTED. No strategy is eligible; runner reports DEGRADED (capital, costs, trading-day UNKNOWN; broker NO; git NO).
+- Run order: `python -m src.data.build_calendar` -> `python -m src.data.sync` -> `python -m src.execution.runner --refresh` -> `python -m src.analytics.pnl`.
+- NEEDS HUMAN DECISION: (1) capital figure; (2) broker + verified charges; (3) GitHub write access for the pushing identity (8+ commits unpushed, push 403); (4) intraday/bid-ask/IV data source; (5) stop searching for an edge on EOD data and move to forward paper tracking? Unanswered: if no decision in 7 days the system stays PAPER with no entries (safe default, D-018).

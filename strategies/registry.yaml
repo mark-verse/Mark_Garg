@@ -1,0 +1,9 @@
+# AUTHORITATIVE strategy status (strategies/REGISTRY.md is the human narrative; this file is what code reads).
+# Vocabulary: RESEARCH BACKTESTED PAPER LIVE_CANDIDATE LIVE | REJECTED NOT_VALIDATED DISABLED.
+# Only PAPER (paper mode) and LIVE_CANDIDATE/LIVE (live mode) may open positions; anything else, or an id not listed, is blocked.
+# Promotion is made by a human or by the gates in PROMPT.md §7 with evidence below; never by editing this file to 'make a trade fit'.
+S1: {status: REJECTED, name: NIFTY weekly bull-put spread, evidence: "backtests/TRIALS.md S1 + RCA-20261218-01; OOS PF 0.45", decided: 2026-12-18}
+S2: {status: REJECTED, name: all-NSE ranked credit spread, evidence: "backtests/TRIALS.md S2 + RCA-20261218-02; equal to random picks", decided: 2026-12-18}
+S3: {status: NOT_VALIDATED, name: cross-sectional futures signals, evidence: "backtests/TRIALS.md S3 + RCA-20261218-03; 0/8 pass IS gates", decided: 2026-12-18}
+S4: {status: NOT_VALIDATED, name: India VIX variance-risk-premium study, evidence: "backtests/TRIALS.md S4; premium real but no trade rule", decided: 2026-12-18}
+S5: {status: REJECTED, name: VIX-gated NIFTY bull-put spread, evidence: "backtests/TRIALS.md S5; IS random-subset p 0.27, OOS PF 0.61", decided: 2026-12-18}

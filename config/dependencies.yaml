@@ -1,0 +1,81 @@
+# Everything outside our control. Each entry answers, BEFORE it fails: timeout, retries, fallback, safe default, who is told.
+# safe_default vocabulary: BLOCK (no new risk), HOLD (keep what exists, add nothing), DEGRADE (continue, label output), PAPER_ONLY.
+# 'case' = id in docs/DECISIONS.md, or GUESS (a number nobody has measured yet; revisit when reality answers).
+nse_fo_bhavcopy:
+  kind: external
+  hosts: [archives.nseindia.com, nsearchives.nseindia.com]   # order = preference; nsearchives failed (HTTP 000) on 2026-12-19 while archives served
+  path: /content/fo/BhavCopy_NSE_FO_0_0_0_{yyyymmdd}_F_0000.csv.zip
+  timeout_s: 60        # GUESS: old fetchers used 60s, never measured
+  retries: 3           # GUESS
+  fallback: other host in `hosts`; then UNKNOWN (never 'holiday')
+  safe_default: BLOCK  # no fresh data => no new entries; existing positions keep their broker-side stops
+  notify: state/ALERTS.md + runner report `notify`
+  case: D-006
+nse_index_files:
+  kind: external
+  hosts: [archives.nseindia.com, nsearchives.nseindia.com]   # nsearchives returned curl-92 INTERNAL_ERROR for this path on 2026-12-18
+  path: /content/indices/ind_close_all_{ddmmyyyy}.csv
+  timeout_s: 30        # GUESS
+  retries: 3           # GUESS
+  fallback: other host; VIX/index features become UNKNOWN, strategies needing them are blocked
+  safe_default: BLOCK
+  notify: state/ALERTS.md
+  case: D-006
+nse_mcp_connector:
+  kind: external
+  fallback: direct archive download (same publisher, same EOD data); connector adds no intraday/IV (checked 2026-12-18)
+  timeout_s: 60        # GUESS
+  retries: 1
+  safe_default: DEGRADE
+  notify: runner report
+  case: D-012
+paid_data_connectors:   # FMP (lower plan: prices/quotes/calendar denied), TEXT_TO_QUANT (crypto only), Alpha Vantage (US), CoinGecko (crypto)
+  kind: external
+  fallback: none for Indian intraday/option-chain/IV => those strategies stay INSUFFICIENT DATA
+  timeout_s: 30        # GUESS
+  retries: 0           # a plan-tier denial is not transient: never retry the same call
+  safe_default: BLOCK
+  notify: PROGRESS.md NEEDS HUMAN DECISION
+  case: D-012
+github_push:
+  kind: external
+  fallback: commits stay local; trading/paper logic NEVER waits on push; unpushed count is surfaced
+  timeout_s: 60        # GUESS
+  retries: 4           # from the platform's own push guidance
+  safe_default: DEGRADE
+  notify: runner report (git_push_synced check) + PROGRESS.md
+  case: D-007
+broker_api:
+  kind: external
+  fallback: PAPER mode with BROKER_UNAVAILABLE logged (PROMPT §2); never bypass 2FA/IP rules
+  timeout_s: 5         # GUESS: no broker connected yet, nothing measured
+  retries: 0
+  safe_default: PAPER_ONLY
+  notify: runner report
+  case: D-008
+human_decisions:        # capital_inr, broker choice, cost verification, LIVE enablement
+  kind: human
+  fallback: stay PAPER; sizing = 0 lots while capital unknown (never assume ₹5L/₹10L)
+  timeout_s: 604800    # GUESS: after 7 days unanswered the item moves to the top of PROGRESS.md again
+  retries: 0
+  safe_default: BLOCK
+  notify: PROGRESS.md "NEEDS HUMAN DECISION"
+  case: D-008
+cost_rates:
+  kind: config
+  verified_on: null     # never verified; PROMPT §3 says refresh monthly from the broker charges page
+  max_age_days: 31      # PROMPT §3 (monthly refresh)
+  fallback: results labelled COSTS_UNVERIFIED
+  timeout_s: 0
+  retries: 0
+  safe_default: DEGRADE
+  notify: runner report
+  case: D-010
+system_clock:
+  kind: platform
+  fallback: reject naive datetimes; trust only tz-aware IST conversion
+  timeout_s: 0
+  retries: 0
+  safe_default: BLOCK
+  notify: runner report
+  case: D-005

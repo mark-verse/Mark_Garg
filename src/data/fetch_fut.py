@@ -26,7 +26,13 @@ def one(d: dt.date) -> str:
             time.sleep(2 * (attempt + 1))
     else:
         return f"{d},fail,gave_up"
-    keep = [[r[c] for c in COLS] for r in b.parse(data) if r["FinInstrmTp"] in ("STF", "IDF")]
+    return write_day(b.parse(data), d)
+
+
+def write_day(rows: list[dict], d: dt.date) -> str:
+    """Pure writer (no network): used by one() and by src.data.sync."""
+    out = OUT / f"{d:%Y%m%d}.csv.gz"
+    keep = [[r[c] for c in COLS] for r in rows if r["FinInstrmTp"] in ("STF", "IDF")]
     with gzip.open(out, "wt", newline="") as f:
         w = csv.writer(f); w.writerow(COLS); w.writerows(keep)
     return f"{d},ok,{len(keep)}"

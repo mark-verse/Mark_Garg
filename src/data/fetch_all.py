@@ -30,7 +30,12 @@ def one(d: dt.date) -> str:
             time.sleep(2 * (attempt + 1))
     else:
         return f"{d},fail,gave_up"
-    rows = b.parse(data)
+    return write_day(b.parse(data), d)
+
+
+def write_day(rows: list[dict], d: dt.date) -> str:
+    """Pure writer (no network): used by one() and by src.data.sync so all paths filter identically."""
+    out = OUT / f"{d:%Y%m%d}.csv.gz"
     keep = []
     for r in rows:
         if r["FinInstrmTp"] not in ("STO", "IDO") or not r["OpnIntrst"] or not r["UndrlygPric"] or not r["StrkPric"]:

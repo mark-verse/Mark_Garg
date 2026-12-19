@@ -9,6 +9,16 @@ KEEP = {"NIFTY", "BANKNIFTY"}
 IST = zoneinfo.ZoneInfo("Asia/Kolkata")
 
 
+def write_day(parsed: list[dict], d: dt.date) -> str:
+    """Pure writer (no network): used by main() and by src.data.sync so all paths filter identically."""
+    rows = [r for r in parsed if r["TckrSymb"] in KEEP and r["FinInstrmTp"] in ("IDO", "IDF")]
+    if not rows:
+        raise ValueError(f"{d}: no NIFTY/BANKNIFTY rows (refusing to write an empty day)")   # empty != holiday
+    with open(OUT / f"{d:%Y%m%d}.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    return f"{d},ok,{len(rows)}"
+
+
 def main(a: str, z: str, cutoff: str = "1919") -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     d, end = dt.date.fromisoformat(a), dt.date.fromisoformat(z)
@@ -22,10 +32,7 @@ def main(a: str, z: str, cutoff: str = "1919") -> None:
             req = urllib.request.Request(b.url_for(d), headers={"User-Agent": "Mozilla/5.0"})
             try:
                 data = urllib.request.urlopen(req, timeout=30).read()
-                rows = [r for r in b.parse(data) if r["TckrSymb"] in KEEP and r["FinInstrmTp"] in ("IDO", "IDF")]
-                with open(out, "w", newline="") as f:
-                    w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-                log.write(f"{d},ok,{len(rows)}\n")
+                log.write(write_day(b.parse(data), d) + "\n")
             except Exception as e:  # 404 on holidays; recorded, not hidden
                 log.write(f"{d},fail,{type(e).__name__}:{getattr(e,'code','')}\n")
             log.flush(); time.sleep(0.5)
