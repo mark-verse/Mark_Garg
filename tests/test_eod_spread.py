@@ -72,3 +72,23 @@ def test_phantom_expiry_is_ignored_and_gate_unknown_means_no_trade():
     assert len(t) == 1 and t[0]["expiry"] == "2026-01-13"
     t2, sk = run(d, 0.02, 100, 0.0, R, entry_gate={})
     assert t2 == [] and sk["gate_closed_or_unknown"] == 1
+
+
+def test_mtm_stop_fires_when_buyback_reaches_mult_times_credit():
+    # credit 15; on 01-08 buy-back = 90-60 = 30 >= 2*15 -> exits at the mark even though spot is above the short strike
+    t, _ = run(_stop_data(24600), 0.02, 100, 0.0, R, mtm_stop_mult=2.0)
+    assert t[0]["reason"] == "mtm_stop" and t[0]["exit"] == "2026-01-08"
+    assert t[0]["gross"] == pytest.approx((15 - 30) * 65)
+
+
+def test_mtm_stop_not_fired_below_threshold_and_default_off():
+    t, _ = run(_stop_data(24600), 0.02, 100, 0.0, R, mtm_stop_mult=3.0)   # 30 < 45 -> held to expiry
+    assert t[0]["reason"] == "expiry"
+    t2, _ = run(_stop_data(24600), 0.02, 100, 0.0, R)
+    assert t2[0]["reason"] == "expiry"
+
+
+def test_mtm_stop_missing_marks_are_counted_not_guessed():
+    d = _stop_data(24600); d["2026-01-08"] = [row("2026-01-08", "2026-01-13", 24500, 90, 24600)]   # long leg has no close
+    t, sk = run(d, 0.02, 100, 0.0, R, mtm_stop_mult=2.0)
+    assert t[0]["reason"] == "expiry" and sk["mtm_marks_missing"] == 1

@@ -5,6 +5,7 @@ Status (EOD 2026-12-16): today net PnL ₹0 (no trades) · cumulative ₹0 · dr
 |---|---|---|---|---|---|---|---|
 | 1 | 19:22 | shutdown-window scaffold | n/a | n/a | n/a | 0 | 0 |
 | 2 | 2026-12-16 19:08 | review: data + backtest engine + S1 IS trials | IS PF 3.00 (58 tr) | IS ₹121/tr | IS ₹2,445 | 0 | 0 |
+| 9 | 2026-12-20 09:30 | S7 MTM stop on S1 (loss-logic fix) | **IS PF 0.44 vs 3.01 baseline; REJECTED; OOS not run** | IS −₹189/tr | IS ₹14,697 | 0 | 3 |
 | 5 | 2026-12-19 | futures signal research S3 | **no signal passes; OOS signs flip** | best IS +4.5 bps/period (t 0.09) | – | 0 | 3 |
 | 4 | 2026-12-18 20:50 | all-NSE ranked spread (S2) | **OOS PF 0.08 (52 tr), = random** | OOS −₹1,615/tr | OOS ₹85,006 (halted) | 0 | 2 |
 | 3 | 2026-12-18 20:15 | RCA + fix attempts on S1 | **OOS PF 0.45 (49 tr); best-PF variant V3 PF 0.47 (10 tr, still a loss)** | OOS −₹338/tr | OOS ₹22,143 | 0 | 1 |
@@ -58,3 +59,10 @@ Repo was empty; created layout and placeholder files. No code, no tests (pytest 
 - Result change: restoring 3 weekend sessions REVERSED the S4 H2 OOS finding (see TRIALS.md CORRECTION R2). S5 stays REJECTED. No strategy is eligible; runner reports DEGRADED (capital, costs, trading-day UNKNOWN; broker NO; git NO).
 - Run order: `python -m src.data.build_calendar` -> `python -m src.data.sync` -> `python -m src.execution.runner --refresh` -> `python -m src.analytics.pnl`.
 - NEEDS HUMAN DECISION: (1) capital figure; (2) broker + verified charges; (3) GitHub write access for the pushing identity (8+ commits unpushed, push 403); (4) intraday/bid-ask/IV data source; (5) stop searching for an edge on EOD data and move to forward paper tracking? Unanswered: if no decision in 7 days the system stays PAPER with no entries (safe default, D-018).
+
+## Iteration 9 (2026-12-20 ~09:30 IST, human-directed, Ralph): backtest + fix the losing-trade logic
+- Case: S1 OOS losers had no exit rule. Pre-registered S7 (TRIALS.md) BEFORE coding: exit when spread buy-back ≥ 3× credit (single GUESS value). Built `mtm_stop_mult` (default OFF), 3 tests, `src/research/run_mtm_stop.py`.
+- Result (real data, IS): baseline 58 tr +₹7,055 PF 3.01 → with stop −₹10,972 PF 0.44. 12 stops fired, 11 worse than holding. REJECTED; OOS untouched. Recorded as D-023; S7 REJECTED in registry; LOSS_LEDGER and RCA-01 updated.
+- Conclusion: no exit rule on EOD data fixes the loss class; the loss is structural to selling weekly put spreads. No profit-making fix exists in the data we have. The risk-compliant containment stays: S1/S2/S5/S7 blocked, gate blocks sizing > 1% risk.
+- Today (Sunday): no trades, no losses; daily report + PNL_SUMMARY regenerated. Tests 127 pass. Not pushed (human instruction).
+- Next priority: data (intraday/bid-ask/IV, capital, broker) — no further EOD stop/filter variants.

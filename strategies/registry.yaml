@@ -8,3 +8,4 @@ S3: {status: NOT_VALIDATED, name: cross-sectional futures signals, evidence: "ba
 S4: {status: NOT_VALIDATED, name: India VIX variance-risk-premium study, evidence: "backtests/TRIALS.md S4; premium real but no trade rule", decided: 2026-12-18}
 S5: {status: REJECTED, name: VIX-gated NIFTY bull-put spread, evidence: "backtests/TRIALS.md S5; IS random-subset p 0.27, OOS PF 0.61", decided: 2026-12-18}
 S6: {status: NOT_VALIDATED, name: NIFTY positioning signals (PCR, basis, VIX chg, buildup), evidence: "backtests/TRIALS.md S6; 0/8 IS |t|>=2.8, OOS not run", decided: 2026-12-20}
+S7: {status: REJECTED, name: S1 spread with mark-to-market stop (x3 credit), evidence: "backtests/TRIALS.md S7; IS net -10,972 PF 0.44; OOS not run", decided: 2026-12-20}

@@ -1,1 +1,2 @@
 - 2026-12-20T00:43:46+05:30 DEGRADED: 2026-12-20 UNKNOWN: 0 trades placed, 0 blocked; calendar UNKNOWN for today; 5 checks not YES | unknown=['capital_known', 'costs_verified', 'trading_day'] failed=['broker_configured', 'git_push_synced']
+- 2026-12-20T09:18:40+05:30 DEGRADED: 2026-12-20 UNKNOWN: 0 trades placed, 0 blocked; calendar UNKNOWN for today; 5 checks not YES | unknown=['capital_known', 'costs_verified', 'trading_day'] failed=['broker_configured', 'git_push_synced']

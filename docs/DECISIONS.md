@@ -134,3 +134,9 @@ tests/test_docs_trace.py checks that every D-id used anywhere in the code/config
 - Decision: exit buy-back is capped at the spread width (also in the stop check).
 - Guard: tests/test_multi_spread.py::test_loss_never_exceeds_defined_max_loss_plus_costs
 - Revisit when: real fills show a loss beyond the defined maximum (gaps through both strikes at settlement).
+
+## D-023 A mark-to-market stop on the S1 spread was tested and REJECTED; the option stays in code but OFF
+- Incident (OBSERVED, 2026-12-20): S1 OOS losers (6 of 49, about −₹6k each) had no exit rule (PROMPT §6 requires one). Pre-registered S7: exit when the spread's buy-back cost ≥ 3× credit. In-sample result: 58 trades, net −₹10,972 (baseline +₹7,055), PF 0.44 vs 3.01; the stop fired on 12 trades and on 11 of them ended WORSE than holding to expiry (e.g. 2025-04-04: −₹6,102 vs baseline +₹141). Weekly NIFTY option marks swing through the stop level and recover; a close-based stop sells those dips.
+- Decision: `mtm_stop_mult` exists in `src/backtest/eod_spread.py` for reproducibility but defaults to None and S7 is REJECTED in the registry; OOS was NOT run (pre-registered: OOS only after an IS pass). Do not enable it, and do not sweep the multiplier after seeing this: a different value would be a new pre-registered trial.
+- Guard: tests/test_eod_spread.py::test_mtm_stop_fires_when_buyback_reaches_mult_times_credit ; tests/test_eod_spread.py::test_mtm_stop_not_fired_below_threshold_and_default_off ; tests/test_eod_spread.py::test_mtm_stop_missing_marks_are_counted_not_guessed
+- Revisit when: intraday data exists (a stop on real fills could behave differently), or a stop is proposed that is not a close-based mark trigger.

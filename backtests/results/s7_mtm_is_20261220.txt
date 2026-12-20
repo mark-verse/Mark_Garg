@@ -1,0 +1,18 @@
+EXCLUDED from both windows: {'straddling': ['2025-12-31']}
+BASELINE {'trades': 58, 'net_pnl': 7054.720240623337, 'expectancy': 121.63310759695409, 'win_rate': 0.9482758620689655, 'avg_win': 192.18915453751097, 'avg_loss': -1171.8944196465886, 'profit_factor': 3.0066427266120805, 'max_dd_inr': 2444.7709989388823, 'max_dd_pct': 0.4889541997877765, 'top5_share': 0.35097205719988617}
+STOP x3.0 {'trades': 58, 'net_pnl': -10972.245247683135, 'expectancy': -189.17664220143337, 'win_rate': 0.7931034482758621, 'avg_win': 186.91245127416835, 'avg_loss': -1630.8515005245733, 'profit_factor': 0.4393396514972983, 'max_dd_inr': 14697.080045647628, 'max_dd_pct': 2.9394160091295256, 'top5_share': None} {}
+STOP 2x costs net: -14613
+stop fired on 12/58 trades; stopped trade ended worse than baseline same trade: 11; better: 1
+   2024-12-13 exit 2024-12-17 stop net -777 baseline net -2445 max_loss 2389
+   2024-12-27 exit 2024-12-30 stop net -698 baseline net 200 max_loss 7251
+   2025-01-03 exit 2025-01-06 stop net -3221 baseline net 385 max_loss 7064
+   2025-01-10 exit 2025-01-13 stop net -1710 baseline net 428 max_loss 7020
+   2025-01-24 exit 2025-01-27 stop net -593 baseline net 110 max_loss 2341
+   2025-02-07 exit 2025-02-11 stop net -2958 baseline net -1038 max_loss 7093
+   2025-03-28 exit 2025-04-01 stop net -1213 baseline net 121 max_loss 7329
+   2025-04-04 exit 2025-04-07 stop net -6102 baseline net 141 max_loss 7245
+   2025-05-16 exit 2025-05-20 stop net -1089 baseline net 313 max_loss 7133
+   2025-06-20 exit 2025-06-23 stop net -747 baseline net 227 max_loss 7219
+   2025-09-24 exit 2025-09-25 stop net -324 baseline net 46 max_loss 7405
+   2025-12-24 exit 2025-12-26 stop net -136 baseline net -33 max_loss 7485
+worst trade: baseline -2445 stop -6102

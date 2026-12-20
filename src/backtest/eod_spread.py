@@ -8,7 +8,7 @@ Baseline rules (V0):
   the official settlement price).
 - Costs: src.backtest.costs on both legs at entry; STT on exercised ITM intrinsic at expiry.
 
-Optional rules added after RCA-20261218-01 (all default OFF so V0 is reproducible):
+Optional rules added after RCA-20261218-01 (all default OFF so V0 is reproducible; mtm_stop_mult added for S7):
 - min_edge_ratio (theta): enter only if credit_after_slippage >= theta * fair value of the
   spread under trailing realised vol (Black-76, zero drift). Uses closes up to the PRIOR day
   only. If vol history is insufficient the trade is skipped (never guessed).
@@ -33,7 +33,7 @@ def run(rows_by_day: dict[str, list[dict]], otm_pct: float, width: float, slippa
         rates: dict, min_oi: float = 0.0, *, min_edge_ratio: float | None = None,
         vol_lookback: int = 20, spot_stop: bool = False,
         entry_start: str | None = None, entry_end: str | None = None,
-        entry_gate: dict[str, bool] | None = None):
+        entry_gate: dict[str, bool] | None = None, mtm_stop_mult: float | None = None):
     days = sorted(rows_by_day)
     spot_by_day = {d: rows_by_day[d][0]["UndrlygPric"] for d in days if rows_by_day[d]}
     trades, skipped = [], defaultdict(int)
@@ -97,7 +97,20 @@ def run(rows_by_day: dict[str, list[dict]], otm_pct: float, width: float, slippa
                         sell_l = c2[kl]["ClsPric"] * (1 - slippage_pct)
                         break
                     skipped["stop_marks_missing"] += 1
-        if reason == "spot_stop":
+        if mtm_stop_mult is not None and reason == "expiry":
+            # S7 (D-023): exit at the first daily close where the spread's buy-back cost >= mult * credit.
+            # Both legs must have a close that day; missing marks are COUNTED and the stop is not evaluated (never guessed).
+            for d2 in days[i + 1:]:
+                if d2 >= exp:
+                    break
+                c2 = _chain(rows_by_day[d2], d2, exp)
+                if ks not in c2 or kl not in c2:
+                    skipped["mtm_marks_missing"] += 1; continue
+                b_s = c2[ks]["ClsPric"] * (1 + slippage_pct); s_l = c2[kl]["ClsPric"] * (1 - slippage_pct)
+                if b_s - s_l >= mtm_stop_mult * credit:
+                    exit_day, reason, buy_s, sell_l = d2, "mtm_stop", b_s, s_l
+                    break
+        if reason in ("spot_stop", "mtm_stop"):
             gross = (credit - (buy_s - sell_l)) * lot
             cost = entry_cost + charges("buy", "option", buy_s, lot, rates)["total"] \
                 + charges("sell", "option", sell_l, lot, rates)["total"]

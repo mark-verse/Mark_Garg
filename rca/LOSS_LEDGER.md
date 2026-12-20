@@ -13,3 +13,6 @@ No trades, no losses.
 | BT-S1-OOS-4 | 2026-03-25→03-30 | −6,113 | – | C/D | −4.2% |
 | BT-S1-OOS-5 | 2026-05-06→05-12 | −6,219 | – | C/D | −3.9% |
 | BT-S1-OOS-6 | 2026-09-23→09-29 | −6,422 | – | C/D | −3.1% |
+
+## Stop-rule experiment on the same losers (2026-12-20, S7; simulated)
+Adding a mark-to-market stop (exit at 3× credit buy-back) did not fix the loss class C/D trades: IS net −₹10,972 vs +₹7,055 baseline; 11 of 12 stops ended worse than holding. Loss logic conclusion: the large losses are the price of selling weekly put spreads with ≈ 5% win/loss asymmetry (avg win ₹318 vs avg loss ₹5,040 OOS); no close-based exit separates them from recoverable dips. The only compliant containment is non-entry (S1 REJECTED, gate blocks it; capital unknown). See D-023.
