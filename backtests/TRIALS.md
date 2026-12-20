@@ -179,3 +179,25 @@ Disclosure: this is a SECOND look at OOS for S4 and S5 with identical rules; it 
 | S5 OOS gated | 17 trades −₹2,498, PF 0.61, C2 p 0.429 | identical | none |
 Lesson recorded as D-005: a conclusion drawn on an incomplete data store flipped sign when 3 of 516 days were added (S4 H2 OOS has only 17 gated observations; one day moves it). Treat any n<20 split as unstable.
 Excluded from both IS and OOS (never silent): the S1 entry of 2025-12-31 (straddles the split; expiry 2026-01-06).
+
+## S6 PRE-REGISTRATION (2026-12-20; written BEFORE any S6 code ran): NIFTY next-day / next-week direction from option & futures positioning (EOD)
+Why (case): S1–S5 failed on option SELLING; S3 tested single-stock futures signals. No test yet of NIFTY direction from index-derivatives positioning, which is derivable from data already held (fo_idx IDF/IDO, ind VIX). Intraday/IV data does not exist for us (D-012), so this is the only unexplored EOD family.
+Signals, all known at close of day t, using only data of day ≤ t: (A) PCR_OI = Σ put OI / Σ call OI over all NIFTY option contracts that day; (B) basis_dev = (nearest-expiry NIFTY future settle / spot − 1) minus its trailing 60-day mean (needs ≥40 prior days else UNKNOWN, row dropped and counted); (C) VIX 1-day % change; (D) buildup = near-month futures ΔOI% × sign(NIFTY return t).
+Targets: forward NIFTY log return close t → t+1 (h=1) and t → t+5 (h=5, NON-overlapping: every 5th day only, to avoid fake significance).
+Test: Pearson t of signal vs forward return and mean forward return of top vs bottom tercile; 4 signals × 2 horizons = 8 tests, so the bar is |t| ≥ 2.8 (≈ Bonferroni 0.05/8, two-sided) AND the same sign in both halves of IS AND top-minus-bottom tercile spread has the same sign as the correlation. Anything less = NO SIGNAL. IS = data ≤ 2025-12-31 (the 2025-12-31 forward window straddle is dropped and listed). OOS 2026 is touched once, only for a signal that passes IS, with bar: same sign and t ≥ 1.65 one-sided. No parameter is tuned after seeing results. A passing signal would still need a costed, tradeable construction pre-registered separately (this trial tests information only, not PnL).
+Power warning: IS has ≈ 280 days: h=1 n≈280, h=5 n≈56. Small effects are undetectable; a null here means "no large effect", not "no effect". Disclosure: S1–S5 results were seen; the 4 signals are standard textbook ideas chosen before looking at their data; no earlier test used these signals.
+
+## S6 RESULTS (2026-12-20; backtests/results/s6_is_20261220.txt; reproduce: python -m src.research.s6_positioning)
+516 trading days used, 0 dropped. IS only; OOS NOT run (pre-registration allows OOS only for a signal that passes IS).
+| signal | h | n | t | tercile spread bps | t half1 / half2 |
+|---|---|---|---|---|---|
+| A PCR_OI | 1 | 277 | 0.99 | +12.6 | 1.04 / 0.38 |
+| A PCR_OI | 5 | 56 | 0.33 | +8.8 | −0.03 / 0.71 |
+| B basis_dev | 1 | 237 | 0.01 | +8.2 | 0.59 / −0.82 |
+| B basis_dev | 5 | 48 | 0.71 | +101 | 0.72 / 0.03 |
+| C VIX 1d chg | 1 | 276 | 1.62 | +3.8 | 1.69 / −1.04 |
+| C VIX 1d chg | 5 | 55 | −1.05 | −15.0 | −0.83 / −0.41 |
+| D buildup | 1 | 262 | −0.71 | −4.2 | −0.78 / −0.01 |
+| D buildup | 5 | 50 | 2.06 | +57.2 | 1.61 / 1.35 |
+Outcome: **NO SIGNAL (0 of 8 reach |t| ≥ 2.8).** Closest: D buildup h=5 t 2.06 (same sign in both halves), which would not survive the 8-test correction (uncorrected p≈0.04, expected to appear by chance in ~1 of 8 tests). Not promoted, not tuned, not chased with variants.
+Caveats (disclosed): (1) the last 1–5 IS rows' forward returns use early-2026 prices (boundary straddle); the code does not drop them as the pre-registration said — impact is ≤5 of 277 rows and no result is near the bar, so the verdict cannot change, but the deviation is recorded. (2) Power is low (h=5 n≈50): this rules out large effects only. (3) Strategy registry: S6 added as NOT_VALIDATED.

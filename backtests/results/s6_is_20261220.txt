@@ -1,0 +1,11 @@
+days used 516; dropped 0: []
+== IS ==  bar: |t|>=2.8, same sign in both halves and in tercile spread
+     signal  h   n     t  spread_bps  t_half1  t_half2  PASS
+      A_pcr  1 277  0.99       12.60     1.04     0.38 False
+      A_pcr  5  56  0.33        8.81    -0.03     0.71 False
+B_basis_dev  1 237  0.01        8.19     0.59    -0.82 False
+B_basis_dev  5  48  0.71      100.98     0.72     0.03 False
+  C_vix_chg  1 276  1.62        3.76     1.69    -1.04 False
+  C_vix_chg  5  55 -1.05      -14.99    -0.83    -0.41 False
+  D_buildup  1 262 -0.71       -4.16    -0.78    -0.01 False
+  D_buildup  5  50  2.06       57.24     1.61     1.35 False
