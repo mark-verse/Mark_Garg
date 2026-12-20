@@ -66,3 +66,12 @@ Repo was empty; created layout and placeholder files. No code, no tests (pytest 
 - Conclusion: no exit rule on EOD data fixes the loss class; the loss is structural to selling weekly put spreads. No profit-making fix exists in the data we have. The risk-compliant containment stays: S1/S2/S5/S7 blocked, gate blocks sizing > 1% risk.
 - Today (Sunday): no trades, no losses; daily report + PNL_SUMMARY regenerated. Tests 127 pass. Not pushed (human instruction).
 - Next priority: data (intraday/bid-ask/IV, capital, broker) — no further EOD stop/filter variants.
+
+## RESEARCH PAUSED (2026-12-20, human decision: "Pause research")
+No new strategy research or EOD backtest variants until the human supplies the items below. The daily runner and health checks may still run (they only report; PAPER mode, no entries are possible: capital unknown, no eligible strategy).
+NEEDS HUMAN DECISION:
+1. Capital figure (₹) for sizing and the 1% risk rule.
+2. Broker choice and verified charge rates (config/costs.yaml is UNVERIFIED).
+3. An intraday + bid/ask + implied-volatility data source (or a broker API) so S1-style structures can be tested on real fills.
+4. GitHub write access for the pushing identity (11 commits unpushed; push returned 403).
+Resume trigger: any of 1-3 arrives. First task then: re-run S1 family with real fills under a new pre-registration; do not retry EOD stop/filter variants (D-023).
