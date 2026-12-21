@@ -1,5 +1,5 @@
 # Opening Range Breakout (ORB): build checklist (S8, NOT STARTED)
-Status: plan only. No code, no backtest, no result. Research is paused (PROGRESS.md) until the human supplies the data source in step 1.
+Status: plan only (instrument chosen: cash equities, no options). No code, no backtest, no result. Research is paused (PROGRESS.md) until the human supplies the data source in step 1.
 Source: the human's spoken description (voice call, 2026-12-21; transcript unverified). Every number below is either from that description and marked GUESS, or from PROMPT.md and marked SPEC. Nothing here is evidence yet (D-009 ledger rule).
 
 ## Rule as described
@@ -24,9 +24,14 @@ Source: the human's spoken description (voice call, 2026-12-21; transcript unver
 ## Report (every figure after costs, with the no-cost figure beside it)
 Trade count (judge nothing under about 300 trades), win rate, average win and average loss in R, profit factor (bar 1.3 = GUESS; PROMPT §7 gates also apply), expectancy per trade, max drawdown, worst losing streak, total costs paid, number of days skipped by each rule (wide range, no breakout, after 14:45, missing data) so no skip is silent.
 
-## Open decisions (NEEDS HUMAN DECISION)
-- **Instrument**: the description uses cash-equity shares; PROMPT.md covers NIFTY/BANKNIFTY F&O (futures or option buying). Which one?
-- **Capital**: ₹50,000 was said on the call (voice record, unverified); `config/settings.yaml` still has capital null. Confirm in writing before it is used. At ₹50,000 the 1% risk is ₹500, below one NIFTY futures lot's typical risk, so index futures may be infeasible at that size.
-- **Intraday data source and its cost.**
+## Decisions made by the human (2026-12-21)
+- **Instrument: cash equities first** (or the NIFTY index through a NIFTY ETF; index futures are a later option). **No options** in the first test: wide spreads, expiry effects and different taxes would muddy it. Index futures are also too large for the 1% rule at ₹50,000 (one lot's stop risk exceeds ₹500).
+- Consequence to handle: PROMPT.md is written for NIFTY/BANKNIFTY F&O (§2–§6, §9 costs). Cash equity intraday needs its own cost model (brokerage, STT on the sell side, exchange charges, GST, stamp duty on the buy side) as a new section in `config/costs.yaml`, every rate UNVERIFIED until checked against the broker's charge sheet. The ≈ ₹70–75 round-trip figure from the call is from memory and is not an input. The §6 risk rules (1% risk, 2% daily, 3 positions, SL on every position, flat by 15:15) apply unchanged.
+- Which stocks: NOT decided. Pick the universe BEFORE looking at any results (for example a fixed liquid list such as NIFTY 50 constituents as of the start date, to avoid survivorship bias) and record it in TRIALS.md.
+
+## Still needed from the human (NEEDS HUMAN DECISION)
+- **Capital**: ₹50,000 was stated in conversation; `config/settings.yaml` still has capital null, so the gate treats it as UNKNOWN. Confirm and I will set it.
+- **Intraday data source** (minute bars for the chosen stocks/ETF, years of history, adjusted for splits/bonus) and its cost. Step 1 is blocked on this.
 - **Candle size** for the breakout close.
-Verified-claim note: the voice assistant said "the earlier research kept running into" the lack of minute data. That is accurate for this repo (S1–S7 were end-of-day; see D-012, TRIALS.md, PROGRESS.md iteration 9), not something new.
+- **Broker** and its verified charge sheet.
+Verified-claim note: the voice assistant said earlier research kept hitting the end-of-day data wall. That is accurate for this repo (S1–S7 were end-of-day; see D-012, TRIALS.md, PROGRESS.md iteration 9).
