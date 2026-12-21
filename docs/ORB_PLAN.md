@@ -24,6 +24,17 @@ Source: the human's spoken description (voice call, 2026-12-21; transcript unver
 ## Report (every figure after costs, with the no-cost figure beside it)
 Trade count (judge nothing under about 300 trades), win rate, average win and average loss in R, profit factor (bar 1.3 = GUESS; PROMPT §7 gates also apply), expectancy per trade, max drawdown, worst losing streak, total costs paid, number of days skipped by each rule (wide range, no breakout, after 14:45, missing data) so no skip is silent.
 
+## Step 1 findings so far: minute-bar sources checked 2026-12-21 (real calls, none usable)
+| source | result |
+|---|---|
+| NSE archives (bhavcopy, index files) | end-of-day only; no intraday history exists there |
+| FMP connector | chart tool exposes only end-of-day endpoints here; earlier price/quote/index calls for NSE were refused as "requires a higher plan" |
+| Alpha Vantage connector | SYMBOL_SEARCH for Reliance NSE returned no matches; TIME_SERIES_INTRADAY for RELIANCE.BSE returned "premium endpoint". UNKNOWN whether a paid key would cover NSE/BSE minute bars; not verified |
+| Composio: Wealthnow | minute bars for US-listed tickers only; needs a Pro plan and a connection |
+| Composio: Finnhub candles | premium; not in the instant-account list; Indian exchange coverage not verified |
+| TextToQuant | crypto only on this plan |
+Not checked (needs the human's account or a network/credential change): broker historical-data APIs (e.g. Zerodha Kite Connect, Upstox, Angel One SmartAPI, Dhan) and paid vendors. From memory only, unverified: several offer minute candles for NSE equities with limited history per request; confirm depth, adjustment for splits/bonus, price and terms on their sites before relying on any of them.
+
 ## Decisions made by the human (2026-12-21)
 - **Instrument: cash equities first** (or the NIFTY index through a NIFTY ETF; index futures are a later option). **No options** in the first test: wide spreads, expiry effects and different taxes would muddy it. Index futures are also too large for the 1% rule at ₹50,000 (one lot's stop risk exceeds ₹500).
 - Consequence to handle: PROMPT.md is written for NIFTY/BANKNIFTY F&O (§2–§6, §9 costs). Cash equity intraday needs its own cost model (brokerage, STT on the sell side, exchange charges, GST, stamp duty on the buy side) as a new section in `config/costs.yaml`, every rate UNVERIFIED until checked against the broker's charge sheet. The ≈ ₹70–75 round-trip figure from the call is from memory and is not an input. The §6 risk rules (1% risk, 2% daily, 3 positions, SL on every position, flat by 15:15) apply unchanged.
