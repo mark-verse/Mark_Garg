@@ -8,3 +8,4 @@ __pycache__/
 .claude/settings.local.json
 state/cache/
 state/min1_*.log
+data/consolidated/
