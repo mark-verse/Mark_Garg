@@ -35,6 +35,20 @@ Trade count (judge nothing under about 300 trades), win rate, average win and av
 | TextToQuant | crypto only on this plan |
 Not checked (needs the human's account or a network/credential change): broker historical-data APIs (e.g. Zerodha Kite Connect, Upstox, Angel One SmartAPI, Dhan) and paid vendors. From memory only, unverified: several offer minute candles for NSE equities with limited history per request; confirm depth, adjustment for splits/bonus, price and terms on their sites before relying on any of them.
 
+## Angel One SmartAPI check (2026-12-21; web research only, NO API call made)
+Sources: smartapi.angelone.in FAQ and forum release notes, plus third-party summaries (indfolio.com, algodevelop.com). Treat third-party figures as UNVERIFIED until the official docs/quotas are confirmed on the account.
+| question | finding | status |
+|---|---|---|
+| Cost | SmartAPI incl. historical data is free; normal brokerage/taxes on trades still apply | official FAQ (YES) |
+| NSE equity intraday depth | from 2016-01-01 per an Angel One moderator (2024-03 forum post); one user reports 15-min data only from 2016-10-03, so the real start must be checked per symbol | OFFICIAL but UNVERIFIED in practice |
+| Minute request size | ONE_MINUTE: 30 days per request (max 8,000 records); FIVE_MINUTE 100 days | official release note; 30-day cap means ~120 requests per stock per decade |
+| Rate limits | historical candles: official table says 3/s, 120/min, 5,000/hour; a third-party page says 2/s, 40/min, 2,000/hour. CONFLICT: use the stricter until checked | UNKNOWN |
+| Split/bonus adjustment | NOT adjusted for corporate actions (the SmartAPI FAQ, quoted by a third party). A 1:1 bonus looks like a −50% overnight move and would fake stop-outs and breakouts | **We must adjust ourselves or exclude affected days; needs a corporate-actions source. NEEDS DECISION** |
+| Access | login needs client code + PIN + TOTP; an app/API key is created on the SmartAPI portal; API order execution needs a registered static IP (from 2026-04-01) but we only read data | official docs via third party |
+| Network | the sandbox allowlist does not include Angel One hosts; adding them needs the human's approval (update_environment prompt) | BLOCKED until approved |
+Next (only after Abinash fills `.env` and says go): approve network host, make ONE test request for one liquid stock and one day, check timestamps/gaps/volume, then backfill the pre-registered stock list with a gap report (D-005: missing minutes are excluded and counted, never filled).
+Credentials: `.env` (gitignored, empty slots for ANGEL_API_KEY, ANGEL_API_SECRET, ANGEL_CLIENT_ID, ANGEL_PIN, ANGEL_TOTP_SECRET). `.env.example` lists the names only.
+
 ## Decisions made by the human (2026-12-21)
 - **Instrument: cash equities first** (or the NIFTY index through a NIFTY ETF; index futures are a later option). **No options** in the first test: wide spreads, expiry effects and different taxes would muddy it. Index futures are also too large for the 1% rule at ₹50,000 (one lot's stop risk exceeds ₹500).
 - Consequence to handle: PROMPT.md is written for NIFTY/BANKNIFTY F&O (§2–§6, §9 costs). Cash equity intraday needs its own cost model (brokerage, STT on the sell side, exchange charges, GST, stamp duty on the buy side) as a new section in `config/costs.yaml`, every rate UNVERIFIED until checked against the broker's charge sheet. The ≈ ₹70–75 round-trip figure from the call is from memory and is not an input. The §6 risk rules (1% risk, 2% daily, 3 positions, SL on every position, flat by 15:15) apply unchanged.
