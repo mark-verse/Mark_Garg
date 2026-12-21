@@ -39,7 +39,9 @@ def test_shape_is_identical_for_every_outcome(tmp_path):
 
 
 def test_unknown_inputs_make_status_degraded_never_nothing_to_do(tmp_path):
-    root = mkroot(tmp_path, {"S1": {"status": "REJECTED"}}, {"2026-12-15": "TRADING"})
+    import yaml as _y
+    s = {**_y.safe_load(open("config/settings.yaml")), "capital_inr": None}   # hermetic: this test is about UNKNOWN capital, whatever the live setting is
+    root = mkroot(tmp_path, {"S1": {"status": "REJECTED"}}, {"2026-12-15": "TRADING"}, settings=s)
     r = go(root, "2026-12-15T10:30:00")
     assert r["status"] == "DEGRADED" and "capital_known" in r["unknowns"] and r["data"]["trades_placed"] == 0
     assert "no strategy is eligible" in r["data"]["reason"] and EXIT_CODE[r["status"]] == 10

@@ -22,7 +22,7 @@ def test_incident_d007_unpushed_commits_are_visible_not_fatal_and_unknown_upstre
 
 
 def test_incident_d008_null_capital_is_unknown_and_missing_broker_is_no(tmp_path):
-    c = by(health.checks(root(tmp_path), git_count=lambda _: 0))
+    c = by(health.checks(root(tmp_path / "n", capital_inr=None, broker=None), git_count=lambda _: 0))   # explicit: hermetic, never reads the live capital setting
     assert c["capital_known"].state is Tri.UNKNOWN and c["broker_configured"].state is Tri.NO
     c = by(health.checks(root(tmp_path / "x", capital_inr=500000, broker="dhan"), git_count=lambda _: 0))
     assert c["capital_known"].state is Tri.YES and c["broker_configured"].state is Tri.YES

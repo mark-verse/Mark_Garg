@@ -29,8 +29,9 @@ Trade count (judge nothing under about 300 trades), win rate, average win and av
 - Consequence to handle: PROMPT.md is written for NIFTY/BANKNIFTY F&O (§2–§6, §9 costs). Cash equity intraday needs its own cost model (brokerage, STT on the sell side, exchange charges, GST, stamp duty on the buy side) as a new section in `config/costs.yaml`, every rate UNVERIFIED until checked against the broker's charge sheet. The ≈ ₹70–75 round-trip figure from the call is from memory and is not an input. The §6 risk rules (1% risk, 2% daily, 3 positions, SL on every position, flat by 15:15) apply unchanged.
 - Which stocks: NOT decided. Pick the universe BEFORE looking at any results (for example a fixed liquid list such as NIFTY 50 constituents as of the start date, to avoid survivorship bias) and record it in TRIALS.md.
 
+- **Capital: ₹50,000, confirmed by the human in writing 2026-12-21**, set in `config/settings.yaml`; 1% risk = ₹500 per trade. Both are starting points to tune, not a verified account balance. At this size fixed costs (≈15% of the risk by the call's unverified estimate) weigh heavily, and a ₹10,000 start would change sizing a lot. (No ₹10,000 backtest exists in this repo; earlier research assumed ₹5L (S1) and ₹10L (S2).)
+
 ## Still needed from the human (NEEDS HUMAN DECISION)
-- **Capital**: ₹50,000 was stated in conversation; `config/settings.yaml` still has capital null, so the gate treats it as UNKNOWN. Confirm and I will set it.
 - **Intraday data source** (minute bars for the chosen stocks/ETF, years of history, adjusted for splits/bonus) and its cost. Step 1 is blocked on this.
 - **Candle size** for the breakout close.
 - **Broker** and its verified charge sheet.

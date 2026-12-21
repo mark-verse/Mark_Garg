@@ -1,6 +1,6 @@
 MODE: PAPER
 AUTO_PUSH: true
-capital_inr: null   # NEEDS HUMAN DECISION
+capital_inr: 50000   # stated by the human 2026-12-21 as the starting capital for the ORB plan; a starting point to tune, not a verified account balance
 broker: null        # NEEDS HUMAN DECISION
 max_orders_per_sec: 2
 disabled_strategies: [S1, S2]   # RCA-20261218-01/02: failed OOS, no validated fix

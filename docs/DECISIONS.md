@@ -140,3 +140,9 @@ tests/test_docs_trace.py checks that every D-id used anywhere in the code/config
 - Decision: `mtm_stop_mult` exists in `src/backtest/eod_spread.py` for reproducibility but defaults to None and S7 is REJECTED in the registry; OOS was NOT run (pre-registered: OOS only after an IS pass). Do not enable it, and do not sweep the multiplier after seeing this: a different value would be a new pre-registered trial.
 - Guard: tests/test_eod_spread.py::test_mtm_stop_fires_when_buyback_reaches_mult_times_credit ; tests/test_eod_spread.py::test_mtm_stop_not_fired_below_threshold_and_default_off ; tests/test_eod_spread.py::test_mtm_stop_missing_marks_are_counted_not_guessed
 - Revisit when: intraday data exists (a stop on real fills could behave differently), or a stop is proposed that is not a close-based mark trigger.
+
+## D-024 Tests must not depend on the live capital setting
+- Incident (OBSERVED, 2026-12-21): setting `capital_inr: 50000` in config/settings.yaml broke two tests (test_health, test_runner) that copied the live settings and silently assumed capital was null. A real configuration change made the suite fail for the wrong reason, and could equally have hidden a regression.
+- Decision: tests that are about UNKNOWN capital set `capital_inr: None` explicitly in their synthetic root. Live config is a starting point, never a test fixture's assumption.
+- Guard: tests/test_health.py::test_incident_d008_null_capital_is_unknown_and_missing_broker_is_no ; tests/test_runner.py::test_unknown_inputs_make_status_degraded_never_nothing_to_do
+- Revisit when: more config values are added that tests copy from the live files.
