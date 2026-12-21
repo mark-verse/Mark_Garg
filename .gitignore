@@ -10,3 +10,4 @@ state/cache/
 state/min1_*.log
 data/consolidated/
 data/excel/
+state/xlsx_build.log
