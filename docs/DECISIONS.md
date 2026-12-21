@@ -146,3 +146,15 @@ tests/test_docs_trace.py checks that every D-id used anywhere in the code/config
 - Decision: tests that are about UNKNOWN capital set `capital_inr: None` explicitly in their synthetic root. Live config is a starting point, never a test fixture's assumption.
 - Guard: tests/test_health.py::test_incident_d008_null_capital_is_unknown_and_missing_broker_is_no ; tests/test_runner.py::test_unknown_inputs_make_status_degraded_never_nothing_to_do
 - Revisit when: more config values are added that tests copy from the live files.
+
+## D-025 A minute-bar stock-day is usable only with all 360 bars 09:15–15:14; nothing is filled
+- Incident (OBSERVED, 2026-12-21): a 2-window SBIN download test showed the "375 bars per day" assumption was wrong. Most days are continuous 09:15–15:14 then a gap and one stray late bar (15:29, or 15:38/15:39 from 2026-12-07); two days have the full 375; the 2026-11-08 Sunday special session has 56 bars. A rule that needed the 15:15 bar would have failed on most days, and filling the gap would have invented prices.
+- Decision: S8 Amendment 1: usable day = all minutes 09:15..15:14 present; later bars ignored and counted; exit uses the 15:14 close; partial days and days whose open jumps > 20% from the previous close (possible unadjusted corporate action) are excluded AND counted per stock. Written into TRIALS.md before any ORB result existed.
+- Guard: tests/test_orb.py::test_partial_or_missing_minutes_day_is_unusable_never_filled ; tests/test_run_orb.py::test_train_and_test_windows_split_on_the_fixed_date_and_every_skip_is_counted
+- Revisit when: the full download's per-stock quality table (partial / UNKNOWN counts) is read; if a large share of days is excluded the amendment must be re-examined, not the data massaged.
+
+## D-026 Costs are charged on every ORB trade, wins and losses, and the no-cost figure is always printed beside it
+- Incident (ANTICIPATED, from the human's brief and the voice walk-through: a 1R win nets about 85% of R after ≈ ₹65–75 of fixed costs, a loss costs more than 1R): a strategy that looks fine before costs can lose after them, especially with a tight stop and small lots. Equity intraday rates (`eq_*` in config/costs.yaml) are UNVERIFIED from memory.
+- Decision: `equity_intraday_charges` is applied to both legs of every trade in `orb.settle`; the driver prints after-costs, no-costs and 2× costs for every variant.
+- Guard: tests/test_orb.py::test_costs_charged_on_wins_and_losses_and_never_negative ; tests/test_run_orb.py::test_stage_a_and_b_run_and_charge_costs_on_every_trade
+- Revisit when: the human verifies the rates against the broker's charge sheet.

@@ -7,3 +7,4 @@ __pycache__/
 .claude/*.local.md
 .claude/settings.local.json
 state/cache/
+state/min1_*.log

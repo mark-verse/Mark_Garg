@@ -6,7 +6,8 @@ Ledger status: OK (rows>0) | EMPTY (API answered with no rows: UNKNOWN, e.g. not
 import argparse, csv, datetime as dt, os, sys, time
 from src.data import angel
 
-OUT = "data/raw/min1"; LEDGER = f"{OUT}/_ledger.csv"; WIN_DAYS = 28
+OUT = "data/raw/min1"; WIN_DAYS = 28
+LEDGER = f"{OUT}/_ledger.csv"   # overwritten per shard in main(); done_set reads every _ledger*.csv
 FIELDS = ["symbol", "window_start", "window_end", "status", "rows", "reason", "fetched_at"]
 
 
@@ -17,9 +18,9 @@ def windows(start: dt.date, end: dt.date):
 
 
 def done_set(retry_errors: bool) -> set:
-    if not os.path.exists(LEDGER): return set()
+    import glob
     ok = {"OK", "EMPTY"} if retry_errors else {"OK", "EMPTY", "ERROR"}
-    return {(r["symbol"], r["window_start"]) for r in csv.DictReader(open(LEDGER)) if r["status"] in ok}
+    return {(r["symbol"], r["window_start"]) for p in glob.glob(f"{OUT}/_ledger*.csv") for r in csv.DictReader(open(p)) if r["status"] in ok}
 
 
 def log_row(row: dict):
@@ -33,10 +34,13 @@ def log_row(row: dict):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--symbols", default=""); a.add_argument("--start", default="2021-01-01"); a.add_argument("--end", default="2026-12-18")
-    a.add_argument("--retry-errors", action="store_true"); a.add_argument("--max-windows", type=int, default=0)
+    a.add_argument("--retry-errors", action="store_true"); a.add_argument("--shard", default="0/1"); a.add_argument("--max-windows", type=int, default=0)
     x = a.parse_args()
     uni = list(csv.DictReader(open("data/ref/nifty100_universe.csv")))
     if x.symbols: uni = [u for u in uni if u["symbol"] in x.symbols.split(",")]
+    global LEDGER
+    i, k = map(int, x.shard.split("/")); uni = [u for j, u in enumerate(uni) if j % k == i]   # shard by symbol: no two workers share a file
+    LEDGER = f"{OUT}/_ledger_{i}.csv" if k > 1 else LEDGER
     env = angel.load_env(); os.makedirs(OUT, exist_ok=True)
     lr = angel.login(env)
     if not lr.ok: print("LOGIN FAILED:", lr.reason); sys.exit(2)
