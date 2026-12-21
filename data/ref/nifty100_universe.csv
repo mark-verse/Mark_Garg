@@ -1,0 +1,101 @@
+symbol,name,isin,token,angel_symbol,industry
+ABB,ABB India Ltd.,INE117A01022,13,ABB-EQ,Capital Goods
+ADANIENSOL,Adani Energy Solutions Ltd.,INE931S01010,10217,ADANIENSOL-EQ,Power
+ADANIENT,Adani Enterprises Ltd.,INE423A01024,25,ADANIENT-EQ,Metals & Mining
+ADANIGREEN,Adani Green Energy Ltd.,INE364U01010,3563,ADANIGREEN-EQ,Power
+ADANIPORTS,Adani Ports and Special Economic Zone Ltd.,INE742F01042,15083,ADANIPORTS-EQ,Services
+ADANIPOWER,Adani Power Ltd.,INE814H01029,17388,ADANIPOWER-EQ,Power
+AMBUJACEM,Ambuja Cements Ltd.,INE079A01024,1270,AMBUJACEM-EQ,Construction Materials
+APOLLOHOSP,Apollo Hospitals Enterprise Ltd.,INE437A01024,157,APOLLOHOSP-EQ,Healthcare
+ASIANPAINT,Asian Paints Ltd.,INE021A01026,236,ASIANPAINT-EQ,Consumer Durables
+DMART,Avenue Supermarts Ltd.,INE192R01011,19913,DMART-EQ,Consumer Services
+AXISBANK,Axis Bank Ltd.,INE238A01034,5900,AXISBANK-EQ,Financial Services
+BSE,BSE Ltd.,INE118H01025,19585,BSE-EQ,Financial Services
+BAJAJ-AUTO,Bajaj Auto Ltd.,INE917I01010,16669,BAJAJ-AUTO-EQ,Automobile and Auto Components
+BAJFINANCE,Bajaj Finance Ltd.,INE296A01032,317,BAJFINANCE-EQ,Financial Services
+BAJAJFINSV,Bajaj Finserv Ltd.,INE918I01026,16675,BAJAJFINSV-EQ,Financial Services
+BAJAJHLDNG,Bajaj Holdings & Investment Ltd.,INE118A01012,305,BAJAJHLDNG-EQ,Financial Services
+BANKBARODA,Bank of Baroda,INE028A01039,4668,BANKBARODA-EQ,Financial Services
+BEL,Bharat Electronics Ltd.,INE263A01024,383,BEL-EQ,Capital Goods
+BPCL,Bharat Petroleum Corporation Ltd.,INE029A01011,526,BPCL-EQ,Oil Gas & Consumable Fuels
+BHARTIARTL,Bharti Airtel Ltd.,INE397D01024,10604,BHARTIARTL-EQ,Telecommunication
+BOSCHLTD,Bosch Ltd.,INE323A01026,2181,BOSCHLTD-EQ,Automobile and Auto Components
+BRITANNIA,Britannia Industries Ltd.,INE216A01030,547,BRITANNIA-EQ,Fast Moving Consumer Goods
+CGPOWER,CG Power and Industrial Solutions Ltd.,INE067A01029,760,CGPOWER-EQ,Capital Goods
+CANBK,Canara Bank,INE476A01022,10794,CANBK-EQ,Financial Services
+CHOLAFIN,Cholamandalam Investment and Finance Company Ltd.,INE121A01024,685,CHOLAFIN-EQ,Financial Services
+CIPLA,Cipla Ltd.,INE059A01026,694,CIPLA-EQ,Healthcare
+COALINDIA,Coal India Ltd.,INE522F01014,20374,COALINDIA-EQ,Oil Gas & Consumable Fuels
+CUMMINSIND,Cummins India Ltd.,INE298A01020,1901,CUMMINSIND-EQ,Capital Goods
+DLF,DLF Ltd.,INE271C01023,14732,DLF-EQ,Realty
+DIVISLAB,Divi's Laboratories Ltd.,INE361B01024,10940,DIVISLAB-EQ,Healthcare
+DRREDDY,Dr. Reddy's Laboratories Ltd.,INE089A01031,881,DRREDDY-EQ,Healthcare
+EICHERMOT,Eicher Motors Ltd.,INE066A01021,910,EICHERMOT-EQ,Automobile and Auto Components
+ETERNAL,Eternal Ltd.,INE758T01015,5097,ETERNAL-EQ,Consumer Services
+GAIL,GAIL (India) Ltd.,INE129A01019,4717,GAIL-EQ,Oil Gas & Consumable Fuels
+GODREJCP,Godrej Consumer Products Ltd.,INE102D01028,10099,GODREJCP-EQ,Fast Moving Consumer Goods
+GRASIM,Grasim Industries Ltd.,INE047A01021,1232,GRASIM-EQ,Construction Materials
+HCLTECH,HCL Technologies Ltd.,INE860A01027,7229,HCLTECH-EQ,Information Technology
+HDFCAMC,HDFC Asset Management Company Ltd.,INE127D01025,4244,HDFCAMC-EQ,Financial Services
+HDFCBANK,HDFC Bank Ltd.,INE040A01034,1333,HDFCBANK-EQ,Financial Services
+HDFCLIFE,HDFC Life Insurance Company Ltd.,INE795G01014,467,HDFCLIFE-EQ,Financial Services
+HINDALCO,Hindalco Industries Ltd.,INE038A01020,1363,HINDALCO-EQ,Metals & Mining
+HAL,Hindustan Aeronautics Ltd.,INE066F01020,2303,HAL-EQ,Capital Goods
+HINDUNILVR,Hindustan Unilever Ltd.,INE030A01027,1394,HINDUNILVR-EQ,Fast Moving Consumer Goods
+HINDZINC,Hindustan Zinc Ltd.,INE267A01025,1424,HINDZINC-EQ,Metals & Mining
+POWERINDIA,Hitachi Energy India Ltd.,INE07Y701011,18457,POWERINDIA-EQ,Capital Goods
+HYUNDAI,Hyundai Motor India Ltd.,INE0V6F01027,25844,HYUNDAI-EQ,Automobile and Auto Components
+ICICIBANK,ICICI Bank Ltd.,INE090A01021,4963,ICICIBANK-EQ,Financial Services
+ITC,ITC Ltd.,INE154A01025,1660,ITC-EQ,Fast Moving Consumer Goods
+IOC,Indian Oil Corporation Ltd.,INE242A01010,1624,IOC-EQ,Oil Gas & Consumable Fuels
+IRFC,Indian Railway Finance Corporation Ltd.,INE053F01010,2029,IRFC-EQ,Financial Services
+INFY,Infosys Ltd.,INE009A01021,1594,INFY-EQ,Information Technology
+INDIGO,InterGlobe Aviation Ltd.,INE646L01027,11195,INDIGO-EQ,Services
+JSWSTEEL,JSW Steel Ltd.,INE019A01038,11723,JSWSTEEL-EQ,Metals & Mining
+JINDALSTEL,Jindal Steel Ltd.,INE749A01030,6733,JINDALSTEL-EQ,Metals & Mining
+JIOFIN,Jio Financial Services Ltd.,INE758E01017,18143,JIOFIN-EQ,Financial Services
+KOTAKBANK,Kotak Mahindra Bank Ltd.,INE237A01036,1922,KOTAKBANK-EQ,Financial Services
+LTM,LTM Ltd.,INE214T01019,17818,LTM-EQ,Information Technology
+LT,Larsen & Toubro Ltd.,INE018A01030,11483,LT-EQ,Construction
+M&M,Mahindra & Mahindra Ltd.,INE101A01026,2031,M&M-EQ,Automobile and Auto Components
+MARUTI,Maruti Suzuki India Ltd.,INE585B01010,10999,MARUTI-EQ,Automobile and Auto Components
+MAXHEALTH,Max Healthcare Institute Ltd.,INE027H01010,22377,MAXHEALTH-EQ,Healthcare
+MAZDOCK,Mazagoan Dock Shipbuilders Ltd.,INE249Z01020,509,MAZDOCK-EQ,Capital Goods
+MUTHOOTFIN,Muthoot Finance Ltd.,INE414G01012,23650,MUTHOOTFIN-EQ,Financial Services
+NTPC,NTPC Ltd.,INE733E01010,11630,NTPC-EQ,Power
+NESTLEIND,Nestle India Ltd.,INE239A01024,17963,NESTLEIND-EQ,Fast Moving Consumer Goods
+ONGC,Oil & Natural Gas Corporation Ltd.,INE213A01029,2475,ONGC-EQ,Oil Gas & Consumable Fuels
+PIDILITIND,Pidilite Industries Ltd.,INE318A01026,2664,PIDILITIND-EQ,Chemicals
+POLYCAB,Polycab India Ltd.,INE455K01017,9590,POLYCAB-EQ,Capital Goods
+PFC,Power Finance Corporation Ltd.,INE134E01011,14299,PFC-EQ,Financial Services
+POWERGRID,Power Grid Corporation of India Ltd.,INE752E01010,14977,POWERGRID-EQ,Power
+PNB,Punjab National Bank,INE160A01022,10666,PNB-EQ,Financial Services
+RELIANCE,Reliance Industries Ltd.,INE002A01018,2885,RELIANCE-EQ,Oil Gas & Consumable Fuels
+SBILIFE,SBI Life Insurance Company Ltd.,INE123W01016,21808,SBILIFE-EQ,Financial Services
+MOTHERSON,Samvardhana Motherson International Ltd.,INE775A01035,4204,MOTHERSON-EQ,Automobile and Auto Components
+SHRIRAMFIN,Shriram Finance Ltd.,INE721A01047,4306,SHRIRAMFIN-EQ,Financial Services
+ENRIN,Siemens Energy India Ltd.,INE1NPP01017,756871,ENRIN-EQ,Capital Goods
+SIEMENS,Siemens Ltd.,INE003A01024,3150,SIEMENS-EQ,Capital Goods
+SOLARINDS,Solar Industries India Ltd.,INE343H01029,13332,SOLARINDS-EQ,Chemicals
+SBIN,State Bank of India,INE062A01020,3045,SBIN-EQ,Financial Services
+SUNPHARMA,Sun Pharmaceutical Industries Ltd.,INE044A01036,3351,SUNPHARMA-EQ,Healthcare
+TVSMOTOR,TVS Motor Company Ltd.,INE494B01023,8479,TVSMOTOR-EQ,Automobile and Auto Components
+TATACAP,Tata Capital Ltd.,INE976I01016,759265,TATACAP-EQ,Financial Services
+TCS,Tata Consultancy Services Ltd.,INE467B01029,11536,TCS-EQ,Information Technology
+TATACONSUM,Tata Consumer Products Ltd.,INE192A01025,3432,TATACONSUM-EQ,Fast Moving Consumer Goods
+TMCV,Tata Motors Ltd.,INE1TAE01010,759782,TMCV-EQ,Capital Goods
+TMPV,Tata Motors Passenger Vehicles Ltd.,INE155A01022,3456,TMPV-EQ,Automobile and Auto Components
+TATAPOWER,Tata Power Co. Ltd.,INE245A01021,3426,TATAPOWER-EQ,Power
+TATASTEEL,Tata Steel Ltd.,INE081A01020,3499,TATASTEEL-EQ,Metals & Mining
+TECHM,Tech Mahindra Ltd.,INE669C01036,13538,TECHM-EQ,Information Technology
+TITAN,Titan Company Ltd.,INE280A01028,3506,TITAN-EQ,Consumer Durables
+TORNTPHARM,Torrent Pharmaceuticals Ltd.,INE685A01028,3518,TORNTPHARM-EQ,Healthcare
+TRENT,Trent Ltd.,INE849A01020,1964,TRENT-EQ,Consumer Services
+ULTRACEMCO,UltraTech Cement Ltd.,INE481G01011,11532,ULTRACEMCO-EQ,Construction Materials
+UNIONBANK,Union Bank of India,INE692A01016,10753,UNIONBANK-EQ,Financial Services
+VBL,Varun Beverages Ltd.,INE200M01039,18921,VBL-EQ,Fast Moving Consumer Goods
+VAML,Vedanta Aluminium Metal Ltd.,INE1CDF01017,750174,VAML-EQ,Metals & Mining
+VEDL,Vedanta Ltd.,INE205A01025,3063,VEDL-EQ,Metals & Mining
+IDEA,Vodafone Idea Ltd.,INE669E01016,14366,IDEA-EQ,Telecommunication
+WIPRO,Wipro Ltd.,INE075A01022,3787,WIPRO-EQ,Information Technology
+ZYDUSLIFE,Zydus Lifesciences Ltd.,INE010B01027,7929,ZYDUSLIFE-EQ,Healthcare
