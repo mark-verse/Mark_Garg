@@ -1,0 +1,15 @@
+== last5 (all rupees per Rs 50,000)
+top 3, Rs 5,000 each               account Rs   50000: average   17358 worst   12492 up 21/21 drop  13236 charges  3555 | top picks costing more than one slot: 7%
+top 5, Rs 3,000 each               account Rs   50000: average    8581 worst    1774 up 21/21 drop  12926 charges  5397 | top picks costing more than one slot: 17%
+top 3, Rs 5,000 each               account Rs  500000: average   18086 worst   11810 up 21/21 drop  13500 charges  1425 | top picks costing more than one slot: 0%
+top 5, Rs 3,000 each               account Rs  500000: average   12441 worst    6956 up 21/21 drop  11220 charges  1808 | top picks costing more than one slot: 0%
+== 2017-21 (all rupees per Rs 50,000)
+top 3, Rs 5,000 each               account Rs   50000: average   19280 worst    8875 up 21/21 drop   9665 charges  2916 | top picks costing more than one slot: 1%
+top 5, Rs 3,000 each               account Rs   50000: average   13253 worst    7155 up 21/21 drop   7495 charges  4486 | top picks costing more than one slot: 9%
+top 3, Rs 5,000 each               account Rs  500000: average   22635 worst   11338 up 21/21 drop   9831 charges  1160 | top picks costing more than one slot: 0%
+top 5, Rs 3,000 each               account Rs  500000: average   19474 worst   14470 up 21/21 drop   7600 charges  1493 | top picks costing more than one slot: 0%
+== 2011-15 (all rupees per Rs 50,000)
+top 3, Rs 5,000 each               account Rs   50000: average   10967 worst    6155 up 21/21 drop   7460 charges  3262 | top picks costing more than one slot: 0%
+top 5, Rs 3,000 each               account Rs   50000: average    6026 worst    2332 up 21/21 drop   7315 charges  4784 | top picks costing more than one slot: 0%
+top 3, Rs 5,000 each               account Rs  500000: average   13637 worst    9388 up 21/21 drop   7205 charges  1282 | top picks costing more than one slot: 0%
+top 5, Rs 3,000 each               account Rs  500000: average   10446 worst    6537 up 21/21 drop   6377 charges  1602 | top picks costing more than one slot: 0%
