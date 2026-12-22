@@ -1,0 +1,26 @@
+G2_both_m0.5_f1.0  A[n= 813 net=  26883 PF=1.19 DD= 24.2%] B[n= 813 net=  22009 PF=1.15 DD= 26.7%] 2xA net= -13856 | C(report) net=  44900 PF=1.34 | yrs+=1 top1=27% 
+G2_both_m0.5_f0.5  A[n= 725 net=    369 PF=1.00 DD= 32.5%] B[n= 723 net=  -3001 PF=0.97 DD= 37.0%] 2xA net= -35745 | C(report) net=  16559 PF=1.16 | yrs+=1 top1=25% 
+G2_both_m1.0_f1.0  A[n= 841 net=  16366 PF=1.17 DD= 19.3%] B[n= 841 net=   5697 PF=1.05 DD= 31.2%] 2xA net= -17201 | C(report) net=  34431 PF=1.39 | yrs+=1 top1=28% 
+G2_both_m1.0_f0.5  A[n= 746 net=  -4286 PF=0.94 DD= 33.3%] B[n= 744 net= -13642 PF=0.83 DD= 45.9%] 2xA net= -33517 | C(report) net=  11498 PF=1.16 | yrs+=1 top1=27% 
+G2_long_m0.5_f1.0  A[n= 339 net=   1221 PF=1.02 DD= 23.0%] B[n= 339 net=   -872 PF=0.99 DD= 25.9%] 2xA net= -15558 | C(report) net=   8989 PF=1.16 | yrs+=1 top1=36% 
+G2_long_m0.5_f0.5  A[n= 293 net=  -5114 PF=0.89 DD= 18.3%] B[n= 293 net=  -6834 PF=0.85 DD= 19.9%] 2xA net= -19733 | C(report) net=   1661 PF=1.04 | yrs+=2 top1=30% 
+G2_long_m1.0_f1.0  A[n= 347 net=   4099 PF=1.11 DD= 12.3%] B[n= 347 net=  -1098 PF=0.97 DD= 19.3%] 2xA net=  -8800 | C(report) net=  10892 PF=1.31 | yrs+=1 top1=34% 
+G2_long_m1.0_f0.5  A[n= 300 net=  -3404 PF=0.88 DD= 13.6%] B[n= 300 net=  -8032 PF=0.75 DD= 19.9%] 2xA net= -14394 | C(report) net=   2350 PF=1.09 | yrs+=1 top1=29% 
+G2_short_m0.5_f1.0 A[n= 495 net=  21977 PF=1.25 DD= 17.5%] B[n= 495 net=  19449 PF=1.22 DD= 20.0%] 2xA net=  -3677 | C(report) net=  32685 PF=1.40 | yrs+=2 top1=22% 
+G2_short_m0.5_f0.5 A[n= 447 net=   1507 PF=1.02 DD= 26.9%] B[n= 445 net=     15 PF=1.00 DD= 28.9%] 2xA net= -21138 | C(report) net=  11255 PF=1.17 | yrs+=1 top1=22% 
+G2_short_m1.0_f1.0 A[n= 511 net=  10354 PF=1.17 DD= 16.6%] B[n= 511 net=   4779 PF=1.07 DD= 22.9%] 2xA net= -11128 | C(report) net=  22084 PF=1.38 | yrs+=2 top1=25% 
+G2_short_m1.0_f0.5 A[n= 459 net=  -3343 PF=0.93 DD= 27.3%] B[n= 457 net=  -8196 PF=0.85 DD= 33.5%] 2xA net= -22150 | C(report) net=   6999 PF=1.15 | yrs+=1 top1=25% 
+G3_both_m0.5_f1.0  A[n= 443 net=  18559 PF=1.26 DD= 13.0%] B[n= 443 net=  16098 PF=1.22 DD= 13.5%] 2xA net=  -3176 | C(report) net=  30020 PF=1.46 | yrs+=3 top1=32% 
+G3_both_m0.5_f0.5  A[n= 401 net=   3033 PF=1.05 DD= 13.4%] B[n= 399 net=   1356 PF=1.02 DD= 14.2%] 2xA net= -15810 | C(report) net=  13337 PF=1.26 | yrs+=2 top1=28% 
+G3_both_m1.0_f1.0  A[n= 444 net=   9168 PF=1.23 DD=  6.8%] B[n= 444 net=   -326 PF=0.99 DD= 14.4%] 2xA net=  -4006 | C(report) net=  15390 PF=1.41 | yrs+=3 top1=31% 
+G3_both_m1.0_f0.5  A[n= 403 net=   1631 PF=1.05 DD=  7.8%] B[n= 401 net=  -6702 PF=0.82 DD= 18.0%] 2xA net=  -9893 | C(report) net=   7204 PF=1.25 | yrs+=2 top1=27% 
+G3_long_m0.5_f1.0  A[n= 208 net=   9750 PF=1.30 DD=  9.8%] B[n= 208 net=   8421 PF=1.25 DD= 10.4%] 2xA net=   -197 | C(report) net=  15099 PF=1.51 | yrs+=3 top1=37% 
+G3_long_m0.5_f0.5  A[n= 181 net=   3541 PF=1.15 DD=  5.6%] B[n= 181 net=   2325 PF=1.10 DD=  6.0%] 2xA net=  -5038 | C(report) net=   8164 PF=1.40 | yrs+=3 top1=31% 
+G3_long_m1.0_f1.0  A[n= 209 net=   4739 PF=1.25 DD=  4.6%] B[n= 209 net=     20 PF=1.00 DD=  7.7%] 2xA net=  -1172 | C(report) net=   7419 PF=1.43 | yrs+=3 top1=37% 
+G3_long_m1.0_f0.5  A[n= 183 net=   2970 PF=1.26 DD=  3.2%] B[n= 183 net=  -1234 PF=0.91 DD=  5.9%] 2xA net=  -2121 | C(report) net=   5244 PF=1.52 | yrs+=3 top1=31% 
+G3_short_m0.5_f1.0 A[n= 241 net=   7238 PF=1.18 DD= 13.5%] B[n= 241 net=   6144 PF=1.15 DD= 14.1%] 2xA net=  -4941 | C(report) net=  13538 PF=1.36 | yrs+=1 top1=28% 
+G3_short_m0.5_f0.5 A[n= 225 net=  -2406 PF=0.93 DD= 18.1%] B[n= 223 net=  -2830 PF=0.92 DD= 18.3%] 2xA net= -13001 | C(report) net=   3441 PF=1.10 | yrs+=1 top1=28% 
+G3_short_m1.0_f1.0 A[n= 242 net=   2488 PF=1.10 DD= 10.0%] B[n= 242 net=  -2418 PF=0.91 DD= 13.6%] 2xA net=  -5005 | C(report) net=   6147 PF=1.28 | yrs+=2 top1=25% 
+G3_short_m1.0_f0.5 A[n= 226 net=  -3143 PF=0.86 DD= 12.8%] B[n= 224 net=  -7386 PF=0.70 DD= 19.8%] 2xA net=  -9771 | C(report) net=    254 PF=1.01 | yrs+=1 top1=27% 
+SELECTION: NO FINALIST. S11 REJECTED on TRAIN; TEST untouched. Closest by case-B net (diagnostic only):
+  EDGE G2_both_m0.5_f1.0: net by year (case A) {'2021': 34473, '2022': -5302, '2023': -2010, '2024': -278, '2025': 0, '2026': 0} | by side {'long': 4331, 'short': 22552} | top-3 stocks' share of wins [(0.27, 'ADANIPOWER'), (0.2, 'ADANIGREEN'), (0.18, 'ADANIENSOL')] | trades on news days 39 | net excluding 5 best trades 17658

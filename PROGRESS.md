@@ -87,3 +87,6 @@ Costs now from Angel One's public pricing (brokerage min(Rs 20, 0.1%), min Rs 5;
 
 ## Cost rate fixed (2026-12-22)
 Brokerage fixed at the standard Angel One rate (lower of Rs 20 or 0.1%, min Rs 5). To settle which plan the account is on: open one intraday contract note and read the brokerage on a ~Rs 16,000 order (0.1% is about Rs 16; 0.03% is Rs 5). Only a 0.03% reading justifies a NEW pre-registered gap-fade study.
+
+## S11 gap-fade search REJECTED (2026-12-22)
+24 variants, both brokerage cases: 0 finalists. The apparent gap-fade profit is a 2021 effect (+34,473 in 2021, negative 2022-2024) concentrated in Adani stocks and short trades. TEST untouched. No strategy has passed any gate. NEEDS HUMAN DECISION: (1) accept that these 20-stock intraday cash strategies do not work after costs and stop, or (2) provide new data/ideas (more stocks once the download finishes; options or a different horizon). Download still running (about 2,660 of 7,800 windows).
