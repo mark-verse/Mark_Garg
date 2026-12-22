@@ -10,6 +10,7 @@ from src.backtest.orb_data import load_stock
 GRID = [0.005, 0.0075, 0.01, 0.015, 0.02]
 SPLIT = "2024-12-31"; CAPITAL = 50_000.0; RISK = 500.0
 RATES = yaml.safe_load(open("config/costs.yaml"))
+UNIV_FILE = "data/ref/s8_universe_20.txt"
 
 
 def rates_x(m):
@@ -24,8 +25,8 @@ def in_window(d, w): return d <= SPLIT if w == "train" else d > SPLIT
 
 def collect(window, grid, keep_bars=False, slip=orb.SLIP):
     uni = list(csv.DictReader(open("data/ref/nifty100_universe.csv")))
-    keep = set(open("data/ref/s8_universe_20.txt").read().split())   # Amendment 2: 20 finished stocks with >=70% usable days
-    uni = [u for u in uni if u["symbol"] in keep]
+    if UNIV_FILE:                                                  # Amendment 2: 20 finished stocks with >=70% usable days
+        keep = set(open(UNIV_FILE).read().split()); uni = [u for u in uni if u["symbol"] in keep]
     plans = {R: defaultdict(list) for R in grid}          # R -> date -> [(symbol, Plan)]
     skips = {R: defaultdict(int) for R in grid}
     quality, kept = {}, {}

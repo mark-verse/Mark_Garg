@@ -10,7 +10,7 @@ def fake_load(symbol, root="x"):
 
 
 def test_train_and_test_windows_split_on_the_fixed_date_and_every_skip_is_counted(monkeypatch):
-    monkeypatch.setattr(run_orb, "load_stock", fake_load)
+    monkeypatch.setattr(run_orb, "load_stock", fake_load); monkeypatch.setattr(run_orb, "UNIV_FILE", None)
     monkeypatch.setattr(run_orb.csv, "DictReader", lambda f: [{"symbol": "AAA"}])
     tr, sk, q, _ = run_orb.collect("train", [0.02])
     assert list(tr[0.02]) == ["2024-06-03"] and sk[0.02]["no_signal"] == 1
@@ -19,7 +19,7 @@ def test_train_and_test_windows_split_on_the_fixed_date_and_every_skip_is_counte
 
 
 def test_stage_a_and_b_run_and_charge_costs_on_every_trade(monkeypatch):
-    monkeypatch.setattr(run_orb, "load_stock", fake_load); monkeypatch.setattr(run_orb.csv, "DictReader", lambda f: [{"symbol": "AAA"}])
+    monkeypatch.setattr(run_orb, "load_stock", fake_load); monkeypatch.setattr(run_orb, "UNIV_FILE", None); monkeypatch.setattr(run_orb.csv, "DictReader", lambda f: [{"symbol": "AAA"}])
     plans, *_ = run_orb.collect("train", [0.02])
     A = run_orb.stage_a(plans[0.02], run_orb.RATES); B, sk = run_orb.stage_b(plans[0.02], run_orb.RATES)
     assert len(A) == len(B) == 1 and A[0]["costs"] > 0 and B[0]["costs"] > 0
