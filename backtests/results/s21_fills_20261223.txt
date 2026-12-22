@@ -1,0 +1,36 @@
+put_20_4: legs by year: typical (median) contracts, share under 1,000 contracts, median premium, median and 95th percentile gap from neighbours as % of premium
+  2019:     52427    0%  Rs   8.6   5.5% 14.8%
+  2020:     82150    0%  Rs  30.6   2.6%  7.6%
+  2021:    151452    0%  Rs  24.1   1.9%  7.8%
+  2022:    339835    0%  Rs  32.4   2.1%  5.3%
+  2023:    584294    0%  Rs   7.6   3.5%  7.5%
+  2024:    514123    0%  Rs  17.4   1.6%  4.6%
+  2025:    407900    0%  Rs  13.6   1.6%  3.6%
+  2026:    458926    0%  Rs  24.2   1.6%  4.3%
+  doubtful weeks (thin leg, or a gap over a quarter of the credit): 57 of 401, net -27212 | net of the sound weeks -53334 (n=344, win 91%, worst -8364)
+  sound weeks at 1% slippage: net 14997, t 0.47
+  examples: [('2019-02-22', 'PE', 10550.0, 10500.0, 13973, 2.1, [1.5, 0.3], 104), ('2019-03-01', 'PE', 10600.0, 10550.0, 5817, 2.6, [0.2, 0.9], 181), ('2019-03-08', 'PE', 10800.0, 10750.0, 9891, 2.6, [0.9, 0.7], 213)]
+put_20_8: legs by year: typical (median) contracts, share under 1,000 contracts, median premium, median and 95th percentile gap from neighbours as % of premium
+  2019:     36152    1%  Rs   7.5   6.3% 15.6%
+  2020:     72300    1%  Rs  29.0   2.6%  6.0%
+  2021:    151452    0%  Rs  21.8   1.7%  5.4%
+  2022:    287715    0%  Rs  26.5   2.0%  4.5%
+  2023:    494628    0%  Rs   6.9   2.9%  7.2%
+  2024:    446080    0%  Rs  15.3   1.6%  4.8%
+  2025:    383890    0%  Rs  12.4   1.4%  4.0%
+  2026:    411906    0%  Rs  21.1   1.3%  3.4%
+  doubtful weeks (thin leg, or a gap over a quarter of the credit): 22 of 406, net -11643 | net of the sound weeks -26214 (n=384, win 92%, worst -14545)
+  sound weeks at 1% slippage: net 46100, t 0.76
+  examples: [('2019-02-22', 'PE', 10550.0, 10450.0, 7533, 4.9, [1.5, 0.9], 559), ('2019-03-08', 'PE', 10800.0, 10700.0, 30080, 3.7, [0.9, 0.2], 388), ('2019-03-15', 'PE', 11150.0, 11050.0, 4532, 2.4, [0.7, 0.0], 211)]
+condor_20_8: legs by year: typical (median) contracts, share under 1,000 contracts, median premium, median and 95th percentile gap from neighbours as % of premium
+  2019:     46687    2%  Rs   6.5   8.7% 26.7%
+  2020:     82968    0%  Rs  22.9   3.5% 16.3%
+  2021:    147406    0%  Rs  15.8   3.2% 11.2%
+  2022:    411478    0%  Rs  22.6   2.6%  8.4%
+  2023:    569324    0%  Rs   5.3   4.0% 11.5%
+  2024:    671600    0%  Rs  11.8   2.4%  7.3%
+  2025:    471984    0%  Rs   9.5   2.1%  6.2%
+  2026:    479858    0%  Rs  18.7   1.8%  4.8%
+  doubtful weeks (thin leg, or a gap over a quarter of the credit): 52 of 406, net -34210 | net of the sound weeks -60342 (n=354, win 83%, worst -15483)
+  sound weeks at 1% slippage: net 65173, t 0.83
+  examples: [('2019-02-15', 'CE', 10950.0, 11050.0, 4466, 5.5, [2.2, 0.6], 1632), ('2019-02-22', 'PE', 10550.0, 10450.0, 7533, 4.9, [1.5, 0.9], 878), ('2019-02-22', 'CE', 11050.0, 11150.0, 2650, 2.8, [1.3, 0.3], 878)]
