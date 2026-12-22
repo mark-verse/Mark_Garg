@@ -1,5 +1,5 @@
 """S12: frozen strategies + four pre-registered gap-fade fixes on 60 stocks. Rules in backtests/TRIALS.md (S12 PRE-REGISTRATION)."""
-import random, statistics, sys
+import os, random, statistics, sys
 from collections import defaultdict
 from datetime import date
 from src.backtest import orb, intraday_alt as ia
@@ -8,7 +8,7 @@ from src.backtest.orb_data import load_stock
 from src.research import run_orb, run_alt, run_s11
 from src.research.run_orb import RATES, CAPITAL, RISK, stage_a, stage_b
 
-U60, U20 = "data/ref/s12_universe_60.txt", "data/ref/s8_universe_20.txt"
+U60, U20 = os.environ.get("S12_UNIV", "data/ref/s12_universe_60.txt"), "data/ref/s8_universe_20.txt"
 FIXES = [f"{k}_G{g}" for k in ("F_MKT", "F_IDIO", "F_TOP1", "F_CONFIRM") for g in (2, 3)]
 CONFIRM_IDX = 15          # 09:30 bar
 
