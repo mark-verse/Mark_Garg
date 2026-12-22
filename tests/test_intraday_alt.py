@@ -38,3 +38,13 @@ def test_open_extreme_stop_is_half_percent_and_bad_day_rejected():
     up = calm(100.0); up[3] = (100.0, 100.6, 100.0, 100.5); up[40] = (100.0, 100.0, 99.0, 99.2)
     p, _ = ia.plan_open_extreme(up, slip=0.0); assert p.exit_reason == "stop" and abs(p.stop_dist - 0.5) < 0.2
     assert ia.plan_open_extreme(flat(100.0, 100))[1] == "bad_day"
+
+
+def test_clean_split_ratio_is_flagged_and_real_gaps_are_not():
+    assert ia.looks_like_corporate_action(100.0, 50.0)          # 2:1 split / 1:1 bonus
+    assert ia.looks_like_corporate_action(100.0, 20.2)          # 5:1 within tolerance
+    assert ia.looks_like_corporate_action(100.0, 1000.0)        # 1:10 consolidation
+    assert not ia.looks_like_corporate_action(100.0, 97.0)      # ordinary 3% gap
+    assert not ia.looks_like_corporate_action(100.0, 88.0)      # 12% real gap, no clean ratio
+    p, why = ia.plan_gap_fade(flat(50.0), 100.0, 0.01)
+    assert p is None and why == "ca_suspect"

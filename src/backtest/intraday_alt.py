@@ -8,6 +8,18 @@ GAP_STOP_FRAC = 0.5          # stop = 0.5 x |gap| beyond entry
 OE_BARS, OE_ENTRY_IDX, OE_STOP_PCT = 10, 10, 0.005   # first 10 bars, entry 09:25 bar, stop 0.5% of entry
 
 
+CLEAN_RATIOS = (1.25, 4 / 3, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 10.0)      # price falls by 1/k after a split or bonus (prev_close / open)
+CA_TOL, CA_MIN_JUMP = 0.015, 0.10
+
+
+def looks_like_corporate_action(prev_close, open_px):
+    """True if the overnight jump is >=10% AND matches a clean split/bonus ratio within 1.5% (either direction for consolidations).
+    Conservative: a real crash that happens to match is excluded too (counted as ca_suspect). Needs both prices > 0."""
+    if not prev_close or prev_close <= 0 or open_px <= 0 or abs(open_px / prev_close - 1) < CA_MIN_JUMP: return False
+    r = prev_close / open_px
+    return any(abs(r / k - 1) <= CA_TOL or abs((1 / r) / k - 1) <= CA_TOL for k in CLEAN_RATIOS)
+
+
 def _run(bars, side, ei, stop, target, slip, tag):
     raw = bars[ei][0]
     entry = raw * (1 + slip) if side > 0 else raw * (1 - slip)
@@ -37,6 +49,7 @@ def plan_gap_fade(bars, prev_close, G, slip=SLIP):
     if len(bars) != N_BARS: return None, "bad_day"
     if not prev_close or prev_close <= 0: return None, "no_prev"
     o0 = bars[0][0]; gap = o0 / prev_close - 1
+    if looks_like_corporate_action(prev_close, o0): return None, "ca_suspect"
     if abs(gap) < G: return None, "no_gap"
     side = -1 if gap > 0 else 1
     raw = bars[GAP_ENTRY_IDX][0]
