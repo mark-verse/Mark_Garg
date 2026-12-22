@@ -1,0 +1,6 @@
+1) drawdown: closed trades only (what was reported) vs daily mark-to-market
+   train: closed 25.9%  mark-to-market 30.3%  worst 44.0%
+   confirm: closed 17.7%  mark-to-market 21.2%  worst 31.8%
+   test: closed 19.2%  mark-to-market 20.5%  worst 35.2%
+   index on Rs 25,000 of 50,000, 2017-2026: max drawdown 23.1%
+2) independent recomputation of 10 random rankings (plain loops, raw prices + factors)

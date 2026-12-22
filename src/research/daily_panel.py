@@ -3,9 +3,11 @@ import csv, datetime as dt, glob, os, re, sys
 from collections import defaultdict
 import numpy as np
 from src.data import nse_events as E
-OUT = "data/raw/daily_panel.npz"; ETF = set(open("data/ref/nse_etf_symbols.txt").read().split())     # official ETF lists of 2017, 2020, 2023, 2026
+OUT = os.environ.get("PANEL_OUT", "data/raw/daily_panel.npz"); LO = os.environ.get("PANEL_FROM", "2016-01-01"); HI = os.environ.get("PANEL_TO", "9999"); ETF = set(open("data/ref/nse_etf_symbols.txt").read().split())     # official ETF lists of 2017, 2020, 2023, 2026
 # absent or incomplete in the bulletins; confirmed by the exchange's own price step (see TRIALS.md S14 data note)
-OVERRIDE = {("2025-01-10", "SHRIRAMFIN"): (5.0,), ("2025-09-26", "NAZARA"): (2.0, 2.0)}
+OVERRIDE = {("2025-01-10", "SHRIRAMFIN"): (5.0,), ("2025-09-26", "NAZARA"): (2.0, 2.0),
+            ("2015-03-19", "TECHM"): (2.0, 2.0), ("2015-06-15", "INFY"): (2.0,)}
+SCHEME = {("2015-06-03", "ADANIENT")}      # demerger ex-date; treated like every other scheme (sold at the close before)
 COMPANY = {"IITL", "CAPTRUST", "CAPTRU-RE", "THEINVEST", "SILVERTUC", "FIRSTCRY", "MASTERTR", "VAML"}   # real companies whose names look like funds (checked one by one)
 FUND = re.compile(r"\bETF\b|BEES|LIQUID|MUTUAL|\bMF\b|\bFUND\b|INVIT|\bREIT\b|GOLDSHARE|NIFTY|SENSEX|GOLD ETF|TRUST|SILVER|SILV\b|I?ETF$|AML\b", re.I)
 
@@ -29,12 +31,12 @@ def canon(s, d, R):
 
 
 def build():
-    R = renames(); files = sorted(glob.glob(f"{E.ROOT}/pd/*.txt")); D = [os.path.basename(f)[:10] for f in files]
+    R = renames(); files = [f for f in sorted(glob.glob(f"{E.ROOT}/pd/*.txt")) if LO <= os.path.basename(f)[:10] <= HI]; D = [os.path.basename(f)[:10] for f in files]
     rows = [{} for _ in D]; nifty = np.full(len(D), np.nan); fund = set(); memo = {}
     for i, f in enumerate(files):
         for r in csv.reader(open(f, errors="replace")):
             if len(r) < 14: continue
-            if r[3].strip().lower() == "nifty 50" and r[0].strip() == "Y": nifty[i] = float(r[8]); continue
+            if r[3].strip().lower() in ("nifty 50", "s&p cnx nifty", "cnx nifty") and r[0].strip() == "Y": nifty[i] = float(r[8]); continue
             ser = r[1].strip()
             if ser not in ("EQ", "BE"): continue
             try: v = [float(r[k]) for k in (4, 5, 6, 7, 8, 9)]
@@ -67,6 +69,8 @@ def build():
             div[i, j] = max(div[i, j], q["div"] or 0); other[i, j] |= q["other"]
     for (d, y), fs in OVERRIDE.items():
         if d in di and y in ix: cand[(di[d], ix[y])] = list(fs)
+    for d, y in SCHEME:
+        if d in di and y in ix: other[di[d], ix[y]] = True
     # bookkeeping check: an ex-date that was moved leaves a stale record, the same action can be worded twice, split + bonus can share a day. Keep the combination the exchange's own prices show.
     fixed = 0
     for (i, j), fs in cand.items():

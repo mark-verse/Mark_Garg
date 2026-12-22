@@ -1,0 +1,16 @@
+== design 2017-01-02..2026-12-18 sessions 2466 | Nifty +214.5% -> Rs 25,000 = 53,637, daily drawdown on Rs 50,000 23.1%
+  M126_06  mean   48058 worst   30489 best   72389 | up 21/21 | PF 1.66 win 22% trades 179 | 2xcost   37385 | random    2285 beats 21/21 | dailyDD 24.9% worst 33.6% | net/DD 1930 | {'2017': -1021, '2018': 6467, '2019': -3192, '2020': 1572, '2021': 21847, '2022': -2098, '2023': -258, '2024': 18540, '2025': -4133, '2026': 10333}
+  M126_10  mean   35884 worst   22743 best   41728 | up 21/21 | PF 1.84 win 33% trades 138 | 2xcost   29493 | random    6318 beats 21/21 | dailyDD 17.0% worst 21.5% | net/DD 2108 | {'2017': -614, '2018': 3818, '2019': -1635, '2020': 1765, '2021': 14981, '2022': -1471, '2023': -58, '2024': 10694, '2025': -1935, '2026': 10339}
+  M252_06  mean   61852 worst   41233 best   82987 | up 21/21 | PF 2.17 win 24% trades 133 | 2xcost   53902 | random   11902 beats 21/21 | dailyDD 37.1% worst 49.8% | net/DD 1667 | {'2017': -4340, '2018': 7629, '2019': 3517, '2020': -4338, '2021': 9253, '2022': -132, '2023': 17218, '2024': 6949, '2025': 10026, '2026': 16070}
+  M252_10  mean   29562 worst   14591 best   41884 | up 21/21 | PF 1.89 win 33% trades 108 | 2xcost   24586 | random    9407 beats 21/21 | dailyDD 30.8% worst 37.4% | net/DD 959 | {'2017': -2174, '2018': 2194, '2019': 1918, '2020': -2188, '2021': 5235, '2022': -3098, '2023': 10783, '2024': 2139, '2025': 1471, '2026': 13283}
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/user/Mark_Garg/src/research/run_s16.py:12: RuntimeWarning: divide by zero encountered in divide
+  if sig[0] == "R": m = m / np.nanstd(P.r1[max(0, t - 125):t + 1], axis=0)
+  R126_06  mean   53817 worst   22394 best   79914 | up 21/21 | PF 1.84 win 23% trades 168 | 2xcost   43873 | random    5229 beats 21/21 | dailyDD 20.3% worst 25.0% | net/DD 2648 | {'2017': -1861, '2018': 5116, '2019': -1714, '2020': 2859, '2021': 23657, '2022': -421, '2023': -3682, '2024': 23279, '2025': 2649, '2026': 3936}
+  R126_10  mean   36685 worst   30193 best   42459 | up 21/21 | PF 1.90 win 31% trades 135 | 2xcost   30447 | random    7203 beats 21/21 | dailyDD 14.5% worst 18.2% | net/DD 2536 | {'2017': -748, '2018': 3722, '2019': -1454, '2020': 2946, '2021': 14456, '2022': -291, '2023': -2333, '2024': 13242, '2025': 887, '2026': 6258}
+   split NIFTYBEES 2019-12-19 10
+   split GOLDBEES 2019-12-19 100
+  ETF TREND mean   33306 worst   29674 best   38086 | up 21/21 | 2xcost   31936 | orders 31 | dailyDD 11.2% worst 12.5% | net/DD 2965
+  ETF DUAL  mean   33078 worst   27032 best   37188 | up 21/21 | 2xcost   30000 | orders 47 | dailyDD 17.2% worst 18.6% | net/DD 1928
+  ETF HOLD  mean   66074 worst   64444 best   68815 | up 21/21 | 2xcost   65825 | orders 2 | dailyDD 15.9% worst 16.0% | net/DD 4157
