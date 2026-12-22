@@ -340,3 +340,6 @@ Amendment 1: the registered random-entry-time control is INVALID for this rule: 
 Fresh stocks (6 only, incl. 4 with short histories): +8,199 PF 1.70, n=52, but PNB alone is +6,269 and net without the 5 best trades is -4,666: too few trades, not evidence. No re-tuning on the spent window.
 Decay of gross edge per trade: 2021-23 Rs 121, 2024 Rs 74, 2025-26 Rs 15, against a cost of Rs 61-63 per trade.
 ### ORDER-SIZE DIAGNOSTIC (TRAIN, 60 stocks; order_size_cost_20261222.txt): costs take 86-120 bp on orders under Rs 5,000, 27 bp at 5-15k, 22-24 bp at 15-30k, 13-16 bp at 30-50k. Gap 2%: the 355 orders under Rs 15,000 lost 8,244 net. ORB: 253 such orders lost 3,616. Rule adopted for future backtests: no order under Rs 15,000. It reduces losses; it does not create an edge.
+
+### DATA CORRECTION (2026-12-22): SBIN was packed with one failed window (2021-12-31..2022-01-27, 19 trading days missing)
+Cause: consolidate_stock.py counted 78 good windows, and SBIN had 2 extra off-grid test windows. Fixed: all 78 exact grid windows must be OK/EMPTY. SBIN was the only packed stock affected. Effect: only the S13 "fresh" check used SBIN (it is not in the 60 stocks), so S12 and the S13 train/2024/test results are unchanged. The fresh check was already "not evidence"; its verdict does not change.

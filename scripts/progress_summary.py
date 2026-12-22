@@ -17,4 +17,5 @@ print("symbol,done,of,empty,error,last_window")
 for s in uni:
     c = done[s]; print(f"{s},{sum(c.values())},{tot},{c['EMPTY']},{c['ERROR']},{last.get(s,'')}")
 tot_done = sum(sum(c.values()) for c in done.values())
-print(f"TOTAL,{tot_done},{tot*len(uni)},,,{datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M}Z")
+bad = sum(c["ERROR"] for c in done.values())
+print(f"TOTAL,{tot_done},{tot*len(uni)},failed (need retry):,{bad},{datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M}Z")
