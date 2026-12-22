@@ -1,10 +1,13 @@
-"""Point-in-time daily panel from the NSE bulletins: every EQ stock, survivors or not. python -m src.research.daily_panel -> data/raw/cache/daily_panel.npz"""
+"""Point-in-time daily panel from the NSE bulletins: every EQ stock, survivors or not. python -m src.research.daily_panel -> data/raw/daily_panel.npz"""
 import csv, datetime as dt, glob, os, re, sys
 from collections import defaultdict
 import numpy as np
 from src.data import nse_events as E
-OUT = "data/raw/cache/daily_panel.npz"
-FUND = re.compile(r"\bETF\b|BEES|LIQUID|MUTUAL|\bMF\b|\bFUND\b|INVIT|\bREIT\b|GOLDSHARE|NIFTY|SENSEX|GOLD ETF|TRUST", re.I)
+OUT = "data/raw/daily_panel.npz"; ETF = set(open("data/ref/nse_etf_symbols.txt").read().split())     # official ETF lists of 2017, 2020, 2023, 2026
+# absent or incomplete in the bulletins; confirmed by the exchange's own price step (see TRIALS.md S14 data note)
+OVERRIDE = {("2025-01-10", "SHRIRAMFIN"): (5.0,), ("2025-09-26", "NAZARA"): (2.0, 2.0)}
+COMPANY = {"IITL", "CAPTRUST", "CAPTRU-RE", "THEINVEST", "SILVERTUC", "FIRSTCRY", "MASTERTR", "VAML"}   # real companies whose names look like funds (checked one by one)
+FUND = re.compile(r"\bETF\b|BEES|LIQUID|MUTUAL|\bMF\b|\bFUND\b|INVIT|\bREIT\b|GOLDSHARE|NIFTY|SENSEX|GOLD ETF|TRUST|SILVER|SILV\b|I?ETF$|AML\b", re.I)
 
 
 def renames():
@@ -37,7 +40,7 @@ def build():
             try: v = [float(r[k]) for k in (4, 5, 6, 7, 8, 9)]
             except ValueError: continue
             raw = r[2].strip(); s = canon(raw, D[i], R)
-            if FUND.search(r[3]) or FUND.search(raw): fund.add(s); continue
+            if raw not in COMPANY and (raw in ETF or FUND.search(r[3]) or FUND.search(raw)): fund.add(s); continue
             if s in rows[i] and rows[i][s][-1]: continue        # keep the EQ row if both exist
             rows[i][s] = (*v, ser == "EQ")
     syms = sorted(set().union(*rows) - fund); ix = {s: j for j, s in enumerate(syms)}; A = np.full((6, len(D), len(syms)), np.nan, np.float64); eq = np.zeros((len(D), len(syms)), bool)
@@ -54,14 +57,23 @@ def build():
         for r in csv.reader(open(f, errors="replace")):
             if len(r) >= 10 and r[0].strip() in ("EQ", "BE") and E._iso(r[6]):
                 s = canon(r[1].strip(), d0, R); seen[(s, E._iso(r[6]), re.sub(r"\s+", " ", r[9].strip()))] = 1
-    di = {d: i for i, d in enumerate(D)}; acts = defaultdict(list)
+    cand = defaultdict(list); di = {d: i for i, d in enumerate(D)}; acts = defaultdict(list)
     for s, d, p in seen:
         if s in ix and d in di: acts[(ix[s], di[d])].append(p)
     for (j, i), ps in acts.items():
         for p in sorted(set(ps)):
             q = E.parse_purpose(p)
-            if q["factor"] != 1 and fac[i, j] != q["factor"]: fac[i, j] *= q["factor"]
+            if q["factor"] != 1: cand[(i, j)].append(q["factor"])
             div[i, j] = max(div[i, j], q["div"] or 0); other[i, j] |= q["other"]
+    for (d, y), fs in OVERRIDE.items():
+        if d in di and y in ix: cand[(di[d], ix[y])] = list(fs)
+    # bookkeeping check: an ex-date that was moved leaves a stale record, the same action can be worded twice, split + bonus can share a day. Keep the combination the exchange's own prices show.
+    fixed = 0
+    for (i, j), fs in cand.items():
+        want = float(np.prod(fs)); pc, op = A[4][i - 1, j] if i else np.nan, A[1][i, j]; fac[i, j] = want
+        if np.isnan(pc) or np.isnan(op) or abs(op * want / pc - 1) <= 0.12: continue
+        best = min({1.0, want, *fs}, key=lambda x: abs(np.log(op * x / pc)))
+        if best != want and abs(op * best / pc - 1) <= 0.12: fac[i, j] = best; fixed += 1; print("  factor from price:", D[i], syms[j], fs, "->", best)
     k = np.where(keep)[0]
     np.savez_compressed(OUT, dates=np.array(D), syms=np.array(syms)[k], prev=A[0][:, k], o=A[1][:, k], h=A[2][:, k], l=A[3][:, k], c=A[4][:, k], val=A[5][:, k], med=med[:, k], eq=eq[:, k], fac=fac[:, k], div=div[:, k], other=other[:, k], nifty=nifty)
     print("days", len(D), "stocks", len(k), "funds excluded", len(fund))

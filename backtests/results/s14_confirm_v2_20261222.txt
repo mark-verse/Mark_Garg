@@ -1,0 +1,7 @@
+== confirm 2022-01-03..2024-12-31 sessions=743 | Nifty 50 +34.1%; the same Rs 25,000 in the index = Rs 8,537 before costs and dividends
+  MOM126_F0    n=  59 gross=   18427 costs=   3525 net=   14902 PF=1.65 win=25% avgW=2513 avgL=-518 DD=21.0% hold=28d 2xcost=11377 random=2659 p=0.060 PASS
+       {'2022': -5198, '2023': -2716, '2024': 22816} {'rule': 14, 'stop': 42, 'end': 2, 'gap_stop': 1}
+  MOM252_F0    n=  49 gross=    7731 costs=   2897 net=    4834 PF=1.26 win=24% avgW=1952 avgL=-502 DD=13.5% hold=36d 2xcost=1936 random=5168 p=0.496 fail
+       {'2022': -316, '2023': -124, '2024': 5273} {'rule': 12, 'stop': 34, 'end': 2, 'gap_stop': 1}
+  MOM252_F1    n=  46 gross=   -1226 costs=   2676 net=   -3902 PF=0.80 win=17% avgW=1941 avgL=-511 DD=24.3% hold=30d 2xcost=-6578 random=1618 p=0.797 fail
+       {'2022': -7988, '2023': -124, '2024': 4210} {'rule': 8, 'stop': 38}

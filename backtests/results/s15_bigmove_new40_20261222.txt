@@ -1,0 +1,11 @@
+== fresh ('2021-01-01', '2026-12-18') stocks=40 signals=804 on 491 days
+  A standard                         n= 486 gross=   15989 costs=  29870 net=  -13880 PF=0.89 win=42% avgW=533 avgL=-435 DD=46.5% netbp=-7.1
+  B flat Rs 20                       n= 486 gross=   15989 costs=  29900 net=  -13911 PF=0.89 win=42% avgW=533 avgL=-435 DD=46.6% netbp=-7.1
+  2x costs                           n= 486 gross=   15989 costs=  59739 net=  -43750 PF=0.69 win=38% avgW=516 avgL=-469 DD=95.2% netbp=-22.3
+  report: 0.03% brokerage            n= 486 gross=   15989 costs=  20848 net=   -4859 PF=0.96 win=43% avgW=536 avgL=-425 DD=32.6% netbp=-2.5
+  report: up to 2x cash              n= 486 gross=   18784 costs=  30518 net=  -11734 PF=0.91 win=42% avgW=572 avgL=-459 DD=44.9% netbp=-5.5
+  report: slippage 0.10%             n= 486 gross=   -9237 costs=  29864 net=  -39101 PF=0.71 win=39% avgW=514 avgL=-459 DD=88.3% netbp=-19.9
+  by year: {'2021': (63, -884), '2022': (66, 4998), '2023': (89, -1893), '2024': (82, -5789), '2025': (83, -6067), '2026': (103, -4246)} | long/short: [-17884, 4004] | exits: {'gap_stop': 1, 'time': 290, 'stop': 195}
+  top stocks: [('TCS', 7335), ('ONGC', 4451), ('MAZDOCK', 2970), ('TRENT', 2304)] | net without 5 best trades: -26646
+  coin-flip direction control: p=0.044, average random net=-33872
+  GATES: {'A': False, 'B': False, 'x2': False, 'p': True}

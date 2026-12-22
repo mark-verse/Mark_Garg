@@ -1,0 +1,3 @@
+== test 2025-01-01..2026-12-18 sessions=488 | Nifty 50 +8.4%; the same Rs 25,000 in the index = Rs 2,091 before costs and dividends
+  MOM126_F0    n=  48 gross=  -11210 costs=   2732 net=  -13942 PF=0.29 win=17% avgW=710 avgL=-491 DD=33.1% hold=21d 2xcost=-16674 random=-4359 p=0.998 fail
+       {'2025': -7269, '2026': -6673} {'stop': 33, 'gap_stop': 4, 'rule': 9, 'end': 2}

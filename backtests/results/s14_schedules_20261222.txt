@@ -1,0 +1,12 @@
+MOM126_F0 train    21 start days: mean net    25429 median    24479 worst     8427 best    45120 profitable 21/21 | index on Rs 25,000: 28041
+MOM126_F0 confirm  21 start days: mean net    16086 median    14902 worst     2171 best    32835 profitable 21/21 | index on Rs 25,000: 8537
+MOM126_F0 test     21 start days: mean net     2778 median     2812 worst   -13942 best    24160 profitable 14/21 | index on Rs 25,000: 2091
+MOM252_F0 train    21 start days: mean net    21372 median    20800 worst   -12394 best    44497 profitable 20/21 | index on Rs 25,000: 28041
+MOM252_F0 confirm  21 start days: mean net    17714 median    19390 worst      105 best    35934 profitable 21/21 | index on Rs 25,000: 8537
+MOM252_F0 test     21 start days: mean net    16753 median    15552 worst   -10911 best    37982 profitable 19/21 | index on Rs 25,000: 2091
+MOM126_F0 train    real    25429 random     4158 | real > random in 21/21 | mean PF 1.75 mean DD 25.9% worst DD 46.3% trades 84
+MOM126_F0 confirm  real    16086 random     3072 | real > random in 21/21 | mean PF 1.70 mean DD 17.7% worst DD 31.9% trades 60
+MOM126_F0 test     real     2778 random    -3830 | real > random in 17/21 | mean PF 1.23 mean DD 19.2% worst DD 33.3% trades 43
+MOM252_F0 train    real    21372 random     4240 | real > random in 20/21 | mean PF 1.87 mean DD 19.2% worst DD 55.0% trades 67
+MOM252_F0 confirm  real    17714 random     5931 | real > random in 19/21 | mean PF 2.03 mean DD 15.3% worst DD 24.8% trades 46
+MOM252_F0 test     real    16753 random    -2037 | real > random in 19/21 | mean PF 2.75 mean DD 10.9% worst DD 28.9% trades 31

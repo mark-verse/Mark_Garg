@@ -19,4 +19,7 @@ def test_purposes():
     assert q("FV SPLT FRM RS 5 TO RE 1")["factor"] == 5 and q("FVSPLT FRM RS 10 TO RS 2")["factor"] == 5
     assert q("AGM/DIV-RS5/SPLDIV-RS4")["div"] == 9 and q("INTERIM DIVIDEND")["div"] is None and q("DIV - RE 0.80 PER SH")["div"] == 0.8
     assert q("RIGHTS 1:14 @PRM RS 530")["other"] and q("RGHTS 6:179 PRM RS 1810")["other"] and q("SCH AGMT-BONUS DEBT1:1")["factor"] == 1
+    assert q("BON 1:1/SPLIT RS.10TORS.2")["factor"] == 10 and q("BON 1:2/DIV-RS 1.10 PS")["factor"] == 1.5 and q("AGM/FV SPLT FRM 10 TO 1")["factor"] == 10
+    assert q("BONUS- 1:2")["factor"] == 1.5 and q("BON 1:1/SPLIT RS10 TO RE1")["factor"] == 20 and q("FV SPLT FRM RS 10 TO 2")["factor"] == 5 and q("BON-1:25/SPLIT RS10TORS.5")["factor"] == pytest.approx(2.08)
+    assert q("SCH AGMT-BONUS NCRPS 4:1")["factor"] == 1 and q("SPL INT DIV RS 12 P SH")["factor"] == 1 and q("AGM/DIV-FIN RS12+SPL RS5")["factor"] == 1
     assert E._iso("2026-01-14") == "2026-01-14" and E._iso("13/09/2022") == "2022-09-13"

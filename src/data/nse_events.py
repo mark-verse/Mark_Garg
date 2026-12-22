@@ -18,10 +18,10 @@ def _iso(s):
 def parse_purpose(p: str) -> dict:
     """{'div': Rs per share total or None if amount not stated, 'factor': price divisor from bonus/split, 'other': bool for rights/demerger/scheme}."""
     u = p.upper(); out = dict(div=0.0, factor=1.0, other=False, raw=p.strip())
-    m = re.search(r"BONUS\s*(\d+)\s*:\s*(\d+)", u)
-    if m: out["factor"] *= (int(m[1]) + int(m[2])) / int(m[2])
-    m = re.search(r"SPL\w*\s+F\w*M?\s*R[SE]\.?\s*([\d.]+)\s*TO\s*R[SE]\.?\s*([\d.]+)", u)
-    if m: out["factor"] *= float(m[1]) / float(m[2])
+    m = re.search(r"BON(?:US)?\s*-?\s*(\d+)\s*:\s*(\d+)", u)
+    if m and not re.search(r"DEBT|NCRPS|DEBENTURE", u): out["factor"] *= (int(m[1]) + int(m[2])) / int(m[2])
+    m = re.search(r"SPL(?:IT|T)?\s*(?:F\w*M)?\s*(?:R[SE]\.?)?\s*(\d+(?:\.\d+)?)\s*(?:/-)?\s*TO\s*(?:R[SE]\.?)?\s*(\d+(?:\.\d+)?)", u)
+    if m and float(m[2]) > 0: out["factor"] *= float(m[1]) / float(m[2])
     if re.search(r"RIGHT|RGHT|DEMERG|SCH|SPIN|ARRANG|CAPITAL", u): out["other"] = True
     if "DIV" in u:
         a = [float(x) for x in re.findall(r"R[SE]\s*\.?\s*-?\s*(\d+(?:\.\d+)?)", u)] if out["factor"] == 1.0 else []

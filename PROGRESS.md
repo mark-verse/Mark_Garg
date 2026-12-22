@@ -97,3 +97,8 @@ Brokerage fixed at the standard Angel One rate (lower of Rs 20 or 0.1%, min Rs 5
 ## S12 (60 stocks) and S13 (deep analysis) REJECTED (2026-12-22)
 S12: 0 of 37 variants pass; the gap-fade profit did not carry over to 40 new stocks. S13: best new rule +19,970 (2021-23), +1,664 (2024), -12,463 (2025-26 test). New data asset: official NSE ex-dates, dividends, splits/bonuses, results dates and raw prices (scripts/fetch_nse_pr.py, src/data/nse_events.py); results dates are missing in the NSE bulletins for 2022-03..2022-12. Angel prices are only partly split-adjusted (CANBK, HAL, NESTLEIND older history).
 NEEDS HUMAN DECISION: intraday large-cap cash on Rs 50,000 shows no edge that survives costs. Options: (a) multi-day swing holding with official daily data, (b) wait for the remaining stocks, (c) stop.
+
+## Complete backtest (2026-12-22): 100 stocks of minute data (all in Drive) + NSE daily data 2016-2026
+Intraday (S15): 0 of 37 rules pass; every variant loses on the 40 stocks outside the 60-stock test. Line CLOSED.
+Multi-day (S14): only monthly momentum shows real stock-picking skill, but it failed its registered 2025-26 test and its drawdown (mean 11-26%) breaks the 8% rule.
+NEEDS HUMAN DECISION: (1) start a forward PAPER trial of momentum with the 3 slots staggered over different weeks (no money), or (2) stop active trading research and compare with a plain index fund. The 8% drawdown limit is not changed by the agent.

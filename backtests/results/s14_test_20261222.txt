@@ -1,0 +1,10 @@
+== test 2025-01-01..2026-12-18 sessions=488 | Nifty 50 +8.4%; the same Rs 25,000 in the index = Rs 2,091 before costs and dividends
+  MOM126_F0    n=  48 gross=   -7619 costs=   2726 net=  -10345 PF=0.46 win=21% avgW=872 avgL=-502 DD=25.9% hold=21d 2xcost=-13072 random=-4185 p=0.954 fail
+       {'2025': -7269, '2026': -3076} {'rule': 10, 'end': 2, 'gap_stop': 5, 'stop': 31}
+train net 17234 without best 3 -14232 top [('ADANIENT', 16373), ('HEGAM', 10182), ('BIOCON', 4911)]
+confirm net 14902 without best 3 -9938 top [('PFC', 17097), ('ADANIPOWER', 4480), ('HUDCO', 3263)]
+test net -10345 without best 3 -16963 top [('RATNAVEER', 3069), ('HFCL', 1967), ('SILVERIETF', 1582)]
+all windows: n 197 net 21791 PF 1.27 DD 19.1 win 0.23 max losing run 19
+start day +5 [27796, 27074, 1915] (train, confirm, test)
+start day +10 [24479, 17010, 9891] (train, confirm, test)
+start day +15 [33878, 11575, 2165] (train, confirm, test)

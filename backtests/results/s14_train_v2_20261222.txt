@@ -1,0 +1,29 @@
+== train 2017-01-02..2021-12-31 sessions=1235 | Nifty 50 +112.2%; the same Rs 25,000 in the index = Rs 28,041 before costs and dividends
+  MOM126_F0    n=  90 gross=   22630 costs=   5396 net=   17234 PF=1.46 win=22% avgW=2755 avgL=-541 DD=19.1% hold=30d 2xcost=11838 random=-977 p=0.018 PASS
+       {'2017': -4783, '2018': 3493, '2019': 3178, '2020': 1792, '2021': 13553} {'stop': 63, 'rule': 19, 'end': 1, 'gap_stop': 7}
+  MOM126_F1    n=  86 gross=   11371 costs=   5115 net=    6256 PF=1.17 win=20% avgW=2564 avgL=-541 DD=20.3% hold=25d 2xcost=1142 random=-5164 p=0.051 fail
+       {'2017': -4783, '2018': 5420, '2019': -2751, '2020': -766, '2021': 9137} {'stop': 62, 'rule': 16, 'end': 1, 'gap_stop': 7}
+  MOM252_F0    n=  73 gross=   32190 costs=   4388 net=   27802 PF=1.89 win=19% avgW=4210 avgL=-528 DD=18.3% hold=39d 2xcost=23414 random=522 p=0.009 PASS
+       {'2017': -1920, '2018': 17438, '2019': -2962, '2020': -6835, '2021': 22080} {'stop': 51, 'end': 1, 'rule': 14, 'gap_stop': 6, 'event': 1}
+  MOM252_F1    n=  67 gross=   28068 costs=   4011 net=   24058 PF=1.90 win=22% avgW=3388 avgL=-515 DD=14.7% hold=37d 2xcost=20047 random=-1041 p=0.006 PASS
+       {'2017': -1920, '2018': 19611, '2019': -5196, '2020': -2612, '2021': 14175} {'stop': 46, 'end': 1, 'rule': 16, 'gap_stop': 3, 'event': 1}
+  BRK_F0       n= 195 gross=   -4578 costs=  11543 net=  -16120 PF=0.73 win=30% avgW=742 avgL=-432 DD=46.6% hold=18d 2xcost=-27663 random=-5553 p=0.880 fail
+       {'2017': -5013, '2018': -869, '2019': -12645, '2020': -2915, '2021': 5322} {'stop': 170, 'end': 3, 'rule': 4, 'gap_stop': 15, 'event': 3}
+  BRK_F1       n= 178 gross=   -5654 costs=  10540 net=  -16193 PF=0.69 win=30% avgW=683 avgL=-428 DD=46.1% hold=18d 2xcost=-26733 random=-8401 p=0.821 fail
+       {'2017': -3429, '2018': -10428, '2019': -7908, '2020': 250, '2021': 5322} {'stop': 156, 'end': 3, 'rule': 4, 'gap_stop': 13, 'event': 2}
+  REV_F0       n= 941 gross=    6001 costs=  55744 net=  -49744 PF=0.62 win=49% avgW=179 avgL=-274 DD=101.4% hold=4d 2xcost=-105488 random=-69742 p=0.019 fail
+       {'2017': -7743, '2018': -12568, '2019': -8302, '2020': -13290, '2021': -7841} {'stop': 164, 'rule': 754, 'end': 3, 'gap_stop': 20}
+  REV_F1       n= 823 gross=     918 costs=  48733 net=  -47815 PF=0.59 win=48% avgW=173 avgL=-272 DD=97.8% hold=4d 2xcost=-96548 random=-64018 p=0.035 fail
+       {'2017': -7724, '2018': -12861, '2019': -12709, '2020': -6679, '2021': -7841} {'stop': 149, 'rule': 656, 'end': 3, 'gap_stop': 15}
+  PULL_F0      n= 550 gross=   -1410 costs=  32951 net=  -34360 PF=0.72 win=41% avgW=390 avgL=-375 DD=70.9% hold=5d 2xcost=-67311 random=-37875 p=0.341 fail
+       {'2017': -24, '2018': -10812, '2019': -8674, '2020': -6285, '2021': -8565} {'stop': 157, 'rule': 375, 'end': 3, 'gap_stop': 15}
+  PULL_F1      n= 499 gross=   -3182 costs=  29961 net=  -33143 PF=0.70 win=41% avgW=385 avgL=-381 DD=68.6% hold=5d 2xcost=-63103 random=-35234 p=0.372 fail
+       {'2017': -24, '2018': -11354, '2019': -8991, '2020': -4208, '2021': -8565} {'stop': 146, 'rule': 336, 'end': 3, 'gap_stop': 14}
+  DRIFT10_F0   n= 421 gross=   26636 costs=  25151 net=    1484 PF=1.01 win=39% avgW=730 avgL=-460 DD=45.7% hold=8d 2xcost=-23667 random=-22257 p=0.005 fail
+       {'2017': 9636, '2018': -4613, '2019': -11593, '2020': 1709, '2021': 6345} {'stop': 181, 'rule': 223, 'end': 3, 'gap_stop': 14}
+  DRIFT10_F1   n= 347 gross=   25134 costs=  20736 net=    4398 PF=1.05 win=39% avgW=716 avgL=-446 DD=27.9% hold=8d 2xcost=-16337 random=-21501 p=0.001 fail
+       {'2017': 9155, '2018': 452, '2019': -9932, '2020': -1622, '2021': 6345} {'stop': 143, 'end': 3, 'rule': 191, 'gap_stop': 9, 'event': 1}
+  DRIFT40_F0   n= 202 gross=   16861 costs=  12156 net=    4705 PF=1.06 win=30% avgW=1331 avgL=-542 DD=40.2% hold=17d 2xcost=-7451 random=-2700 p=0.227 fail
+       {'2017': 10020, '2018': -4836, '2019': -8098, '2020': 2233, '2021': 5386} {'stop': 121, 'end': 3, 'rule': 60, 'gap_stop': 15, 'event': 3}
+  DRIFT40_F1   n= 164 gross=    4610 costs=   9824 net=   -5214 PF=0.92 win=27% avgW=1330 avgL=-531 DD=42.9% hold=19d 2xcost=-15039 random=-4534 p=0.515 fail
+       {'2017': 7983, '2018': -6277, '2019': -10389, '2020': -5598, '2021': 9065} {'stop': 101, 'end': 3, 'rule': 45, 'gap_stop': 12, 'event': 3}

@@ -1,0 +1,96 @@
+
+S8 ORB R=0.50%: portfolio trades=1138 gross=-4,361 costs=54,498 | every-signal trades=3134 gross=-54,080 net=-256,031
+  case A: net=-58,858 end=-8,858 PF=0.61 win=26% DD=118%
+  case B: net=-71,615 end=-21,615 PF=0.56 win=25% DD=143%
+  by year (A): {'2021': -7077, '2022': -14426, '2023': -15005, '2024': -22350} | orig20: n=165 net=-10332 PF=0.63 | new: n=973 net=-48526 PF=0.61
+
+gap1: portfolio trades=2583 gross=68,884 costs=106,430 | every-signal trades=13031 gross=148,835 net=-669,455
+  case A: net=-37,546 end=12,454 PF=0.90 win=36% DD=119%
+  case B: net=-70,441 end=-20,441 PF=0.82 win=33% DD=169%
+  by year (A): {'2021': 19954, '2022': -21699, '2023': -16650, '2024': -19151} | orig20: n=760 net=18677 PF=1.19 | new: n=1823 net=-56224 PF=0.79
+
+gap2: portfolio trades=1809 gross=60,651 costs=83,899 | every-signal trades=3649 gross=65,678 net=-145,399
+  case A: net=-23,248 end=26,752 PF=0.92 win=41% DD=89%
+  case B: net=-38,467 end=11,533 PF=0.88 win=39% DD=110%
+  by year (A): {'2021': 18945, '2022': -15901, '2023': -9411, '2024': -16880} | orig20: n=592 net=22235 PF=1.26 | new: n=1217 net=-45482 PF=0.79
+
+gap3: portfolio trades=1049 gross=51,778 costs=50,083 | every-signal trades=1531 gross=20,156 net=-59,546
+  case A: net=1,695 end=51,695 PF=1.01 win=43% DD=30%
+  case B: net=-5,245 end=44,755 PF=0.97 win=42% DD=40%
+  by year (A): {'2021': 14801, '2022': -5618, '2023': 590, '2024': -8078} | orig20: n=388 net=19818 PF=1.35 | new: n=661 net=-18123 PF=0.86
+
+open_extreme: portfolio trades=2390 gross=23,380 costs=82,228 | every-signal trades=17090 gross=-96,124 net=-1,201,318
+  case A: net=-58,848 end=-8,848 PF=0.77 win=14% DD=128%
+  case B: net=-107,082 end=-57,082 PF=0.65 win=11% DD=221%
+  by year (A): {'2021': -6591, '2022': -17854, '2023': -22114, '2024': -12289} | orig20: n=1585 net=-44297 PF=0.81 | new: n=805 net=-14551 PF=0.30
+
+== 24 S11 variants + 8 fixes (stage B) ==
+G2_both_m0.5_f1.0  A[n=1809 net= -23248 PF=0.92 DD= 88.5%] B[n=1809 net= -38467 PF=0.88 DD=109.9%] 2xA net=-107144 | C(report) net=  16111 PF=1.06 | yrs+=1 top1=12% 
+      orig20: n=592 net=22235 PF=1.26 | new: n=1217 net=-45482 PF=0.79
+G2_both_m0.5_f0.5  A[n=1672 net= -55964 PF=0.79 DD=124.8%] B[n=1670 net= -69083 PF=0.75 DD=147.8%] 2xA net=-134217 | C(report) net= -19437 PF=0.92 | yrs+=1 top1=11% 
+      orig20: n=549 net=3060 PF=1.04 | new: n=1123 net=-59024 PF=0.69
+G2_both_m1.0_f1.0  A[n=1911 net= -39183 PF=0.84 DD= 99.8%] B[n=1911 net= -64546 PF=0.75 DD=137.1%] 2xA net=-114027 | C(report) net=   1253 PF=1.01 | yrs+=1 top1=11% 
+      orig20: n=629 net=15090 PF=1.23 | new: n=1282 net=-54274 PF=0.70
+G2_both_m1.0_f0.5  A[n=1755 net= -57489 PF=0.72 DD=119.3%] B[n=1750 net= -80730 PF=0.63 DD=163.6%] 2xA net=-126393 | C(report) net= -20003 PF=0.89 | yrs+=1 top1=11% 
+      orig20: n=577 net=718 PF=1.01 | new: n=1178 net=-58208 PF=0.62
+G2_long_m0.5_f1.0  A[n= 798 net= -28679 PF=0.81 DD= 85.7%] B[n= 798 net= -33848 PF=0.79 DD= 94.4%] 2xA net= -67896 | C(report) net= -10659 PF=0.93 | yrs+=1 top1=15% 
+      orig20: n=272 net=5587 PF=1.13 | new: n=526 net=-34266 PF=0.69
+G2_long_m0.5_f0.5  A[n= 724 net= -36081 PF=0.71 DD= 88.3%] B[n= 724 net= -40712 PF=0.68 DD= 96.2%] 2xA net= -71709 | C(report) net= -19593 PF=0.83 | yrs+=0 top1=11% 
+      orig20: n=238 net=-3494 PF=0.90 | new: n=486 net=-32586 PF=0.65
+G2_long_m1.0_f1.0  A[n= 820 net= -24759 PF=0.76 DD= 66.2%] B[n= 820 net= -36244 PF=0.67 DD= 85.7%] 2xA net= -56160 | C(report) net=  -7973 PF=0.92 | yrs+=1 top1=16% 
+      orig20: n=280 net=3812 PF=1.13 | new: n=540 net=-28571 PF=0.62
+G2_long_m1.0_f0.5  A[n= 739 net= -28304 PF=0.66 DD= 66.6%] B[n= 739 net= -38903 PF=0.57 DD= 85.6%] 2xA net= -56306 | C(report) net= -13391 PF=0.82 | yrs+=1 top1=12% 
+      orig20: n=248 net=-1535 PF=0.93 | new: n=491 net=-26768 PF=0.57
+G2_short_m0.5_f1.0 A[n=1221 net=   1751 PF=1.01 DD= 36.1%] B[n=1221 net=  -7225 PF=0.97 DD= 46.9%] 2xA net= -57130 | C(report) net=  27938 PF=1.14 | yrs+=1 top1=9% 
+      orig20: n=383 net=16198 PF=1.28 | new: n=838 net=-14446 PF=0.91
+G2_short_m0.5_f0.5 A[n=1104 net= -31104 PF=0.83 DD= 64.4%] B[n=1102 net= -38529 PF=0.79 DD= 78.9%] 2xA net= -84764 | C(report) net=  -7543 PF=0.96 | yrs+=0 top1=10% 
+      orig20: n=353 net=2038 PF=1.04 | new: n=751 net=-33141 PF=0.74
+G2_short_m1.0_f1.0 A[n=1284 net= -19782 PF=0.89 DD= 58.8%] B[n=1284 net= -34659 PF=0.81 DD= 78.9%] 2xA net= -72657 | C(report) net=   9188 PF=1.06 | yrs+=1 top1=9% 
+      orig20: n=406 net=10445 PF=1.23 | new: n=878 net=-30227 PF=0.76
+G2_short_m1.0_f0.5 A[n=1154 net= -36615 PF=0.74 DD= 74.7%] B[n=1149 net= -49960 PF=0.66 DD=101.3%] 2xA net= -84229 | C(report) net= -10233 PF=0.92 | yrs+=1 top1=10% 
+      orig20: n=376 net=-848 PF=0.98 | new: n=778 net=-35767 PF=0.65
+G3_both_m0.5_f1.0  A[n=1049 net=   1695 PF=1.01 DD= 30.4%] B[n=1049 net=  -5245 PF=0.97 DD= 39.5%] 2xA net= -48388 | C(report) net=  28010 PF=1.16 | yrs+=2 top1=13% 
+      orig20: n=388 net=19818 PF=1.35 | new: n=661 net=-18123 PF=0.86
+G3_both_m0.5_f0.5  A[n= 960 net= -21830 PF=0.86 DD= 53.6%] B[n= 958 net= -27698 PF=0.83 DD= 63.5%] 2xA net= -67628 | C(report) net=   2387 PF=1.02 | yrs+=1 top1=12% 
+      orig20: n=354 net=3540 PF=1.07 | new: n=606 net=-25370 PF=0.76
+G3_both_m1.0_f1.0  A[n=1050 net=  -4812 PF=0.96 DD= 26.0%] B[n=1050 net= -26610 PF=0.78 DD= 57.6%] 2xA net= -36725 | C(report) net=  10555 PF=1.10 | yrs+=1 top1=13% 
+      orig20: n=391 net=9358 PF=1.27 | new: n=659 net=-14170 PF=0.82
+G3_both_m1.0_f0.5  A[n= 954 net= -14564 PF=0.84 DD= 32.0%] B[n= 949 net= -34620 PF=0.66 DD= 71.7%] 2xA net= -43355 | C(report) net=   -529 PF=0.99 | yrs+=0 top1=11% 
+      orig20: n=357 net=2538 PF=1.09 | new: n=597 net=-17102 PF=0.73
+G3_long_m0.5_f1.0  A[n= 464 net=  -6160 PF=0.93 DD= 29.6%] B[n= 464 net=  -9315 PF=0.89 DD= 35.3%] 2xA net= -28155 | C(report) net=   5542 PF=1.07 | yrs+=2 top1=19% 
+      orig20: n=184 net=12827 PF=1.50 | new: n=280 net=-18987 PF=0.68
+G3_long_m0.5_f0.5  A[n= 424 net= -13821 PF=0.80 DD= 35.3%] B[n= 424 net= -16718 PF=0.76 DD= 40.4%] 2xA net= -33895 | C(report) net=  -3121 PF=0.95 | yrs+=1 top1=15% 
+      orig20: n=160 net=4049 PF=1.21 | new: n=264 net=-17870 PF=0.64
+G3_long_m1.0_f1.0  A[n= 461 net=  -8004 PF=0.84 DD= 23.6%] B[n= 461 net= -18134 PF=0.68 DD= 41.9%] 2xA net= -21364 | C(report) net=  -1815 PF=0.96 | yrs+=1 top1=19% 
+      orig20: n=186 net=5856 PF=1.38 | new: n=275 net=-13860 PF=0.60
+G3_long_m1.0_f0.5  A[n= 420 net=  -8929 PF=0.77 DD= 21.1%] B[n= 420 net= -18279 PF=0.58 DD= 38.0%] 2xA net= -20959 | C(report) net=  -3411 PF=0.90 | yrs+=0 top1=15% 
+      orig20: n=162 net=3157 PF=1.32 | new: n=258 net=-12086 PF=0.57
+G3_short_m0.5_f1.0 A[n= 630 net=   5769 PF=1.05 DD= 22.2%] B[n= 630 net=   2491 PF=1.02 DD= 24.4%] 2xA net= -25531 | C(report) net=  21989 PF=1.20 | yrs+=2 top1=11% 
+      orig20: n=216 net=8613 PF=1.25 | new: n=414 net=-2844 PF=0.97
+G3_short_m0.5_f0.5 A[n= 565 net= -12511 PF=0.87 DD= 33.6%] B[n= 563 net= -15014 PF=0.85 DD= 36.6%] 2xA net= -40492 | C(report) net=   2124 PF=1.02 | yrs+=1 top1=10% 
+      orig20: n=203 net=-921 PF=0.97 | new: n=362 net=-11590 PF=0.82
+G3_short_m1.0_f1.0 A[n= 635 net=   2121 PF=1.03 DD= 19.5%] B[n= 635 net= -10349 PF=0.86 DD= 28.9%] 2xA net= -18006 | C(report) net=  12124 PF=1.19 | yrs+=3 top1=9% 
+      orig20: n=218 net=3272 PF=1.15 | new: n=417 net=-1150 PF=0.98
+G3_short_m1.0_f0.5 A[n= 564 net=  -7141 PF=0.87 DD= 22.4%] B[n= 559 net= -18406 PF=0.70 DD= 39.7%] 2xA net= -24887 | C(report) net=   1878 PF=1.04 | yrs+=1 top1=10% 
+      orig20: n=205 net=-1637 PF=0.92 | new: n=359 net=-5503 PF=0.85
+F_MKT_G2           A[n= 557 net=  -4360 PF=0.95 DD= 27.6%] B[n= 557 net=  -9907 PF=0.89 DD= 34.7%] 2xA net= -29027 | C(report) net=   7234 PF=1.09 | yrs+=1 top1=9% 
+      orig20: n=153 net=6248 PF=1.29 | new: n=404 net=-10608 PF=0.84
+F_MKT_G3           A[n= 326 net=  -3824 PF=0.93 DD= 19.4%] B[n= 326 net=  -6088 PF=0.90 DD= 22.1%] 2xA net= -19270 | C(report) net=   4225 PF=1.08 | yrs+=2 top1=9% 
+      orig20: n=89 net=27 PF=1.00 | new: n=237 net=-3852 PF=0.91
+F_IDIO_G2          A[n=1531 net= -17810 PF=0.93 DD= 72.7%] B[n=1531 net= -28633 PF=0.90 DD= 88.0%] 2xA net= -91105 | C(report) net=  17819 PF=1.07 | yrs+=1 top1=13% 
+      orig20: n=517 net=21169 PF=1.28 | new: n=1014 net=-38978 PF=0.80
+F_IDIO_G3          A[n= 849 net=   7864 PF=1.05 DD= 17.6%] B[n= 849 net=   2213 PF=1.01 DD= 22.7%] 2xA net= -32450 | C(report) net=  29566 PF=1.21 | yrs+=3 top1=14% 
+      orig20: n=333 net=16916 PF=1.35 | new: n=516 net=-9052 PF=0.91
+F_TOP1_G2          A[n= 822 net= -29348 PF=0.84 DD= 75.9%] B[n= 822 net= -32811 PF=0.82 DD= 81.5%] 2xA net= -72292 | C(report) net=  -9759 PF=0.94 | yrs+=1 top1=12% 
+      orig20: n=257 net=10513 PF=1.23 | new: n=565 net=-39861 PF=0.70
+F_TOP1_G3          A[n= 595 net=  -6968 PF=0.94 DD= 36.2%] B[n= 595 net= -10430 PF=0.91 DD= 38.6%] 2xA net= -35992 | C(report) net=   8304 PF=1.08 | yrs+=2 top1=17% 
+      orig20: n=210 net=15201 PF=1.48 | new: n=385 net=-22169 PF=0.73
+F_CONFIRM_G2       A[n=1139 net= -42413 PF=0.77 DD= 93.9%] B[n=1139 net= -50017 PF=0.74 DD=107.8%] 2xA net= -98464 | C(report) net= -17613 PF=0.90 | yrs+=0 top1=7% 
+      orig20: n=316 net=-1195 PF=0.98 | new: n=823 net=-41218 PF=0.70
+F_CONFIRM_G3       A[n= 565 net= -19059 PF=0.80 DD= 46.2%] B[n= 565 net= -21977 PF=0.77 DD= 50.5%] 2xA net= -47124 | C(report) net=  -4434 PF=0.95 | yrs+=0 top1=7% 
+      orig20: n=169 net=-1918 PF=0.93 | new: n=396 net=-17141 PF=0.75
+
+FINALISTS: NONE (TEST untouched)
+  EDGE G3_short_m0.5_f1.0: years {'2021': 10953, '2022': 782, '2023': -5747, '2024': -220, '2025': 0, '2026': 0} side {'long': 0, 'short': 5769} top3 [(0.11, 'ADANIPOWER'), (0.07, 'ADANIGREEN'), (0.06, 'ADANIENSOL')] ex-top5 -1931
+  EDGE F_IDIO_G3: years {'2021': 12059, '2022': 553, '2023': 383, '2024': -5131, '2025': 0, '2026': 0} side {'long': 2133, 'short': 5731} top3 [(0.14, 'ADANIPOWER'), (0.1, 'ADANIENSOL'), (0.09, 'ADANIGREEN')] ex-top5 115
+  EDGE G3_both_m0.5_f1.0: years {'2021': 14801, '2022': -5618, '2023': 590, '2024': -8078, '2025': 0, '2026': 0} side {'long': -5011, 'short': 6706} top3 [(0.13, 'ADANIPOWER'), (0.09, 'ADANIENSOL'), (0.08, 'ADANIGREEN')] ex-top5 -6629

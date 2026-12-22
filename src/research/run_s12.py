@@ -52,7 +52,9 @@ def fix_plans(window):
 def split(B, old):
     out = []
     for label, keep in (("orig20", True), ("new", False)):
-        s = summary([t["net"] for t in B if (t["symbol"] in old) is keep], CAPITAL)
+        x = [t["net"] for t in B if (t["symbol"] in old) is keep]
+        if not x: continue                                   # e.g. a universe without the original 20
+        s = summary(x, CAPITAL)
         out.append(f"{label}: n={s['trades']} net={s['net_pnl']:.0f} PF={(s['profit_factor'] or 0):.2f}")
     return " | ".join(out)
 
