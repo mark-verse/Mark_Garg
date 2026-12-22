@@ -1,0 +1,203 @@
+{
+"add": [
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "ABBOTINDIA",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "ALKEM",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "MRF",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "PETRONET",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "UBL",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "BANKBARODA",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "CHOLAFIN",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "JINDALSTEL",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "PIIND",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2021-08-23",
+"eff": "2021-09-30",
+"cl": "2021-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "SAIL",
+"src": "NSE release ind_prs23082021.pdf is a scan; read from its published text and tradingqna.com 117413"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "N50",
+"side": "OUT",
+"sym": "WIPRO",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "N50",
+"side": "IN",
+"sym": "BSE",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "INDHOTEL",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "LODHA",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "RECLTD",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "SHREECEM",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "OUT",
+"sym": "UNITDSPR",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "POWERINDIA",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "POLYCAB",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "VAML",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "IDEA",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+},
+{
+"pub": "2026-08-10",
+"eff": "2026-09-30",
+"cl": "2026-09-29",
+"idx": "NN50",
+"side": "IN",
+"sym": "WIPRO",
+"src": "NSE release ind_prs10082026.pdf (niftyindices.com); NSE circulars FAOP76591, FAOP76610"
+}
+],
+"skip": {}
+}

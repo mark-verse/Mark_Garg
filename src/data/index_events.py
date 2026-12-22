@@ -16,14 +16,15 @@ def day(s):
 def text(p): return subprocess.run(["pdftotext", "-layout", p, "-"], capture_output=True, text=True).stdout
 
 
-def parse(t, pub):
+def parse(t):
     """[(index, side, symbol, effective date, 'close of' date or None)] for the two indices; a date sentence applies to every table after it until the next one."""
     out, idx, side, eff, cl = [], None, None, None, None; L = t.replace("\u00a0", " ").split("\n")
     for i, l in enumerate(L):
         w = " ".join(L[i:i + 4]); lw = " ".join(l.split()).lower()
         m = re.search(rf"effective\s+(?:from\s+|on\s+)?(?:\w+day,?\s+)?({DATE})(?:\s*\(\s*(?:i\.?e\.?,?\s*)?(?:after\s+|w\.?e\.?f\.?\s+)?(?:the\s+)?close\s+of\s+(?:\w+day,?\s+)?({DATE}))?", " ".join(w.split()), re.I)
         if m and "effective" in lw: eff, cl = day(m[1]), day(m[2]) if m[2] else None
-        h = HEAD.match(l)
+        h = HEAD.match(l); prev = " ".join(L[i - 1].split()) if i else ""
+        if h and (h[1].count(")") > h[1].count("(") or (not re.match(r"\s*(\(?\d{1,3}[.)]|\(?[a-z][.)]|[•\-])", l, re.I) and len(prev) > 60)): h = None      # the end of a wrapped sentence that names an index is not a heading
         if h: k = re.sub(r"\s+", " ", re.sub(r"\bs&p\b|\bindex\b", "", h[1].lower())).strip(" :-"); idx, side = NAMES.get(k), None
         if re.search(r"being\s+(excluded|removed|dropped)|\bexclusions?\b\s*:?$", lw): side = "OUT"
         elif re.search(r"being\s+(included|added)|\binclusions?\b\s*:?$", lw): side = "IN"
@@ -34,8 +35,8 @@ def parse(t, pub):
 
 def load():
     F = sorted(glob.glob(f"{DIR}/*.pdf"))
-    with ThreadPoolExecutor(8) as ex: T = dict(zip([os.path.basename(f)[:10] for f in F], ex.map(text, F)))
-    return T, [(p, *e) for p, t in T.items() for e in parse(t, p)]
+    with ThreadPoolExecutor(8) as ex: T = dict(zip([os.path.basename(f)[:-4] for f in F], ex.map(text, F)))      # "2016-02-22_2" = second file of that day
+    return T, [(p, *e) for p, t in T.items() for e in parse(t)]
 
 
 if __name__ == "__main__":
