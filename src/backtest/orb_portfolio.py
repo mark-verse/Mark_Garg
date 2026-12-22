@@ -7,7 +7,7 @@ from src.backtest import orb
 MAX_OPEN, MAX_CONSEC_LOSS, DAILY_LOSS_PCT = 3, 2, 0.02
 
 
-def run_day(cands: list[tuple], capital: float, risk_inr: float, rates: dict, start_cash: float | None = None):
+def run_day(cands: list[tuple], capital: float, risk_inr: float, rates: dict, start_cash: float | None = None, min_order: float = 0.0):
     """cands: [(symbol, Plan)]. Returns (trades, skipped_counts). Cash is intraday-only (everything is flat by 15:14)."""
     cash = capital if start_cash is None else start_cash
     skipped = {"max_open": 0, "qty_lt_1": 0, "halt_consec_losses": 0, "halt_daily_loss": 0}
@@ -26,9 +26,10 @@ def run_day(cands: list[tuple], capital: float, risk_inr: float, rates: dict, st
         if len(open_pos) >= MAX_OPEN: skipped["max_open"] += 1; continue
         q = orb.size(pl, risk_inr, cash)
         if q < 1: skipped["qty_lt_1"] += 1; continue
+        if q * pl.entry_px < min_order: skipped["small_order"] = skipped.get("small_order", 0) + 1; continue
         s = orb.settle(pl, q, rates); notional = pl.entry_px * q
         cash -= notional                                              # shorts also tie up cash (no leverage assumed, conservative)
         pos = dict(symbol=sym, plan=pl, settle=s, notional=notional); open_pos.append(pos)
-        trades.append(dict(symbol=sym, side=pl.side, entry_idx=pl.entry_idx, exit_idx=pl.exit_idx, reason=pl.exit_reason, **s))
+        trades.append(dict(symbol=sym, notional=notional, side=pl.side, entry_idx=pl.entry_idx, exit_idx=pl.exit_idx, reason=pl.exit_reason, **s))
     close_due(10_000)
     return trades, skipped

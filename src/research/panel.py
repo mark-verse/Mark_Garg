@@ -4,11 +4,12 @@ import glob, os
 from datetime import date
 import numpy as np, pandas as pd
 from src.data import nse_events as E
+ROOT = "data/raw/cache"          # S19 points this at the copy that ends before the locked window
 IDX = [0, 5, 6, 15, 30, 60, 90, 120, 180, 195, 240, 300, 329]        # bar OPEN prices sampled
 
 
 def stock_panel(s):
-    z = np.load(f"data/raw/cache/{s}.npz"); px, vol, D = z["px"], z["vol"], z["dates"]
+    z = np.load(f"{ROOT}/{s}.npz"); px, vol, D = z["px"], z["vol"], z["dates"]
     ad, ac = z["all_dates"], z["all_close"]; pos = {d: i for i, d in enumerate(ad)}
     act, res = E.actions().get(s, {}), sorted(E.results_days().get(s, {}))
     hi, lo, cl = px[:, :, 1].max(1), px[:, :, 2].min(1), px[:, -1, 3]
