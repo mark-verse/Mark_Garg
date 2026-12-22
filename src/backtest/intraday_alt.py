@@ -44,18 +44,22 @@ def _run(bars, side, ei, stop, target, slip, tag):
     return Plan(side, ei, entry, stop, dist, N_BARS - 1, last * (1 - slip) if side > 0 else last * (1 + slip), "time", tag), None
 
 
-def plan_gap_fade(bars, prev_close, G, slip=SLIP):
-    """Fade the opening gap if |gap| >= G. Target = previous close. Returns (Plan|None, skip_reason|None)."""
+def plan_gap_fade(bars, prev_close, G, slip=SLIP, sides="both", stop_frac=GAP_STOP_FRAC, target_frac=1.0):
+    """Fade the opening gap if |gap| >= G. sides: 'both' | 'long' (fade gap-downs only) | 'short' (fade gap-ups only).
+    Stop = entry -/+ stop_frac x |open - prev close|. Target = open moved target_frac of the way back to prev close (1.0 = prev close).
+    Defaults reproduce S9 exactly. Returns (Plan|None, skip_reason|None)."""
     if len(bars) != N_BARS: return None, "bad_day"
     if not prev_close or prev_close <= 0: return None, "no_prev"
     o0 = bars[0][0]; gap = o0 / prev_close - 1
     if looks_like_corporate_action(prev_close, o0): return None, "ca_suspect"
     if abs(gap) < G: return None, "no_gap"
     side = -1 if gap > 0 else 1
+    if (sides == "long" and side < 0) or (sides == "short" and side > 0): return None, "side_filtered"
     raw = bars[GAP_ENTRY_IDX][0]
     entry = raw * (1 + slip) if side > 0 else raw * (1 - slip)
-    stop = entry - side * GAP_STOP_FRAC * abs(o0 - prev_close)
-    return _run(bars, side, GAP_ENTRY_IDX, stop, prev_close, slip, -abs(gap))     # larger gap sorts first (orb_portfolio sorts by smaller key)
+    stop = entry - side * stop_frac * abs(o0 - prev_close)
+    target = o0 + side * target_frac * abs(o0 - prev_close)                       # side=+1 (gap down): target above the open
+    return _run(bars, side, GAP_ENTRY_IDX, stop, target, slip, -abs(gap))
 
 
 def plan_open_extreme(bars, slip=SLIP):

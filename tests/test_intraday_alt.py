@@ -48,3 +48,16 @@ def test_clean_split_ratio_is_flagged_and_real_gaps_are_not():
     assert not ia.looks_like_corporate_action(100.0, 88.0)      # 12% real gap, no clean ratio
     p, why = ia.plan_gap_fade(flat(50.0), 100.0, 0.01)
     assert p is None and why == "ca_suspect"
+
+
+def test_gap_fade_side_filter_and_target_fraction():
+    up = flat(102.0)                                              # gap up +2% => short side
+    assert ia.plan_gap_fade(up, 100.0, 0.01, sides="long")[1] == "side_filtered"
+    assert ia.plan_gap_fade(up, 100.0, 0.01, sides="short")[0] is not None
+    dn = flat(98.0)                                               # gap down => long side
+    assert ia.plan_gap_fade(dn, 100.0, 0.01, sides="short")[1] == "side_filtered"
+    half = flat(102.0); half[30] = (102.0, 102.0, 100.9, 101.0)   # price falls to 101 = half the way back to 100
+    p, _ = ia.plan_gap_fade(half, 100.0, 0.01, slip=0.0, target_frac=0.5)
+    assert p and p.exit_reason == "target" and abs(p.exit_px - 101.0) < 1e-9
+    wide = flat(102.0); wide[20] = (102.0, 102.9, 101.9, 102.8)   # stop multiple 1.0 => stop at entry+2 = 104, not hit; 0.5 => 103, not hit either
+    p1, _ = ia.plan_gap_fade(wide, 100.0, 0.01, slip=0.0, stop_frac=1.0); assert p1 and abs(p1.stop_px - 104.0) < 1e-9
