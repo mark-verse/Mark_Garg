@@ -1,0 +1,37 @@
+-- gap1  TRAIN  skipped usable stock-days: {'no_prev': 84, 'no_gap': 15368, 'past_target': 233, 'ca_suspect': 1}
+  stage-B portfolio skips: {'max_open': 806, 'qty_lt_1': 875, 'halt_consec_losses': 1, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n= 3285 net=     -41675 PF=0.94 win=43% avgW=480 avgL=-390 maxDD=84791 (169.6%)
+  A unconstrained, NO costs          n= 3285 net=     162150 PF=1.26 win=46% avgW=513 avgL=-346 maxDD=26817 (53.6%)
+  B portfolio, after costs           n= 1603 net=      18532 PF=1.08 win=44% avgW=356 avgL=-257 maxDD=18809 (37.6%)
+  B portfolio, NO costs              n= 1603 net=      89641 PF=1.46 win=48% avgW=366 avgL=-233 maxDD=9007 (18.0%)
+  B portfolio, 2x costs              n= 1599 net=     -52512 PF=0.81 win=39% avgW=350 avgL=-280 maxDD=62133 (124.3%)
+  B (report-only) brokerage 0.03%    n= 1605 net=      45716 PF=1.21 win=46% avgW=354 avgL=-250 maxDD=12061 (24.1%)
+  B total costs paid: 71109  exit reasons: {'stop': 603, 'gap_stop': 25, 'target': 563, 'time': 412}
+-- gap2  TRAIN  skipped usable stock-days: {'no_prev': 84, 'no_gap': 17764, 'past_target': 42, 'ca_suspect': 1}
+  stage-B portfolio skips: {'max_open': 211, 'qty_lt_1': 56, 'halt_consec_losses': 0, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n= 1080 net=      10454 PF=1.04 win=42% avgW=578 avgL=-401 maxDD=31010 (62.0%)
+  A unconstrained, NO costs          n= 1080 net=      71863 PF=1.33 win=45% avgW=601 avgL=-362 maxDD=19011 (38.0%)
+  B portfolio, after costs           n=  813 net=      27246 PF=1.19 win=43% avgW=482 avgL=-302 maxDD=12003 (24.0%)
+  B portfolio, NO costs              n=  813 net=      67647 PF=1.57 win=46% avgW=493 avgL=-271 maxDD=7633 (15.3%)
+  B portfolio, 2x costs              n=  812 net=     -13155 PF=0.92 win=40% avgW=462 avgL=-337 maxDD=35781 (71.6%)
+  B (report-only) brokerage 0.03%    n=  813 net=      45949 PF=1.35 win=45% avgW=483 avgL=-289 maxDD=8782 (17.6%)
+  B total costs paid: 40401  exit reasons: {'stop': 246, 'gap_stop': 10, 'target': 223, 'time': 334}
+-- gap3  TRAIN  skipped usable stock-days: {'no_prev': 84, 'no_gap': 18352, 'past_target': 13, 'ca_suspect': 1}
+  stage-B portfolio skips: {'max_open': 76, 'qty_lt_1': 2, 'halt_consec_losses': 0, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n=  521 net=       2492 PF=1.02 win=39% avgW=523 avgL=-320 maxDD=19226 (38.5%)
+  A unconstrained, NO costs          n=  521 net=      29284 PF=1.34 win=41% avgW=541 avgL=-282 maxDD=12298 (24.6%)
+  B portfolio, after costs           n=  443 net=      18630 PF=1.26 win=40% avgW=506 avgL=-270 maxDD=6472 (12.9%)
+  B portfolio, NO costs              n=  443 net=      40294 PF=1.68 win=43% avgW=517 avgL=-235 maxDD=4282 (8.6%)
+  B portfolio, 2x costs              n=  443 net=      -3035 PF=0.96 win=38% avgW=488 avgL=-306 maxDD=17291 (34.6%)
+  B (report-only) brokerage 0.03%    n=  443 net=      30481 PF=1.47 win=43% avgW=503 avgL=-254 maxDD=5211 (10.4%)
+  B total costs paid: 21664  exit reasons: {'stop': 100, 'gap_stop': 6, 'target': 98, 'time': 239}
+-- open_extreme  TRAIN  skipped usable stock-days: {'no_signal': 15412}
+  stage-B portfolio skips: {'max_open': 144, 'qty_lt_1': 1797, 'halt_consec_losses': 30, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n= 3559 net=    -203191 PF=0.75 win=26% avgW=659 avgL=-311 maxDD=211240 (422.5%)
+  A unconstrained, NO costs          n= 3559 net=      26468 PF=1.04 win=28% avgW=684 avgL=-253 maxDD=28091 (56.2%)
+  B portfolio, after costs           n= 1588 net=     -39446 PF=0.83 win=25% avgW=483 avgL=-193 maxDD=48604 (97.2%)
+  B portfolio, NO costs              n= 1588 net=      25051 PF=1.14 win=27% avgW=483 avgL=-158 maxDD=11270 (22.5%)
+  B portfolio, 2x costs              n= 1589 net=    -103937 PF=0.63 win=22% avgW=494 avgL=-227 maxDD=107424 (214.8%)
+  B (report-only) brokerage 0.03%    n= 1588 net=     -26145 PF=0.88 win=26% avgW=472 avgL=-188 maxDD=38924 (77.8%)
+  B total costs paid: 64497  exit reasons: {'stop': 1063, 'gap_stop': 47, 'target': 0, 'time': 478}
+SELECTION: NO FINALIST (none has >=300 trades, net>0, PF>=1.3 and 2x-cost net>0 on TRAIN). All variants REJECTED; TEST untouched.

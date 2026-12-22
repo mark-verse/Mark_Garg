@@ -78,3 +78,6 @@ Resume trigger: any of 1-3 arrives. First task then: re-run S1 family with real 
 
 ## S8 (ORB, 20 finished stocks) REJECTED (2026-12-22, human "go" on 20 stocks)
 TRAIN all cutoffs net<0 after costs; TEST (run once, R=0.50%) n=170 net -12,089 PF 0.55 maxDD 24.4%, no-cost PF 0.88, random-entry p 0.721, 0/5 gates. Details: backtests/TRIALS.md S8 RESULT. Download of remaining 80 stocks still running in the cloud; do not re-run S8 on the same TEST window. NEEDS HUMAN DECISION: next strategy or stop the download; also change Angel One PIN/TOTP/API key and verify cost rates.
+
+## S9 (gap fade) and S10 (open=low/high) REJECTED on TRAIN (2026-12-22)
+No finalist; TEST untouched. Gap fade has a pre-cost edge that the assumed costs remove (gap3 +18,630 PF 1.26 but 2x costs -3,035). Decisive unknown: the real brokerage. NEEDS HUMAN DECISION: send the broker's real intraday charge sheet (brokerage per order, any % cap) so a NEW pre-registered gap-fade study can use verified costs; do not re-tune on these TRAIN numbers.
