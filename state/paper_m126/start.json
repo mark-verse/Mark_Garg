@@ -1,0 +1,10 @@
+{
+ "first_decision_day": "2026-12-23",
+ "logged_at": "2026-12-23T00:54:28+05:30",
+ "rules": {
+  "strategies/M126_10_RULES.md": "4cbd0cd63bdfb39c1227bf31f93c4668b6e694c4a430346534d4731944617dae",
+  "src/research/run_s16.py": "ac3a505881e1d0f6e1821aa8b24f99984ecdc68d17928fbaed299b2c355f51d0",
+  "src/research/run_s14.py": "c8adf5e4e8f1a40fa9f019c4a4fadc92fe8aa9d2983c821fc17c85411480b30f",
+  "src/research/watch.py": "cacce7be705dedc2907d52219bdf3dc995bba5aabfa2c69823d83dac0d3679e8"
+ }
+}
