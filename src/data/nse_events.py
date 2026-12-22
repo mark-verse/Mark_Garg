@@ -10,7 +10,9 @@ ALIAS = {"ZOMATO": "ETERNAL", "LTIM": "LTM", "LTI": "LTM", "ADANITRANS": "ADANIE
 
 
 def _iso(s):
-    m = re.fullmatch(r"(\d\d)/(\d\d)/(\d{4})", s.strip()); return f"{m[3]}-{m[2]}-{m[1]}" if m else None
+    s = s.strip()
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", s): return s            # bulletin format changed to ISO dates in late 2025
+    m = re.fullmatch(r"(\d\d)/(\d\d)/(\d{4})", s); return f"{m[3]}-{m[2]}-{m[1]}" if m else None
 
 
 def parse_purpose(p: str) -> dict:
