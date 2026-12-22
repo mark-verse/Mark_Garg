@@ -1,0 +1,36 @@
+
+S8 ORB R=0.50%  TRAIN 2021-2024: trades=378  gross P&L before any charge = -6,974
+  case     net after costs  total costs     PF  win%  avg win avg loss          max DD  end capital
+  FLAT20           -30,408       23,433   0.57    28      394     -261    32,333 (65%)       19,592
+  PCT01            -50,145       43,170   0.41    27      337     -309    51,695 (103%)         -145
+  STD              -28,475       21,501   0.59    30      362     -264    30,436 (61%)       21,525
+
+S8 ORB R=0.50%  TEST 2025-2026 (already used once; information only): trades=170  gross P&L before any charge = -2,501
+  case     net after costs  total costs     PF  win%  avg win avg loss          max DD  end capital
+  FLAT20           -13,066       10,564   0.53    34      255     -244    13,192 (26%)       36,934
+  PCT01            -22,097       19,596   0.34    28      234     -273    22,097 (44%)       27,903
+  STD              -12,263        9,761   0.54    35      246     -241    12,389 (25%)       37,737
+
+S9 gap fade 1%  TRAIN 2021-2024: trades=1602  gross P&L before any charge = 89,655
+  case     net after costs  total costs     PF  win%  avg win avg loss          max DD  end capital
+  FLAT20              -592       90,265   1.00    35      436     -239    27,602 (55%)       49,408
+  PCT01            -25,518      115,171   0.90    37      386     -256    43,811 (88%)       24,482
+  STD               15,647       74,008   1.07    39      403     -238    20,066 (40%)       65,647
+
+S9 gap fade 2%  TRAIN 2021-2024: trades=813  gross P&L before any charge = 67,647
+  case     net after costs  total costs     PF  win%  avg win avg loss          max DD  end capital
+  FLAT20            22,009       45,638   1.15    40      511     -295    13,346 (27%)       72,009
+  PCT01             11,797       55,849   1.08    41      479     -312    18,888 (38%)       61,797
+  STD               26,883       40,764   1.19    42      491     -298    12,102 (24%)       76,883
+
+S9 gap fade 3%  TRAIN 2021-2024: trades=443  gross P&L before any charge = 40,294
+  case     net after costs  total costs     PF  win%  avg win avg loss          max DD  end capital
+  FLAT20            16,098       24,196   1.22    39      522     -269     6,764 (14%)       66,098
+  PCT01             15,130       25,164   1.21    40      497     -277     6,728 (13%)       65,130
+  STD               18,559       21,735   1.26    40      506     -270     6,481 (13%)       68,559
+
+S10 open=low/high  TRAIN 2021-2024: trades=1589  gross P&L before any charge = 25,052
+  case     net after costs  total costs     PF  win%  avg win avg loss          max DD  end capital
+  FLAT20           -67,084       92,131   0.74    16      737     -193    72,585 (145%)      -17,084
+  PCT01           -111,723      136,769   0.61    18      619     -219   115,180 (230%)      -61,723
+  STD              -45,264       70,316   0.81    19      635     -183    53,137 (106%)        4,736
