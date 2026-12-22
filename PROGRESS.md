@@ -81,3 +81,6 @@ TRAIN all cutoffs net<0 after costs; TEST (run once, R=0.50%) n=170 net -12,089 
 
 ## S9 (gap fade) and S10 (open=low/high) REJECTED on TRAIN (2026-12-22)
 No finalist; TEST untouched. Gap fade has a pre-cost edge that the assumed costs remove (gap3 +18,630 PF 1.26 but 2x costs -3,035). Decisive unknown: the real brokerage. NEEDS HUMAN DECISION: send the broker's real intraday charge sheet (brokerage per order, any % cap) so a NEW pre-registered gap-fade study can use verified costs; do not re-tune on these TRAIN numbers.
+
+## Re-run with Angel One standard charges (2026-12-22)
+Costs now from Angel One's public pricing (brokerage min(Rs 20, 0.1%), min Rs 5; NSE 0.0030699%; STT 0.025% sell; stamp 0.003% buy; SEBI Rs 10/cr; GST 18%). S9/S10 TRAIN unchanged in verdict: no finalist, TEST untouched. Only open item that could change it: whether the user's account is on Angel One's Custom plan (0.03% brokerage). NEEDS HUMAN DECISION: confirm the actual plan from a contract note or the Angel One app (Profile > Brokerage plan), then a NEW pre-registered gap-fade study (single TEST run, p<=0.05) is justified only if the real brokerage is near 0.03%.
