@@ -110,3 +110,8 @@ NEEDS HUMAN DECISION: (1) forward PAPER trial of momentum M126 with 10% stop, th
 ## Paper trial of M126_10 (started 2026-12-23 IST by the human)
 Every evening: `python -m src.research.paper_m126 evening`, then commit `state/paper_m126/` and `data/ref/nse_symbolchange.csv`. S17 (Nifty filter) failed and is dropped; S18 (ASM/GSM and tight bands kept out) is part of the locked rules. Over 2011-2021 the rules earned less than the Nifty with dividends (29,037 against 33,533 on Rs 15,000).
 NEEDS HUMAN DECISION: none for the trial. If it is ever real money: the size that fits the 8% limit (about Rs 1,500 per stock) leaves little after fixed charges.
+
+## S22 index rebalancing (2026-12-23): FAILED, dropped. AI shadow log ready
+S22: 184 buys of joining stocks 2015-2026, +0.04% a trade after costs; 2022-2026 -1.50%, behind the Nifty in 4 of 5 years. The effect is gone, as the pass rule warned.
+AI shadow: `strategies/AI_SHADOW_RULES.md`. Every paper signal gets go/no-go and a confidence for each candidate, before the next open; it never changes a trade. After the evening run: `python -m src.research.ai_shadow todo`, `log`, `score`. Verdict once, at 60 scored names from 12 signals.
+NEEDS HUMAN DECISION: none.

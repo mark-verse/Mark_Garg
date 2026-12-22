@@ -1,0 +1,52 @@
+LONG: stocks joining
+  all indices  n=184 held 22.4 sessions | stock move +0.84% Nifty -0.30% | net a trade     +6 (+0.04%) win 49% total    +1102 | beyond Nifty    +55 (+0.33%) t +0.39 | best +5737 worst -7143
+  N50          n= 36 held 23.1 sessions | stock move -0.07% Nifty -0.13% | net a trade   -145 (-0.87%) win 42% total    -5222 | beyond Nifty   -124 (-0.74%) t -0.33 | best +2699 worst -3774
+  NN50         n=121 held 22.9 sessions | stock move +0.70% Nifty -0.76% | net a trade    -17 (-0.10%) win 48% total    -2105 | beyond Nifty   +110 (+0.66%) t +0.62 | best +5083 worst -7143
+  SENSEX       n= 27 held 19.3 sessions | stock move +2.68% Nifty +1.57% | net a trade   +312 (+1.87%) win 67% total    +8430 | beyond Nifty    +50 (+0.30%) t +0.08 | best +5737 worst -2365
+  by year of exit (all indices)
+    2015 n= 16 held 21.6 sessions | stock move +2.09% Nifty -2.31% | net a trade   +214 (+1.28%) win 56% total    +3419 | beyond Nifty   +598 (+3.59%) t +3.21 | best +3796 worst -2254
+    2016 n= 21 held 25.0 sessions | stock move +6.21% Nifty +5.68% | net a trade   +899 (+5.39%) win 67% total   +18878 | beyond Nifty    -48 (-0.29%) t -0.15 | best +5074 worst -2883
+    2017 n= 16 held 23.3 sessions | stock move +1.93% Nifty +1.45% | net a trade   +188 (+1.13%) win 50% total    +3001 | beyond Nifty    -54 (-0.33%) t -0.39 | best +5083 worst -2508
+    2018 n= 16 held 21.8 sessions | stock move -0.78% Nifty -3.22% | net a trade   -262 (-1.57%) win 38% total    -4196 | beyond Nifty   +275 (+1.65%) t -0.49 | best +2268 worst -3210
+    2019 n= 14 held 20.1 sessions | stock move +6.18% Nifty +4.65% | net a trade   +893 (+5.36%) win 71% total   +12507 | beyond Nifty   +119 (+0.71%) t +0.86 | best +3008 worst -830
+    2020 n= 20 held 19.4 sessions | stock move -6.82% Nifty -9.40% | net a trade  -1266 (-7.60%) win 35% total   -25320 | beyond Nifty   +301 (+1.80%) t +1.47 | best +5737 worst -7143
+    2021 n= 15 held 22.7 sessions | stock move +4.53% Nifty +2.77% | net a trade   +619 (+3.71%) win 67% total    +9280 | beyond Nifty   +157 (+0.94%) t +1.01 | best +4517 worst -1354
+    2022 n= 15 held 20.5 sessions | stock move +0.12% Nifty +1.59% | net a trade   -113 (-0.68%) win 40% total    -1702 | beyond Nifty   -379 (-2.28%) t -2.02 | best +4217 worst -5521
+    2023 n= 12 held 22.5 sessions | stock move +2.87% Nifty -1.27% | net a trade   +343 (+2.06%) win 58% total    +4115 | beyond Nifty   +555 (+3.33%) t +0.54 | best +4044 worst -1875
+    2024 n= 14 held 22.1 sessions | stock move +2.42% Nifty +3.09% | net a trade   +268 (+1.61%) win 50% total    +3755 | beyond Nifty   -246 (-1.48%) t +0.09 | best +1927 worst -954
+    2025 n= 14 held 23.0 sessions | stock move -0.80% Nifty +1.11% | net a trade   -265 (-1.59%) win 43% total    -3716 | beyond Nifty   -450 (-2.70%) t -1.05 | best +1636 worst -2365
+    2026 n= 11 held 27.6 sessions | stock move -9.55% Nifty -8.59% | net a trade  -1720 (-10.32%) win  9% total   -18918 | beyond Nifty   -288 (-1.73%) t -1.14 | best +398 worst -2649
+  N50 by year, net % beyond Nifty (trades): 2015 +5.7% (4)  2016 -1.8% (4)  2017 -2.6% (6)  2018 +7.8% (4)  2019 -0.6% (2)  2020 +1.1% (4)  2021 -5.6% (1)  2022 +1.1% (2)  2023 -11.2% (1)  2024 -2.6% (3)  2025 -8.6% (4)  2026 -4.8% (1)
+  NN50 by year, net % beyond Nifty (trades): 2015 +3.2% (9)  2016 -0.0% (16)  2017 +0.7% (6)  2018 +1.2% (9)  2019 +1.6% (8)  2020 +0.5% (14)  2021 +1.5% (12)  2022 -2.9% (12)  2023 +5.1% (10)  2024 -1.9% (9)  2025 +0.3% (7)  2026 -0.2% (9)
+  SENSEX by year, net % beyond Nifty (trades): 2015 +2.1% (3)  2016 +1.6% (1)  2017 +1.5% (4)  2018 -5.2% (3)  2019 -0.4% (4)  2020 +12.4% (2)  2021 +1.1% (2)  2022 -1.5% (1)  2023 -0.1% (1)  2024 +1.9% (2)  2025 -1.8% (3)  2026 -12.5% (1)
+  2015-2018 n= 69 held 23.1 sessions | stock move +2.64% Nifty +0.78% | net a trade   +306 (+1.83%) win 54% total   +21101 | beyond Nifty   +175 (+1.05%) t +0.35 | best +5083 worst -3210
+  2019-2021 n= 49 held 20.6 sessions | stock move +0.37% Nifty -1.66% | net a trade    -72 (-0.43%) win 55% total    -3534 | beyond Nifty   +205 (+1.23%) t +1.85 | best +5737 worst -7143
+  2022-2026 n= 66 held 22.9 sessions | stock move -0.70% Nifty -0.41% | net a trade   -249 (-1.50%) win 41% total   -16466 | beyond Nifty   -181 (-1.08%) t -1.51 | best +4217 worst -5521
+
+SHORT: stocks leaving (information only, needs futures)
+  all indices  n=184 held 22.6 sessions | stock move +0.02% Nifty -0.19% | net a trade    -48 (-0.29%) win 49% total    -8817 | beyond Nifty    -80 (-0.48%) t -0.19 | best +10904 worst -13009
+  N50          n= 36 held 23.0 sessions | stock move +1.80% Nifty -0.36% | net a trade   -344 (-2.07%) win 56% total   -12401 | beyond Nifty   -405 (-2.43%) t -0.73 | best +3443 worst -13009
+  NN50         n=121 held 23.2 sessions | stock move -0.66% Nifty -0.54% | net a trade    +66 (+0.39%) win 47% total    +7939 | beyond Nifty    -25 (-0.15%) t -0.39 | best +10904 worst -6914
+  SENSEX       n= 27 held 19.3 sessions | stock move +0.70% Nifty +1.62% | net a trade   -161 (-0.97%) win 48% total    -4354 | beyond Nifty   +109 (+0.65%) t +0.02 | best +3433 worst -3048
+  2015-2018 n= 65 held 23.2 sessions | stock move +0.75% Nifty +0.76% | net a trade   -168 (-1.01%) win 49% total   -10947 | beyond Nifty    -41 (-0.25%) t -0.10 | best +4133 worst -4419
+  2019-2021 n= 49 held 20.6 sessions | stock move -0.18% Nifty -1.01% | net a trade    -14 (-0.08%) win 41% total     -694 | beyond Nifty   -182 (-1.09%) t -0.55 | best +10904 worst -13009
+  2022-2026 n= 70 held 23.3 sessions | stock move -0.50% Nifty -0.50% | net a trade    +40 (+0.24%) win 54% total    +2824 | beyond Nifty    -44 (-0.26%) t +0.65 | best +3756 worst -6016
+
+PASS RULE, long side
+  POOLED  FAIL {'a all years': 'ok', 'b 2022-26': 'NO', 'c costs doubled': 'NO', 'd without best 3': 'NO', 'e t>=2.0': 'NO'}
+  N50     FAIL {'a all years': 'NO', 'b 2022-26': 'NO', 'c costs doubled': 'NO', 'd without best 3': 'NO', 'e t>=2.4': 'NO'}
+  NN50    FAIL {'a all years': 'NO', 'b 2022-26': 'NO', 'c costs doubled': 'NO', 'd without best 3': 'NO', 'e t>=2.4': 'NO'}
+  SENSEX  FAIL {'a all years': 'ok', 'b 2022-26': 'NO', 'c costs doubled': 'NO', 'd without best 3': 'NO', 'e t>=2.4': 'NO'}
+
+left out:
+   2020-08-20 NN50 IN ADANIGREEN | on the ASM/GSM/tight-band list
+   2022-02-24 NN50 IN ZOMATO | on the ASM/GSM/tight-band list
+   2023-02-17 NN50 IN AWL | on the ASM/GSM/tight-band list
+   2024-02-28 NN50 IN ADANIPOWER | on the ASM/GSM/tight-band list
+   2025-02-21 NN50 IN BAJAJHFL | on the ASM/GSM/tight-band list
+   2025-02-21 NN50 IN HYUNDAI | on the ASM/GSM/tight-band list
+   2026-02-23 NN50 IN TATACAP | on the ASM/GSM/tight-band list
+joined before any ASM/GSM list exists: 83 of 184
+date clashes: []
+worst longs: [('IDBI', 'NN50', '2020-02-19', '2020-03-24', '-42.2%', -7143), ('NAUKRI', 'NN50', '2020-02-19', '2020-03-24', '-40.8%', -6915), ('ADANIENSOL', 'NN50', '2020-02-19', '2020-03-18', '-37.1%', -6290), ('LTM', 'NN50', '2020-02-19', '2020-03-24', '-32.6%', -5553), ('PAYTM', 'NN50', '2022-02-25', '2022-03-30', '-32.4%', -5521)]
+best longs: [('NYKAA', 'NN50', '2022-02-25', '2022-03-30', '+26.2%', 4217), ('ADANIENT', 'NN50', '2021-02-24', '2021-03-30', '+28.0%', 4517), ('DLF', 'NN50', '2016-02-23', '2016-03-31', '+31.3%', 5074), ('RECLTD', 'NN50', '2017-02-17', '2017-03-30', '+31.4%', 5083), ('BAJAJFINSV', 'SENSEX', '2020-05-26', '2020-06-19', '+35.3%', 5737)]

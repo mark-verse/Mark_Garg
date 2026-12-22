@@ -68,8 +68,8 @@ def trades(E, mult=1.0):
     J = sorted({ix[c] for e in E if (c := d.canon(e["sym"], e["pub"], R)) in ix}); at = {j: n for n, j in enumerate(J)}; A = {k: z[k][:, J] for k in ("o", "c", "fac", "div", "other")}; cf = np.cumprod(A["fac"], axis=0); N = z["nifty"]; T, left = [], []
     for e in E:
         c = d.canon(e["sym"], e["pub"], R); why = None
-        if c not in at: left.append((e, "not in the price data")); continue
-        j = at[c]; a = bisect.bisect_right(D, e["pub"]); b = bisect.bisect_left(D, e["eff"]) - 1; end = "c"
+        if c not in ix: left.append((e, "not in the price data")); continue
+        j = at[ix[c]]; a = bisect.bisect_right(D, e["pub"]); b = bisect.bisect_left(D, e["eff"]) - 1; end = "c"
         if e.get("void"): b, end = bisect.bisect_right(D, DEFER), "o"
         if e["cl"] and not e.get("void") and D[min(b, len(D) - 1)] != e["cl"]: e["clash"] = (e["cl"], D[b])
         if e["eff"] > HI and b >= len(D) - 1 and e["eff"] > (dt.date.fromisoformat(D[-1]) + dt.timedelta(4)).isoformat(): left.append((e, "not finished yet")); continue
