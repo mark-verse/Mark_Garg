@@ -1,0 +1,10 @@
+== unseen 2011-01-03..2015-12-31 sessions 1232 | Nifty +29.0% -> Rs 25,000 = 7,262, daily drawdown on Rs 50,000 13.1%
+  M126_06  mean   13778 worst   -6446 best   27491 | up 18/21 | PF 1.35 win 19% trades 91 | 2xcost    8217 | random   -7335 beats 18/21 | dailyDD 21.9% worst 35.2% | net/DD 628 | {'2011': -7020, '2012': -2178, '2013': 7748, '2014': 10598, '2015': 4629}
+  M126_10  mean   10967 worst    6155 best   14976 | up 21/21 | PF 1.46 win 30% trades 70 | 2xcost    7705 | random   -2182 beats 21/21 | dailyDD 14.7% worst 18.2% | net/DD 744 | {'2011': -4537, '2012': -1257, '2013': 5373, '2014': 5960, '2015': 5428}
+  M252_06  mean    4825 worst   -4759 best   22182 | up 14/21 | PF 1.17 win 17% trades 73 | 2xcost     413 | random   -3303 beats 18/21 | dailyDD 23.9% worst 36.1% | net/DD 202 | {'2011': -8052, '2012': 7696, '2013': -7638, '2014': -2450, '2015': 15269}
+  M252_10  mean    7551 worst     451 best   15573 | up 21/21 | PF 1.45 win 30% trades 50 | 2xcost    5245 | random     340 beats 21/21 | dailyDD 14.1% worst 18.5% | net/DD 534 | {'2011': -3565, '2012': 6609, '2013': -4938, '2014': -624, '2015': 10068}
+  R126_06  mean    5862 worst   -6558 best   23830 | up 12/21 | PF 1.22 win 24% trades 81 | 2xcost    1007 | random   -5017 beats 18/21 | dailyDD 19.7% worst 35.0% | net/DD 297 | {'2011': -5280, '2012': -326, '2013': 693, '2014': 8617, '2015': 2159}
+  R126_10  mean    6267 worst   -4288 best   16960 | up 16/21 | PF 1.35 win 36% trades 63 | 2xcost    3343 | random   -2379 beats 18/21 | dailyDD 11.5% worst 17.6% | net/DD 545 | {'2011': -3127, '2012': 697, '2013': 3536, '2014': 5382, '2015': -222}
+  ETF TREND mean    3969 worst      29 best    7370 | up 21/21 | 2xcost    3061 | orders 22 | dailyDD 6.9% worst 8.7% | net/DD 571
+  ETF DUAL  mean   26075 worst   21236 best   30706 | up 21/21 | 2xcost   25204 | orders 12 | dailyDD 8.0% worst 10.3% | net/DD 3270
+  ETF HOLD  mean    6559 worst    5165 best    7797 | up 21/21 | 2xcost    6382 | orders 2 | dailyDD 7.5% worst 7.6% | net/DD 869

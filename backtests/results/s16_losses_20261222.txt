@@ -1,0 +1,54 @@
+unseen M126 stop 6%: net per schedule 13778, trades 91
+    stopped within 5 days               37% of trades, net   -18896, average   -554, losing 100%
+    stopped later                       42% of trades, net   -21777, average   -566, losing 100%
+    sold by the monthly rule            18% of trades, net    46159, average   2810, losing 6%
+    bought, Nifty above 200-day         60% of trades, net    12764, average    232, losing 84%
+    bought, Nifty below 200-day         40% of trades, net     1014, average     28, losing 76%
+    calm stocks (daily range < 4.1%)    33% of trades, net    11264, average    370, losing 77%
+    wild stocks (> 5.3%)                33% of trades, net    -5381, average   -177, losing 87%
+    first schedule: best 5 of 92 trades give 45809; all the others -19432
+unseen M126 stop 10%: net per schedule 10967, trades 70
+    stopped within 5 days               17% of trades, net    -6414, average   -530, losing 100%
+    stopped later                       47% of trades, net   -17330, average   -531, losing 100%
+    sold by the monthly rule            32% of trades, net    28697, average   1296, losing 15%
+    bought, Nifty above 200-day         59% of trades, net    11949, average    290, losing 71%
+    bought, Nifty below 200-day         41% of trades, net     -982, average    -34, losing 69%
+    calm stocks (daily range < 4.1%)    33% of trades, net     5726, average    246, losing 66%
+    wild stocks (> 5.4%)                33% of trades, net    -6800, average   -291, losing 82%
+    first schedule: best 5 of 75 trades give 29905; all the others -20682
+unseen R126 stop 10%: net per schedule 6267, trades 63
+    stopped within 5 days               14% of trades, net    -4552, average   -531, losing 100%
+    stopped later                       45% of trades, net   -14972, average   -521, losing 100%
+    sold by the monthly rule            36% of trades, net    24681, average   1073, losing 11%
+    bought, Nifty above 200-day         58% of trades, net     6269, average    171, losing 68%
+    bought, Nifty below 200-day         42% of trades, net       -2, average     -0, losing 58%
+    calm stocks (daily range < 3.5%)    33% of trades, net     1194, average     57, losing 58%
+    wild stocks (> 4.7%)                34% of trades, net      887, average     42, losing 70%
+    first schedule: best 5 of 59 trades give 20286; all the others -7560
+design M126 stop 6%: net per schedule 48058, trades 179
+    stopped within 5 days               36% of trades, net   -34270, average   -540, losing 100%
+    stopped later                       40% of trades, net   -38545, average   -534, losing 99%
+    sold by the monthly rule            22% of trades, net   111200, average   2800, losing 11%
+    bought, Nifty above 200-day         72% of trades, net    33325, average    259, losing 80%
+    bought, Nifty below 200-day         28% of trades, net    14733, average    295, losing 74%
+    calm stocks (daily range < 4.1%)    33% of trades, net    19139, average    322, losing 76%
+    wild stocks (> 5.4%)                33% of trades, net    26605, average    447, losing 76%
+    first schedule: best 5 of 191 trades give 67835; all the others -18177
+design M126 stop 10%: net per schedule 35884, trades 138
+    stopped within 5 days               17% of trades, net   -12310, average   -512, losing 100%
+    stopped later                       44% of trades, net   -29589, average   -490, losing 100%
+    sold by the monthly rule            36% of trades, net    69785, average   1393, losing 16%
+    bought, Nifty above 200-day         73% of trades, net    22438, average    223, losing 71%
+    bought, Nifty below 200-day         27% of trades, net    13446, average    361, losing 57%
+    calm stocks (daily range < 4.2%)    33% of trades, net    17289, average    376, losing 66%
+    wild stocks (> 5.6%)                33% of trades, net    17730, average    385, losing 64%
+    first schedule: best 5 of 130 trades give 43165; all the others -1437
+design R126 stop 10%: net per schedule 36685, trades 135
+    stopped within 5 days               13% of trades, net    -8608, average   -504, losing 100%
+    stopped later                       44% of trades, net   -29633, average   -495, losing 100%
+    sold by the monthly rule            40% of trades, net    68114, average   1270, losing 27%
+    bought, Nifty above 200-day         71% of trades, net    16553, average    174, losing 73%
+    bought, Nifty below 200-day         29% of trades, net    20132, average    509, losing 58%
+    calm stocks (daily range < 3.2%)    33% of trades, net    11529, average    256, losing 62%
+    wild stocks (> 4.9%)                33% of trades, net    14234, average    316, losing 69%
+    first schedule: best 5 of 136 trades give 36489; all the others -6296

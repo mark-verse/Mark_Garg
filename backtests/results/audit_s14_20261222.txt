@@ -4,3 +4,9 @@
    test: closed 19.2%  mark-to-market 20.5%  worst 35.2%
    index on Rs 25,000 of 50,000, 2017-2026: max drawdown 23.1%
 2) independent recomputation of 10 random rankings (plain loops, raw prices + factors)
+2) independent recomputation of 10 random rankings (plain loops, raw prices + factors)
+   identical top 5: 10 / 10
+3) unfillable days: entry or stop on a day locked at one price
+   train entries 0 exits 1 of 90
+   confirm entries 1 exits 0 of 59
+   test entries 0 exits 0 of 48

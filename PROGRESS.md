@@ -102,3 +102,7 @@ NEEDS HUMAN DECISION: intraday large-cap cash on Rs 50,000 shows no edge that su
 Intraday (S15): 0 of 37 rules pass; every variant loses on the 40 stocks outside the 60-stock test. Line CLOSED.
 Multi-day (S14): only monthly momentum shows real stock-picking skill, but it failed its registered 2025-26 test and its drawdown (mean 11-26%) breaks the 8% rule.
 NEEDS HUMAN DECISION: (1) start a forward PAPER trial of momentum with the 3 slots staggered over different weeks (no money), or (2) stop active trading research and compare with a plain index fund. The 8% drawdown limit is not changed by the agent.
+
+## Full review (2026-12-22): S16, tested on 2011-2015 data never used before
+Staggered momentum is positive in both periods and beats random stocks, but the version registered in advance failed. Corrected: S14 drawdowns were understated (closed trades only).
+NEEDS HUMAN DECISION: (1) forward PAPER trial of momentum M126 with 10% stop, three staggered stocks; (2) whether a drawdown of about 15-17% is acceptable, because no tested version meets the 8% limit; (3) whether a long-term Nifty/gold ETF holding without a stop-loss is allowed as a core. The agent changed no limit.

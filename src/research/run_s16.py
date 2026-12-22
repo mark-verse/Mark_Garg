@@ -4,6 +4,7 @@ import numpy as np
 from src.research import run_s14 as R
 WIN = {"design": ("data/raw/daily_panel.npz", "2017-01-01", "2026-12-18"), "unseen": ("data/raw/daily_panel_old.npz", "2011-01-01", "2015-12-31")}
 SIG, STOPS, CYC = ("M126", "M252", "R126"), (0.06, 0.10), 21
+OFF = 7          # sessions between the sleeves
 
 
 def rank(P, sig, t, memo={}):
@@ -50,9 +51,9 @@ def run(P, sig, stop, T, k, mult=1.0):
         if n == len(T) - 1: [close(s, t, pos[s]["last"], "end") for s in list(pos)]
         eq.append(R.CAP + cash + sum(p["q"] * (p["last"] / p["cf"] - p["e"]) + p["div"] for p in pos.values()))
         for s in range(R.SLOTS):
-            if n >= k + 7 * s and (n - k - 7 * s) % CYC == 0:
+            if n >= k + OFF * s and (n - k - OFF * s) % CYC == 0:
                 r = rank(P, sig, t)
-                if s not in pos or pos[s]["j"] not in r: plan[s] = r[:6]
+                if s not in pos or pos[s]["j"] not in r: plan[s] = r[:R.SLOTS + 3]
     return out, np.array(eq)
 
 
