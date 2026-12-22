@@ -1,6 +1,6 @@
 """Fetch NSE daily 'PR' bulletins (official archive, public) and keep only: bc = corporate actions, bm = board meetings, pd = raw daily prices.
 One folder per kind under data/raw/nse_pr/. Resumable; a missing day is logged as MISSING and never filled."""
-import csv, glob, io, os, sys, time, urllib.request, urllib.error, zipfile
+import csv, datetime as dt, glob, io, os, sys, time, urllib.request, urllib.error, zipfile
 from concurrent.futures import ThreadPoolExecutor
 OUT = "data/raw/nse_pr"; UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36"}
 URL = "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{}.zip"
@@ -18,8 +18,11 @@ def get(d):
     for a in range(4):
         try:
             z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(urllib.request.Request(URL.format(d[8:10] + d[5:7] + d[2:4]), headers=UA), timeout=60).read()))
+            tag = d[8:10] + d[5:7] + d[2:4]
+            if not any(os.path.basename(n).lower() == f"pd{tag}.csv" for n in z.namelist()): return d, "WRONG_DATE (archive file holds another day)"
             got = []
             for n in z.namelist():
+                if tag not in os.path.basename(n): continue
                 k = os.path.basename(n).lower()[:2]
                 if k in ("bc", "bm", "pd") and os.path.basename(n).lower()[2:3].isdigit():
                     open(f"{OUT}/{k}/{d}.txt", "wb").write(z.read(n)); got.append(k)
@@ -33,9 +36,12 @@ def get(d):
 
 if __name__ == "__main__":
     for k in ("bc", "bm", "pd"): os.makedirs(f"{OUT}/{k}", exist_ok=True)
-    D = days(); print(len(D), "trading days", D[0], D[-1], flush=True)
+    if len(sys.argv) == 3:                                   # explicit range: every weekday, holidays come back as MISSING 404
+        a, b = (dt.date.fromisoformat(x) for x in sys.argv[1:]); D = [(a + dt.timedelta(i)).isoformat() for i in range((b - a).days + 1) if (a + dt.timedelta(i)).weekday() < 5]
+    else: D = days()
+    print(len(D), "trading days", D[0], D[-1], flush=True)
     with ThreadPoolExecutor(4) as ex, open(f"{OUT}/_log.txt", "a") as log:
         for i, (d, s) in enumerate(ex.map(get, D), 1):
             if s != "HAVE": log.write(f"{d} {s}\n"); log.flush()
-            if s.startswith(("MISS", "ERR")) or i % 200 == 0: print(i, d, s, flush=True)
+            if s.startswith(("WRONG", "ERR")) or i % 200 == 0: print(i, d, s, flush=True)
     print("DONE")
