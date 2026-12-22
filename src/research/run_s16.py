@@ -16,15 +16,15 @@ def rank(P, sig, t, memo={}):
     return memo[(id(P), sig, t)]
 
 
-def run(P, sig, stop, T, k, mult=1.0, lock=None):
-    """T = day indexes, k = start day. Returns trades and the daily marked-to-market equity. lock = (no_sell, no_buy) day x stock masks: a blocked sale waits for the next open that can trade."""
+def run(P, sig, stop, T, k, mult=1.0, lock=None, snap=None, flat=None):
+    """T = day indexes, k = start day. Returns trades and the daily marked-to-market equity. lock = (no_sell, no_buy) day x stock masks: a blocked sale waits for the next open that can trade. snap = dict to receive the open positions and tomorrow's plan instead of closing at the end (paper trading). flat = days after whose close everything is sold and nothing is chosen (S17 only)."""
     ns, nb = lock if lock else (np.zeros_like(P.U), np.zeros_like(P.U))
-    pos, plan, out, cash, eq = {}, {}, [], 0.0, []
+    pos, plan, out, cash, eq = {}, {}, [], 0.0, []; ev = np.vstack([P.other[1:], getattr(P, "tomorrow", np.zeros(P.U.shape[1], bool))])     # ex-dates of the next session (announced in advance)
 
     def close(s, t, px, why):
         nonlocal cash
         p = pos.pop(s); b, x = p["q"] * p["e"], p["q"] * px * (1 - R.SLIP) / p["cf"]; c = R.cost(b, x, mult); net = x - b + p["div"] - c; cash += net
-        out.append(dict(j=p["j"], sym=str(P.S[p["j"]]), t0=p["t0"], t1=t, d1=P.D[t], buy=b, gross=x - b + p["div"], costs=c, net=net, why=why, days=t - p["t0"] + 1, stuck=p["stuck"], px=px))
+        out.append(dict(j=p["j"], sym=str(P.S[p["j"]]), t0=p["t0"], t1=t, d1=P.D[t], buy=b, gross=x - b + p["div"], costs=c, net=net, why=why, days=t - p["t0"] + 1, stuck=p["stuck"], px=px, slot=s, q=p["q"]))
 
     for n, t in enumerate(T):
         for s, p in list(pos.items()):
@@ -52,13 +52,15 @@ def run(P, sig, stop, T, k, mult=1.0, lock=None):
             if p["must"]: continue
             if P.L[t, j] <= p["stop"] and ns[t, j]: p["must"] = "gap_stop"; p["stuck"] += 1
             elif P.L[t, j] <= p["stop"]: close(s, t, p["stop"], "stop")
-            elif t + 1 < len(P.D) and P.other[t + 1, j]: close(s, t, P.C[t, j], "event")
-        if n == len(T) - 1: [close(s, t, pos[s]["last"], "end") for s in list(pos)]
+            elif ev[t, j]: close(s, t, P.C[t, j], "event")
+        if n == len(T) - 1 and snap is None: [close(s, t, pos[s]["last"], "end") for s in list(pos)]
         eq.append(R.CAP + cash + sum(p["q"] * (p["last"] / p["cf"] - p["e"]) + p["div"] for p in pos.values()))
+        if flat is not None and flat[t]: plan = {s: [] for s in pos}; continue
         for s in range(R.SLOTS):
             if n >= k + OFF * s and (n - k - OFF * s) % CYC == 0:
                 r = rank(P, sig, t)
                 if s not in pos or pos[s]["j"] not in r: plan[s] = r[:R.SLOTS + 3]
+    if snap is not None: snap.update(pos=pos, plan=plan)
     return out, np.array(eq)
 
 
