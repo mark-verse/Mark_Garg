@@ -84,3 +84,6 @@ No finalist; TEST untouched. Gap fade has a pre-cost edge that the assumed costs
 
 ## Re-run with Angel One standard charges (2026-12-22)
 Costs now from Angel One's public pricing (brokerage min(Rs 20, 0.1%), min Rs 5; NSE 0.0030699%; STT 0.025% sell; stamp 0.003% buy; SEBI Rs 10/cr; GST 18%). S9/S10 TRAIN unchanged in verdict: no finalist, TEST untouched. Only open item that could change it: whether the user's account is on Angel One's Custom plan (0.03% brokerage). NEEDS HUMAN DECISION: confirm the actual plan from a contract note or the Angel One app (Profile > Brokerage plan), then a NEW pre-registered gap-fade study (single TEST run, p<=0.05) is justified only if the real brokerage is near 0.03%.
+
+## Cost rate fixed (2026-12-22)
+Brokerage fixed at the standard Angel One rate (lower of Rs 20 or 0.1%, min Rs 5). To settle which plan the account is on: open one intraday contract note and read the brokerage on a ~Rs 16,000 order (0.1% is about Rs 16; 0.03% is Rs 5). Only a 0.03% reading justifies a NEW pre-registered gap-fade study.
