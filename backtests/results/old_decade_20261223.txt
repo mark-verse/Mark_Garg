@@ -1,0 +1,16 @@
+sessions 2713 without a Nifty close 0
+2011-2021 net average 29037 worst 23436 best 35958 profitable 21/21 | Nifty on Rs 15,000 27434 | above Nifty in 14/21
+drop average 9577 (15.6%) worst 10263 (18.2%) 2017-09-19..2020-05-14 | Nifty on Rs 15,000 11620 (38.4% of its own value), 2020-01-14..2020-03-23
+trades per run 146, win rate 32%, profit factor 1.57, without best 3 -857, random stocks 3223 (7 start days)
+  2011: average  -4579 worst  -6600 best  -2890 up  0/21 | Nifty -24.6% =  -3693 on a fresh Rs 15,000
+  2012: average   3616 worst   1628 best   5372 up 21/21 | Nifty +27.7% =   4155 on a fresh Rs 15,000
+  2013: average   1893 worst  -1760 best   4219 up 15/21 | Nifty  +6.8% =   1013 on a fresh Rs 15,000
+  2014: average   6775 worst   4860 best   8494 up 21/21 | Nifty +31.4% =   4708 on a fresh Rs 15,000
+  2015: average   2701 worst   -684 best   5938 up 18/21 | Nifty  -4.1% =   -609 on a fresh Rs 15,000
+  2016: average  -1283 worst  -4063 best   2878 up  6/21 | Nifty  +3.0% =    452 on a fresh Rs 15,000
+  2017: average   3949 worst   1089 best   6359 up 21/21 | Nifty +28.6% =   4297 on a fresh Rs 15,000
+  2018: average   2166 worst  -1893 best   4924 up 15/21 | Nifty  +3.2% =    473 on a fresh Rs 15,000
+  2019: average  -2222 worst  -4493 best   1171 up  3/21 | Nifty +12.0% =   1803 on a fresh Rs 15,000
+  2020: average   4153 worst   -405 best   7400 up 18/21 | Nifty +14.9% =   2235 on a fresh Rs 15,000
+  2021: average  11869 worst   9681 best  14917 up 21/21 | Nifty +24.1% =   3618 on a fresh Rs 15,000
+2016 started fresh: average -641 worst -3701 best 3852 up 8/21, drop average 3476

@@ -423,3 +423,12 @@ Older period: average drop 8,591 -> 7,769 (-10%, needed -50%); profit with filte
 Strict circuits, 63 runs: none reached 25% (worst 22.5%); all 63 broke 8% at some point, after a median of 181 sessions. 38% of 6-month periods lost money; the largest fall inside any 6 months was Rs 11,679, so the 25% line (about Rs 12,500) cannot be expected to fire in the first months.
 Size: Rs 1,500 per stock keeps the drop near 8% (worst 7.9 / 8.3 / 7.9%) but earns 4,519 / 2,848 / 390 per window, because charges are fixed per order. Report only.
 Paper job `src/research/paper_m126.py`: replayed evening by evening on 2026 data from three start days (218, 193 and 168 evenings): no rewritten row, every buy and sell equal to the backtest. Rules in strategies/M126_10_RULES.md, locked, NOT started.
+
+### Locked M126_10 rules, one unbroken run 2011-2021 (2026-12-23 IST, requested by the user). File old_decade_20261223.txt
+NOT untouched data: 2011-2015 was opened for S16 (six versions), 2017-2021 was the training window that picked momentum. Only 2016 had never been traded (warm-up data).
++29,037 on average (23,436 to 35,958; 21/21 up). Nifty on Rs 15,000: +27,434 on price, +33,533 with dividends (NSE Nifty 50 TRI calendar-year returns, from published tables). Drop: average Rs 9,577 (15.6%), worst 10,263 (18.2%); Nifty on Rs 15,000: 11,620. Without the best 3 trades -857. 2016: -1,283, 6/21 up.
+
+## S18: watch-list exclusion (user's rule; written 2026-12-23 IST BEFORE the run)
+One version: on a decision day, a stock is not eligible (not bought, and not kept) if NSE's own lists dated that day show it in GSM, long-term ASM or short-term ASM at any stage, or with a 2%, 5% or 10% circuit band. A 20% band or no band is allowed. Lists as published on each day, never today's list applied backwards; if a day has no file, the latest earlier one.
+Data limits: band lists exist from 2019-12-30, ASM/GSM lists only from December 2024. So the full rule can be seen only on 2025-2026. That is too little to prove anything.
+This is a SAFETY rule chosen by the user before seeing its effect. It is not accepted or rejected on profit; the run only shows what it costs. Known before the run: CUPID was in long-term ASM stage 1 at the July 2026 purchase, so its profit will probably disappear.
