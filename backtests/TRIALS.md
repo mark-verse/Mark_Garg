@@ -306,3 +306,13 @@ Selection rule (pre-registered): >=300 trades AND under BOTH A and B net>0, PF>=
 Closest variants: G2_both_m0.5_f1.0 (the S9 2% fade): A +26,883 PF 1.19 DD 24.2%, B +22,009 PF 1.15 DD 26.7%, 2xA -13,856. G3_both_m0.5_f1.0 (the S9 3% fade): A +18,559 PF 1.26 DD 13.0%, B +16,098 PF 1.22 DD 13.5%, 2xA -3,176, profit in 3 of 4 years. G3_long_m0.5_f1.0: A +9,750 PF 1.30 DD 9.8% (208 trades, below the 300-trade floor), B +8,421, 2xA -197.
 EDGE CASE FOUND: the 2% gap fade (the best-looking by net) earned its profit in ONE year: net by year 2021 +34,473, 2022 -5,302, 2023 -2,010, 2024 -278. Profit is also concentrated in the Adani group (top-3 stocks ADANIPOWER 27%, ADANIGREEN 20%, ADANIENSOL 18% of winning P&L) and on the short side (short +22,552 vs long +4,331). Excluding its 5 best trades the net is +17,658, so it is not just a few outliers, but it is a 2021 story. Variants with 3 positive years exist only at G=3% and are smaller and fail the cost-stress and drawdown rules.
 Conclusion: the gap-fade profit seen in S9 is not stable across years and does not survive doubled costs. No result here is a basis for trading. S9/S10/S11 are closed unless new data or a new pre-registered idea arrives.
+
+## S12 PRE-REGISTRATION (2026-12-22; human: "out of 63, pick top best 60 and do the back testing... what would be the long-term fix"). Written before any S12 run.
+Universe: the 60 fully downloaded stocks with the MOST USABLE DAYS (data completeness only, never performance). data/ref/s12_universe_60.txt. About 40 were never tested: their results are reported separately as a cross-stock check.
+Frozen strategies, TRAIN 2021-2024 only: S8 ORB R=0.50%; S9 gap 1/2/3%; S10 open=low/high; all 24 S11 gap-fade variants. Cost cases as S11 (A standard, B flat Rs 20; C 0.03% report-only).
+Four candidate FIXES on the gap fade (stop 0.5x, target prev close, both sides), each at G=2% and 3% (8 variants, no others):
+ F_MKT = trade only when the universe median opening gap has the same sign as the stock's gap and |median|>=0.5% (market-wide over-reaction).
+ F_IDIO = trade only when |stock gap - median gap| >= G (stock-specific gap).
+ F_TOP1 = only the single largest |gap| stock each day.
+ F_CONFIRM = enter at the 09:30 bar, only if the 09:29 close has moved from the open back toward the previous close.
+Finalist rule = S11's (>=300 trades; A and B net>0, PF>=1.3, max DD<=8%; 2x-cost net>0; >=3 of 4 years profitable; top stock <40% of wins). TEST 2025-2026 runs once, only for the finalist with the best case-B net, with the S11 gates incl. random-entry p<=0.05. No finalist = TEST untouched. 37 variants in total; a pass would still carry selection bias.
