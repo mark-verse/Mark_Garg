@@ -24,6 +24,8 @@ def in_window(d, w): return d <= SPLIT if w == "train" else d > SPLIT
 
 def collect(window, grid, keep_bars=False, slip=orb.SLIP):
     uni = list(csv.DictReader(open("data/ref/nifty100_universe.csv")))
+    keep = set(open("data/ref/s8_universe_20.txt").read().split())   # Amendment 2: 20 finished stocks with >=70% usable days
+    uni = [u for u in uni if u["symbol"] in keep]
     plans = {R: defaultdict(list) for R in grid}          # R -> date -> [(symbol, Plan)]
     skips = {R: defaultdict(int) for R in grid}
     quality, kept = {}, {}
@@ -107,5 +109,6 @@ if __name__ == "__main__":
         for s in (0.0, 0.001):
             p2, *_ = collect("test", [R], slip=s)
             print(f"SENSITIVITY slippage {s:.2%} (reported only, not used to choose):"); show("  B after costs", stage_b(p2[R], RATES)[0])
-        gates = dict(net_pos=sb["net_pnl"] > 0, pf=(sb["profit_factor"] or 0) >= 1.3, dd=sb["max_dd_pct"] <= 8.0, p=worse / 1000 <= 0.10)
+        sb2 = summary([t["net"] for t in stage_b(plans[R], rates_x(2))[0]], CAPITAL)
+        gates = dict(net_pos=sb["net_pnl"] > 0, pf=(sb["profit_factor"] or 0) >= 1.3, costs2x_pos=sb2["net_pnl"] > 0, dd=sb["max_dd_pct"] <= 8.0, p=worse / 1000 <= 0.10)
         print("GATES:", gates, "->", "PASS (candidate; still needs >=20 forward paper trades)" if all(gates.values()) else "REJECTED")
