@@ -19,10 +19,11 @@ def get(d):
         try:
             z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(urllib.request.Request(URL.format(d[8:10] + d[5:7] + d[2:4]), headers=UA), timeout=60).read()))
             tag = d[8:10] + d[5:7] + d[2:4]
-            if not any(os.path.basename(n).lower() == f"pd{tag}.csv" for n in z.namelist()): return d, "WRONG_DATE (archive file holds another day)"
+            tags = (tag, d[8:10] + d[5:7] + d[:4])           # inner files carry ddmmyy, or ddmmyyyy (seen from December 2026)
+            if not any(os.path.basename(n).lower() == f"pd{x}.csv" for n in z.namelist() for x in tags): return d, "WRONG_DATE (archive file holds another day)"
             got = []
             for n in z.namelist():
-                if tag not in os.path.basename(n): continue
+                if not any(x in os.path.basename(n) for x in tags): continue
                 k = os.path.basename(n).lower()[:2]
                 if k in ("bc", "bm", "pd") and os.path.basename(n).lower()[2:3].isdigit():
                     open(f"{OUT}/{k}/{d}.txt", "wb").write(z.read(n)); got.append(k)

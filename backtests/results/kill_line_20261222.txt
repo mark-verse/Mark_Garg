@@ -1,0 +1,14 @@
+position size | per window: average net, worst drop Rs, worst drop %, start days inside 8%, trades
+Rs  5000 last5:   15862  15372  22.5%  0/21   78 | 2017-21:   18712  13635  21.5%  0/21   62 | 2011-15:   10234   9187  18.2%  0/21   70
+Rs  4000 last5:    9623  15204  23.6%  0/21   81 | 2017-21:   15608  10554  17.9%  0/21   63 | 2011-15:    7223   7607  15.2%  0/21   70
+Rs  3000 last5:    7786  10809  18.0%  0/21   78 | 2017-21:    9510   6892  12.6%  0/21   64 | 2011-15:    4816   5726  11.5%  5/21   70
+Rs  2500 last5:    6808   8379  13.8%  0/21   78 | 2017-21:    7405   6097  11.1%  0/21   65 | 2011-15:    3388   4858   9.7% 10/21   70
+Rs  2000 last5:    5806   5689  10.0%  0/21   76 | 2017-21:    6100   5269   9.7% 11/21   65 | 2011-15:    1500   4823   9.6% 17/21   69
+Rs  1500 last5:    4519   4500   7.9% 21/21   74 | 2017-21:    2848   4221   8.3% 19/21   65 | 2011-15:     390   3966   7.9% 21/21   69
+Rs  1250 last5:    3314   3712   7.1% 21/21   73 | 2017-21:    1452   4509   8.9% 19/21   65 | 2011-15:     770   3296   6.6% 21/21   68
+Rs  1000 last5:    1624   3043   5.9% 21/21   72 | 2017-21:      70   3898   7.6% 21/21   68 | 2011-15:    -696   3100   6.2% 21/21   74
+any 63 sessions: result 5th pct -3432 median 527 95th 6320, losing 42%; largest fall inside the period: median 2488 worst 8977; falls of Rs 12,500 or more: 0.0%, of Rs 4,000 or more: 17%
+any 126 sessions: result 5th pct -4038 median 1127 95th 9898, losing 38%; largest fall inside the period: median 3757 worst 11679; falls of Rs 12,500 or more: 0.0%, of Rs 4,000 or more: 44%
+any 252 sessions: result 5th pct -5099 median 2437 95th 15736, losing 33%; largest fall inside the period: median 5323 worst 14260; falls of Rs 12,500 or more: 1.9%, of Rs 4,000 or more: 78%
+start days that broke 8% at some point: 63/63, first time after a median of 181 sessions, earliest 95
+start days that broke 25%: 0 of 63 | trades per year 14.01904761904762

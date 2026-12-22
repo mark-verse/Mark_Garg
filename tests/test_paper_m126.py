@@ -1,0 +1,39 @@
+import csv, json
+import numpy as np
+import pytest
+from src.research import paper_m126 as p
+from src.research import run_s14 as R, run_s16 as W
+from tests.test_s16 import cut, panel
+
+
+def test_rules_are_frozen(): assert p.intact(), "a frozen file changed: the rules may not be edited during the trial"
+
+
+def evenings(tmp_path, z, a, b, every=1):
+    for t in range(a, b, every): last = p.record(R.Panel(cut(z, t + 1)), "D00260", str(tmp_path), "now"); assert not last[0].startswith("MISMATCH"), last
+    return last
+
+
+def test_evening_by_evening_equals_the_backtest_and_choices_come_first(tmp_path):
+    z = panel(); evenings(tmp_path, z, 260, 330); P = R.Panel(cut(z, 330)); p.setup(); out, eq = W.run(P, "M126", .10, list(range(260, 330)), 0, lock=p.locks(P))
+    f = p.table("fills", str(tmp_path)); d = p.table("decisions", str(tmp_path)); assert {(x[0], x[3]) for x in f if x[2] == "BUY"} == {(P.D[r["t0"]], r["sym"]) for r in out}
+    for x in f:
+        if x[2] == "BUY": assert any(r[0] < x[0] and r[1] == x[1] and x[3] in r[3].split() for r in d)
+    assert abs(float(p.table("equity", str(tmp_path))[-2][1]) - eq[-2]) < .01
+
+
+def test_a_changed_past_stops_the_job(tmp_path):
+    z = panel(); evenings(tmp_path, z, 260, 300); n = len(p.table("equity", str(tmp_path))); z["o"] = z["o"] * 1.01; say = p.record(R.Panel(cut(z, 301)), "D00260", str(tmp_path), "now")
+    assert say[0].startswith("MISMATCH") and len(p.table("equity", str(tmp_path))) == n
+
+
+def test_kill_rule_ends_the_trial_and_sells_at_the_next_open(tmp_path, monkeypatch):
+    monkeypatch.setattr(p, "KILL", .02); z = panel(); evenings(tmp_path, z, 260, 420); d = str(tmp_path); s = json.load(open(f"{d}/stopped.json"))["evening"]; P = R.Panel(z); e = p.table("equity", d)
+    assert float(next(r for r in e if r[0] == s)[4]) >= 2 and all(float(r[4]) < 2 for r in e if r[0] < s)
+    after = P.D[P.D.index(s) + 1]; f = p.table("fills", d); assert not [x for x in f if x[2] == "BUY" and x[0] > s] and not [r for r in p.table("decisions", d) if r[0] >= s]
+    end = [x for x in f if x[6] == "trial ended"]; assert all(x[0] == after for x in end); [np.testing.assert_allclose(float(x[5]), P.O[P.D.index(after), list(P.S).index(x[3])] * .999, atol=.006) for x in end]
+    assert len([x for x in f if x[2] == "BUY"]) == len([x for x in f if x[2] == "SELL"]) and abs(float(e[-1][1]) - 50000 - sum(float(x[7]) for x in f if x[2] == "SELL")) < .1
+
+
+def test_nothing_runs_before_the_go_ahead(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(p, "DIR", str(tmp_path)); monkeypatch.setattr(p, "refresh", lambda: pytest.fail("must not run")); assert p.main(["evening"]) == 0 and "NOT STARTED" in capsys.readouterr().out

@@ -1,0 +1,14 @@
+
+2011-15: Nifty on Rs 15,000 4430; days below the 200-day average 35%, switches 53
+  without     net average   10234 worst    5735 best   14303 up 21/21 | drop average   7485 (14.8%) worst   9187 (18.2%) | trades 70 costs 3261 | 2011:-4579 2012:3616 2013:1893 2014:6775 2015:2529
+  WITH filter net average    7074 worst    2292 best   11416 up 21/21 | drop average   6421 (11.7%) worst   7214 (13.1%) | trades 59 costs 2743 | 2011:-1159 2012:3547 2013:-2045 2014:8085 2015:-1353
+
+2017-21: Nifty on Rs 15,000 16800; days below the 200-day average 17%, switches 37
+  without     net average   18712 worst    8535 best   24252 up 21/21 | drop average   9698 (16.4%) worst  13635 (21.5%) | trades 62 costs 2908 | 2017:2531 2018:2407 2019:-2248 2020:4153 2021:11869
+  WITH filter net average   13073 worst    5986 best   19214 up 21/21 | drop average   9116 (15.5%) worst  11584 (20.5%) | trades 65 costs 2999 | 2017:2498 2018:155 2019:-2278 2020:1169 2021:11529
+
+last5: Nifty on Rs 15,000 7239; days below the 200-day average 29%, switches 36
+  without     net average   15862 worst   12130 best   23217 up 21/21 | drop average  13225 (19.3%) worst  15372 (22.5%) | trades 78 costs 3588 | 2022:-1065 2023:8741 2024:2616 2025:-2717 2026:8286
+  WITH filter net average    7194 worst    1416 best   12957 up 21/21 | drop average  13758 (20.0%) worst  15732 (21.9%) | trades 66 costs 3033 | 2022:-1642 2023:10298 2024:-200 2025:-1467 2026:206
+
+PASS RULE, older period: (1) average drop 8591 -> 7769 = -10%, needs -50% or more: FAIL | (2) profit with filter 20147 vs Nifty 21231: FAIL

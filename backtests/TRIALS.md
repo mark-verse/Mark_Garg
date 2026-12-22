@@ -415,3 +415,11 @@ The 10% stop was picked after seeing results; the pre-chosen 6% version (R126_06
 Rule, one version only: M126_10 with strict circuits, plus: if the Nifty 50 closes below the average of its last 200 closes, all stocks are sold at the next open and nothing is chosen until it closes above again; each sleeve then waits for its own next decision day. All costs. 21 start days.
 Older period = 2011-2015 and 2017-2021 (2016 is warm-up data). PASS needs BOTH: (1) "cut the drawdown a lot" = the average maximum drop in rupees over the older period falls by at least HALF (about what is needed to come near the 8% limit); (2) "beat the Nifty" = average profit of the two windows added together is above the Nifty on the same Rs 15,000 (price only). 2022-2026 is report-only: it gave the idea. If either fails, the filter is dropped. No second version.
 Not untouched data: an entry-only Nifty filter was already tried on the older S14 version (2017-2021: +6,256 with, +17,234 without), and S16 split its trades by the filter (helped 2011-2015, hurt 2017-2026). The sell-everything version and its drawdown were never measured.
+
+### S17 RESULT (2026-12-23 IST): FAIL on both parts, filter DROPPED. File s17_20261223.txt
+Older period: average drop 8,591 -> 7,769 (-10%, needed -50%); profit with filter 20,147 against the Nifty's 21,231 (28,946 without the filter). It cut profit in all three windows; in 2022-2026 profit 15,862 -> 7,194 and the drop grew, 13,225 -> 13,758. Reason seen: 36 to 53 switches per window, sold low and bought back late.
+
+### Before the paper trial (2026-12-23 IST): kill line and size. File kill_line_20261222.txt
+Strict circuits, 63 runs: none reached 25% (worst 22.5%); all 63 broke 8% at some point, after a median of 181 sessions. 38% of 6-month periods lost money; the largest fall inside any 6 months was Rs 11,679, so the 25% line (about Rs 12,500) cannot be expected to fire in the first months.
+Size: Rs 1,500 per stock keeps the drop near 8% (worst 7.9 / 8.3 / 7.9%) but earns 4,519 / 2,848 / 390 per window, because charges are fixed per order. Report only.
+Paper job `src/research/paper_m126.py`: replayed evening by evening on 2026 data from three start days (218, 193 and 168 evenings): no rewritten row, every buy and sell equal to the backtest. Rules in strategies/M126_10_RULES.md, locked, NOT started.
