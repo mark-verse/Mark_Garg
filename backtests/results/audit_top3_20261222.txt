@@ -1,0 +1,88 @@
+last5    base    average   17358 worst start   12492 up 21/21 | without best 3   -1440 | without best 3 AND worst 3     361
+last5    fixed   average   17358 worst start   12492 up 21/21 | without best 3   -1440 | without best 3 AND worst 3     361
+last5    strict  average   15862 worst start   12130 up 21/21 | without best 3   -2710 | without best 3 AND worst 3     -42
+2017-21  base    average   19280 worst start    8875 up 21/21 | without best 3   -4864 | without best 3 AND worst 3   -3048
+2017-21  fixed   average   19280 worst start    8875 up 21/21 | without best 3   -4864 | without best 3 AND worst 3   -3048
+2017-21  strict  average   18712 worst start    8535 up 21/21 | without best 3   -5432 | without best 3 AND worst 3   -3251
+2011-15  base    average   10967 worst start    6155 up 21/21 | without best 3   -8303 | without best 3 AND worst 3   -6427
+2011-15  fixed   average   10967 worst start    6155 up 21/21 | without best 3   -8303 | without best 3 AND worst 3   -6427
+2011-15  strict  average   10234 worst start    5735 up 21/21 | without best 3   -9035 | without best 3 AND worst 3   -6559
+22 distinct best-3 trades
+  ADANIPOWER  buy 2022-04-18   221.00 sell 2022-09-16   399.00 rule       net   3848 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 702/106
+  ATHERENERG  buy 2026-07-29  1207.20 sell 2026-12-18  2200.10 STILL OPEN net   3903 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 409/642
+  BSE         buy 2025-03-11  3920.00 sell 2025-10-15  2460.00 rule       net   3421 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 2779/789
+  BSE         buy 2025-03-12  3865.00 sell 2025-10-16  2468.80 rule       net   3503 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 2521/2320
+  BSE         buy 2025-03-13  4014.40 sell 2025-10-17  2512.00 rule       net   3482 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 1499/993
+  BSE         buy 2025-03-17  3969.60 sell 2025-10-20  2503.20 rule       net   3501 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 1154/634
+  BSE         buy 2025-03-19  4164.00 sell 2025-10-23  2499.00 rule       net   3293 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 2233/827
+  CUPID       buy 2026-07-09   196.00 sell 2026-12-18   442.85 STILL OPEN net   6095 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 2182/367
+  CUPID       buy 2026-07-13   212.24 sell 2026-12-18   442.85 STILL OPEN net   5231 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 1270/367
+  CUPID       buy 2026-07-14   207.90 sell 2026-12-18   442.85 STILL OPEN net   5564 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 1316/367
+  CUPID       buy 2026-07-16   220.75 sell 2026-12-18   442.85 STILL OPEN net   4815 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 931/367
+  CUPID       buy 2026-07-17   213.30 sell 2026-12-18   442.85 STILL OPEN net   5207 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 807/367
+  CUPID       buy 2026-07-21   207.74 sell 2026-12-18   442.85 STILL OPEN net   5568 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 534/367
+  CUPID       buy 2026-07-24   208.72 sell 2026-12-18   442.85 STILL OPEN net   5312 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 532/367
+  IRFC        buy 2023-12-22   101.00 sell 2024-07-29   185.92 rule       net   4091 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 1356/2096
+  PFC         buy 2023-04-06   156.00 sell 2024-04-12   405.90 rule       net  11735 x1 | NSE file agrees buy True sell True | locked on either day False | turnover crore 124/299
+  PFC         buy 2023-04-12   168.55 sell 2024-04-18   398.25 rule       net   9991 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 115/305
+  PFC         buy 2023-04-17   160.70 sell 2024-04-22   402.20 rule       net  11079 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 147/302
+  PFC         buy 2023-04-18   166.40 sell 2024-04-23   406.70 rule       net  10717 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 310/297
+  PFC         buy 2023-04-19   161.95 sell 2024-04-24   401.00 rule       net  10638 x2 | NSE file agrees buy True sell True | locked on either day False | turnover crore 108/244
+  PFC         buy 2023-04-20   161.55 sell 2024-04-25   400.30 rule       net  10624 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 63/323
+  PFC         buy 2023-04-25   161.50 sell 2024-04-30   419.40 rule       net  11339 x3 | NSE file agrees buy True sell True | locked on either day False | turnover crore 116/2319
+problems: 0
+profit still open (not sold) on 2026-12-18: average 7833 per start day
+distinct best-3 trades: 22
+start day 0 best 3: [('PFC', '2023-04-25', '2024-04-30', 11339), ('CUPID', '2026-07-14', '2026-12-18', 5564), ('BSE', '2025-03-11', '2025-10-15', 3421)]
+
+## CUPID: in the top 3 of 21 start days
+   buy 2026-07-09 sell 2026-12-18 net 6095 (start days 3) raw buy 196.00 raw sell 442.85 qty 25 end
+   buy 2026-07-13 sell 2026-12-18 net 5231 (start days 3) raw buy 212.24 raw sell 442.85 qty 23 end
+   buy 2026-07-14 sell 2026-12-18 net 5564 (start days 3) raw buy 207.90 raw sell 442.85 qty 24 end
+   buy 2026-07-16 sell 2026-12-18 net 4815 (start days 3) raw buy 220.75 raw sell 442.85 qty 22 end
+   buy 2026-07-17 sell 2026-12-18 net 5207 (start days 3) raw buy 213.30 raw sell 442.85 qty 23 end
+   buy 2026-07-21 sell 2026-12-18 net 5568 (start days 3) raw buy 207.74 raw sell 442.85 qty 24 end
+   buy 2026-07-24 sell 2026-12-18 net 5312 (start days 3) raw buy 208.72 raw sell 442.85 qty 23 end
+   factors applied in lookback+holding: [('2026-03-09', 5.0)] | missing days 0 | biggest daily moves [('2026-01-02', '-20%'), ('2026-03-09', '+14%'), ('2026-07-08', '-11%')] | one-price days 0
+   NSE records: [('17/09/2021', 'DIV - RS 3.50 PER SH'), ('25/11/2021', 'INTDIV - RE 1 PER SH'), ('19/09/2022', 'DIV - RS 3.50 PER SH'), ('24/11/2022', 'INTDIV - RS 2 PER SH'), ('18/09/2023', 'DIV - RS 3 PER SH'), ('04/04/2024', 'BONUS 1:1'), ('04/04/2024', 'FVSPLT FRM RS 10 TO RE 1'), ('2026-03-09', 'BONUS 4:1')]
+   minute data available: False
+
+## PFC: in the top 3 of 18 start days
+   buy 2023-04-06 sell 2024-04-12 net 11735 (start days 1) raw buy 156.00 raw sell 405.90 qty 32 rule
+   buy 2023-04-12 sell 2024-04-18 net 9991 (start days 3) raw buy 168.55 raw sell 398.25 qty 29 rule
+   buy 2023-04-17 sell 2024-04-22 net 11079 (start days 3) raw buy 160.70 raw sell 402.20 qty 31 rule
+   buy 2023-04-18 sell 2024-04-23 net 10717 (start days 3) raw buy 166.40 raw sell 406.70 qty 30 rule
+   buy 2023-04-19 sell 2024-04-24 net 10638 (start days 2) raw buy 161.95 raw sell 401.00 qty 30 rule
+   buy 2023-04-20 sell 2024-04-25 net 10624 (start days 3) raw buy 161.55 raw sell 400.30 qty 30 rule
+   buy 2023-04-25 sell 2024-04-30 net 11339 (start days 3) raw buy 161.50 raw sell 419.40 qty 30 rule
+   factors applied in lookback+holding: [('2023-09-21', 1.25)] | missing days 0 | biggest daily moves [('2023-09-08', '+12%'), ('2023-12-01', '+9%'), ('2024-02-09', '-8%')] | one-price days 0
+   NSE records: [('24/11/2023', 'INTDIV - RS 4.50 PER SH'), ('20/02/2024', 'INTDIV - RS 3.50 PER SH'), ('22/03/2024', 'INTDIV - RS 3 PER SH'), ('26/07/2024', 'DIV - RS 2.50 PER SH'), ('14/08/2024', 'ANNUAL GENERAL MEETING'), ('30/08/2024', 'INTDIV - RS 3.25 PER SH'), ('25/11/2024', 'INTDIV - RS 3.50 PER SH'), ('28/02/2025', 'INTDIV - RS 3.50 PER SH'), ('19/03/2025', 'INTDIV - RS 3.50 PER SH'), ('13/06/2025', 'DIV - RS 2.05 PER SH'), ('18/08/2025', 'INTDIV - RS 3.70 PER SH'), ('2026-03-23', 'INTDIV - RS 3.25 PER SH'), ('2026-07-31', 'DIV - RS 3.95 PER SH'), ('2026-08-27', 'INTDIV - RS 3.90 PER SH')]
+   minute data available: True
+
+## BSE: in the top 3 of 15 start days
+   buy 2025-03-11 sell 2025-10-15 net 3421 (start days 3) raw buy 3920.00 raw sell 2460.00 qty 1 rule
+   buy 2025-03-12 sell 2025-10-16 net 3503 (start days 3) raw buy 3865.00 raw sell 2468.80 qty 1 rule
+   buy 2025-03-13 sell 2025-10-17 net 3482 (start days 3) raw buy 4014.40 raw sell 2512.00 qty 1 rule
+   buy 2025-03-17 sell 2025-10-20 net 3501 (start days 3) raw buy 3969.60 raw sell 2503.20 qty 1 rule
+   buy 2025-03-19 sell 2025-10-23 net 3293 (start days 3) raw buy 4164.00 raw sell 2499.00 qty 1 rule
+   factors applied in lookback+holding: [('2025-05-23', 3.0)] | missing days 0 | biggest daily moves [('2024-09-16', '+18%'), ('2025-03-28', '+17%'), ('2024-09-18', '+17%')] | one-price days 0
+   NSE records: [('05/08/2021', 'DIV - RS 21 PER SH'), ('21/03/2022', 'BONUS 2:1'), ('23/06/2022', 'DIV - RS 13.50 PER SH'), ('04/08/2023', 'DIV - RS 12 PER SH'), ('14/09/2023', 'BUY BACK'), ('14/06/2024', 'DIV - RS 15 PER SH'), ('14/05/2025', 'DIV- RS 23 PER SH'), ('14/05/2025', 'SPLDIV- RS 5/DIV- RS 18'), ('23/05/2025', 'BONUS 2:1'), ('2026-07-10', 'DIV - RS 10 PER SH')]
+   minute data available: True
+
+## ATHERENERG: in the top 3 of 3 start days
+   buy 2026-07-29 sell 2026-12-18 net 3903 (start days 3) raw buy 1207.20 raw sell 2200.10 qty 4 end
+   factors applied in lookback+holding: [] | missing days 0 | biggest daily moves [('2026-10-26', '+14%'), ('2026-08-04', '+14%'), ('2026-02-03', '+11%')] | one-price days 0
+   NSE records: []
+   minute data available: False
+
+## IRFC: in the top 3 of 3 start days
+   buy 2023-12-22 sell 2024-07-29 net 4091 (start days 3) raw buy 101.00 raw sell 185.92 qty 49 rule
+   factors applied in lookback+holding: [] | missing days 0 | biggest daily moves [('2023-09-04', '+20%'), ('2024-02-13', '+15%'), ('2024-01-15', '+15%')] | one-price days 0
+   NSE records: [('17/02/2021', 'INTDIV - RS 1.05 PER SH'), ('23/09/2021', 'ANNUAL GENERAL MEETING'), ('10/11/2021', 'INTDIV - RS 0.77 PER SH'), ('15/09/2022', 'DIV - RE 0.63 PER SH'), ('15/09/2022', 'ANNUAL GENERAL MEETING'), ('17/11/2022', 'INTDIV - RE 0.80 PER SH'), ('15/09/2023', 'DIV - RE 0.70 PER SH'), ('15/09/2023', 'ANNUAL GENERAL MEETING'), ('10/11/2023', 'INTDIV - RE 0.80 PER SH'), ('22/08/2024', 'DIV - RS 0.70 PER SH'), ('23/08/2024', 'ANNUAL GENERAL MEETING'), ('12/11/2024', 'INTDIV - RE 0.80 PER SH'), ('21/03/2025', 'INTDIV - RE 0.80 PER SH'), ('2026-03-13', 'INTDIV - RS 1.05 PER SH')]
+   minute data available: True
+
+## ADANIPOWER: in the top 3 of 3 start days
+   buy 2022-04-18 sell 2022-09-16 net 3848 (start days 3) raw buy 221.00 raw sell 399.00 qty 22 rule
+   factors applied in lookback+holding: [] | missing days 0 | biggest daily moves [('2022-02-10', '+14%'), ('2022-03-29', '+14%'), ('2022-02-25', '+12%')] | one-price days 5
+   NSE records: [('02/07/2021', 'ANNUAL GENERAL MEETING'), ('18/07/2022', 'ANNUAL GENERAL MEETING'), ('11/07/2023', 'ANNUAL GENERAL MEETING'), ('14/06/2024', 'ANNUAL GENERAL MEETING'), ('22/09/2025', 'FVSPLT FRM RS 10 TO RS 2')]
+   minute data available: True

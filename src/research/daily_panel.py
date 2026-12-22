@@ -6,7 +6,10 @@ from src.data import nse_events as E
 OUT = os.environ.get("PANEL_OUT", "data/raw/daily_panel.npz"); LO = os.environ.get("PANEL_FROM", "2016-01-01"); HI = os.environ.get("PANEL_TO", "9999"); ETF = set(open("data/ref/nse_etf_symbols.txt").read().split())     # official ETF lists of 2017, 2020, 2023, 2026
 # absent or incomplete in the bulletins; confirmed by the exchange's own price step (see TRIALS.md S14 data note)
 OVERRIDE = {("2025-01-10", "SHRIRAMFIN"): (5.0,), ("2025-09-26", "NAZARA"): (2.0, 2.0),
-            ("2015-03-19", "TECHM"): (2.0, 2.0), ("2015-06-15", "INFY"): (2.0,)}
+            ("2015-03-19", "TECHM"): (2.0, 2.0), ("2015-06-15", "INFY"): (2.0,),
+            # wording the reader could not parse; the price step on the day confirms each ratio (found by the 2026-12-22 audit)
+            ("2010-11-24", "GREAVESCOT"): (5.0,), ("2011-06-09", "MANAPPURAM"): (2.0,), ("2012-06-07", "AVTNPL"): (10.0,), ("2014-01-27", "KSCL"): (5.0,), ("2014-03-27", "VIKASECO"): (10.0,),
+            ("2014-06-09", "GRUH"): (2.0,), ("2014-09-12", "ATULAUTO"): (2.0,), ("2014-09-24", "LAOPALA"): (5.0,), ("2018-06-26", "CONCOR"): (2.0,)}
 SCHEME = {("2015-06-03", "ADANIENT")}      # demerger ex-date; treated like every other scheme (sold at the close before)
 COMPANY = {"IITL", "CAPTRUST", "CAPTRU-RE", "THEINVEST", "SILVERTUC", "FIRSTCRY", "MASTERTR", "VAML"}   # real companies whose names look like funds (checked one by one)
 FUND = re.compile(r"\bETF\b|BEES|LIQUID|MUTUAL|\bMF\b|\bFUND\b|INVIT|\bREIT\b|GOLDSHARE|NIFTY|SENSEX|GOLD ETF|TRUST|SILVER|SILV\b|I?ETF$|AML\b", re.I)

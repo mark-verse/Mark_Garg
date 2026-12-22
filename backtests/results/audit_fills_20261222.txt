@@ -1,0 +1,122 @@
+
+===== last5
+1 TIMING: trades bought before the day after a decision day: 0 of 1621
+2 STOPS: 964 stops, 96 opened below the stop (10%); filled at the real open: 96/96; average loss at a normal stop -10.1%, at a gap -12.2%, worst (np.float64(-0.17759374069094006), 'ATGL', '2023-01-30')
+   if every normal stop had filled at the day's LOW instead: Rs 4491 less per schedule
+4 CIRCUITS: exits by reason {'stop': 868, 'gap_stop': 96, 'rule': 594, 'end': 63} | sales on one-price down days: 0 | buys on one-price up days: 8 | sales on days closing at a circuit band: 42
+   as reported                                average net   17358 worst start   12492 drop  13236 | trades stuck per schedule 0.0 | worst trade -18%
+   one-price days cannot trade                average net   16808 worst start   12492 drop  13236 | trades stuck per schedule 0.0 | worst trade -18%
+   any close on a circuit band cannot trade   average net   15862 worst start   12130 drop  13225 | trades stuck per schedule 2.0 | worst trade -79%
+   stuck examples (stock, date sold, loss, days stuck): [('APOLLO', '2025-12-09', '-14%', 1), ('HUDCO', '2024-03-14', '-21%', 1), ('ATGL', '2023-03-01', '-78%', 22), ('GRSE', '2024-08-07', '-14%', 2), ('APOLLO', '2025-10-15', '-13%', 1), ('APOLLO', '2025-12-09', '-15%', 1), ('ADANIPOWER', '2022-06-14', '-15%', 1), ('HUDCO', '2024-03-14', '-23%', 1)]
+   vanished stocks closed at last price: []
+3 CORPORATE ACTIONS: 40667 stock-days behind the picks; adjusted split/bonus days among them: 20; jumps left (open over 12% or close over 25%): 21
+    2021-09-14 ZEEL open +10% close +40% factor 1 scheme=False
+    2021-09-22 ZEEL open +10% close +32% factor 1 scheme=False
+    2023-01-30 ATGL open -15% close -20% factor 1 scheme=False
+    2023-12-04 ADANIGREEN open +13% close +9% factor 1 scheme=False
+    2024-01-18 OFSS open +10% close +29% factor 1 scheme=False
+    2024-05-17 KAYNES open +15% close +20% factor 1 scheme=False
+    2024-06-03 IRFC open +12% close +6% factor 1 scheme=False
+    2025-04-07 ADANIPOWER open -13% close -4% factor 1 scheme=False
+    2025-04-07 AMBER open -14% close -7% factor 1 scheme=False
+    2025-04-07 BDL open -14% close -6% factor 1 scheme=False
+    2025-04-07 BEML open -17% close -6% factor 1 scheme=False
+    2025-04-07 GRSE open -13% close -7% factor 1 scheme=False
+    2025-04-07 KAYNES open -16% close -5% factor 1 scheme=False
+    2025-04-07 MAZDOCK open -13% close -9% factor 1 scheme=False
+    2025-04-07 NETWEB open -16% close -4% factor 1 scheme=False
+    2025-04-07 RPOWER open -14% close -6% factor 1 scheme=False
+    2025-04-28 JAYNECOIND open +13% close +20% factor 1 scheme=False
+    2025-05-14 GRSE open +14% close +14% factor 1 scheme=False
+    2025-12-29 HINDCOPPER open +15% close +2% factor 1 scheme=False
+    2026-01-05 CUPID open -19% close -7% factor 1 scheme=False
+    2026-04-30 VEDL open -63% close -65% factor 1 scheme=True
+
+===== 2017-21
+1 TIMING: trades bought before the day after a decision day: 0 of 1315
+2 STOPS: 807 stops, 73 opened below the stop (9%); filled at the real open: 73/73; average loss at a normal stop -9.8%, at a gap -11.5%, worst (np.float64(-0.1650049950049949), 'ESCORTS', '2020-03-12')
+   if every normal stop had filled at the day's LOW instead: Rs 4449 less per schedule
+4 CIRCUITS: exits by reason {'stop': 734, 'event': 11, 'rule': 446, 'gap_stop': 73, 'end': 51} | sales on one-price down days: 3 | buys on one-price up days: 0 | sales on days closing at a circuit band: 26
+   as reported                                average net   19280 worst start    8875 drop   9665 | trades stuck per schedule 0.0 | worst trade -17%
+   one-price days cannot trade                average net   19235 worst start    8875 drop   9665 | trades stuck per schedule 0.1 | worst trade -17%
+   any close on a circuit band cannot trade   average net   18712 worst start    8535 drop   9698 | trades stuck per schedule 1.2 | worst trade -37%
+   stuck examples (stock, date sold, loss, days stuck): [('HEGAM', '2017-11-22', '-15%', 1), ('ATGL', '2021-06-21', '-28%', 4), ('HEGAM', '2017-11-22', '-17%', 1), ('HEGAM', '2017-11-22', '-16%', 1), ('HEGAM', '2017-11-22', '-22%', 2), ('ATGL', '2021-07-06', '-37%', 8), ('HEGAM', '2017-11-22', '-19%', 2), ('ATGL', '2021-06-21', '-10%', 2)]
+   vanished stocks closed at last price: []
+3 CORPORATE ACTIONS: 40284 stock-days behind the picks; adjusted split/bonus days among them: 18; jumps left (open over 12% or close over 25%): 27
+    2016-11-09 ESCORTS open -14% close -4% factor 1 scheme=False
+    2016-11-09 JUBLPHARMA open -19% close +0% factor 1 scheme=False
+    2017-04-17 EMBDL open +2% close +40% factor 1 scheme=False
+    2017-09-05 RELCAPITAL open -16% close -8% factor 1 scheme=True
+    2018-01-03 GRAPHITE open +12% close +20% factor 1 scheme=False
+    2018-02-06 DHANI open -13% close -5% factor 1 scheme=False
+    2018-09-06 ADANIENT open -29% close -22% factor 1 scheme=True
+    2018-09-28 CCAVENUE open -10% close -71% factor 1 scheme=False
+    2018-10-10 ADANIPOWER open +0% close +25% factor 1 scheme=False
+    2018-11-02 PCJEWELLER open +10% close +27% factor 1 scheme=False
+    2019-01-25 DISHTV open +1% close -33% factor 1 scheme=False
+    2019-05-20 ADANIENT open +10% close +27% factor 1 scheme=False
+    2019-10-03 YESBANK open +10% close +33% factor 1 scheme=False
+    2020-02-03 MFSL open -13% close -6% factor 1 scheme=False
+    2020-03-05 YESBANK open +0% close +26% factor 1 scheme=False
+    2020-03-06 YESBANK open -10% close -56% factor 1 scheme=False
+    2020-03-09 YESBANK open +5% close +32% factor 1 scheme=False
+    2020-03-11 YESBANK open +10% close +36% factor 1 scheme=False
+    2020-03-16 YESBANK open +5% close +45% factor 1 scheme=False
+    2020-03-17 YESBANK open +10% close +58% factor 1 scheme=False
+    2020-03-23 GRANULES open -17% close -16% factor 1 scheme=False
+    2020-03-23 MUTHOOTFIN open -12% close -19% factor 1 scheme=False
+    2020-04-07 JINDALSTEL open +6% close +29% factor 1 scheme=False
+    2020-06-22 GLENMARK open +10% close +27% factor 1 scheme=False
+    2021-09-14 ZEEL open +10% close +40% factor 1 scheme=False
+    2021-09-22 ZEEL open +10% close +32% factor 1 scheme=False
+    2021-10-13 TATAMTRDVR open +18% close +20% factor 1 scheme=False
+
+===== 2011-15
+1 TIMING: trades bought before the day after a decision day: 0 of 1467
+2 STOPS: 939 stops, 78 opened below the stop (8%); filled at the real open: 78/78; average loss at a normal stop -10.0%, at a gap -12.0%, worst (np.float64(-0.14472716681441133), 'BATAINDIA', '2011-12-13')
+   if every normal stop had filled at the day's LOW instead: Rs 4408 less per schedule
+4 CIRCUITS: exits by reason {'stop': 861, 'rule': 465, 'gap_stop': 78, 'end': 63} | sales on one-price down days: 0 | buys on one-price up days: 0 | sales on days closing at a circuit band: 9
+   as reported                                average net   10967 worst start    6155 drop   7460 | trades stuck per schedule 0.0 | worst trade -14%
+   one-price days cannot trade                average net   10967 worst start    6155 drop   7460 | trades stuck per schedule 0.0 | worst trade -14%
+   any close on a circuit band cannot trade   average net   10234 worst start    5735 drop   7485 | trades stuck per schedule 0.4 | worst trade -89%
+   stuck examples (stock, date sold, loss, days stuck): [('BEML', '2014-07-10', '-16%', 1), ('GITANJALI', '2013-08-07', '-89%', 32), ('BEML', '2014-07-15', '-19%', 2)]
+   vanished stocks closed at last price: []
+3 CORPORATE ACTIONS: 37950 stock-days behind the picks; adjusted split/bonus days among them: 12; jumps left (open over 12% or close over 25%): 38
+    2010-09-29 TATACOFFEE open -14% close +1% factor 1 scheme=False
+    2010-10-07 ORCHIDPHAR open -18% close -1% factor 1 scheme=False
+    2010-11-23 JUBLFOOD open -17% close -3% factor 1 scheme=False
+    2010-12-08 UFLEX open -13% close -17% factor 1 scheme=False
+    2010-12-14 JINDALPOLY open -13% close +7% factor 1 scheme=False
+    2010-12-15 JINDALPOLY open -13% close -4% factor 1 scheme=False
+    2011-01-11 BATAINDIA open +13% close -2% factor 1 scheme=False
+    2011-01-14 RENUKA open +16% close -0% factor 1 scheme=False
+    2011-01-31 SIEMENS open +14% close +17% factor 1 scheme=False
+    2011-02-11 ALOKTEXT open -13% close +8% factor 1 scheme=False
+    2011-03-14 TITAN open -19% close +1% factor 1 scheme=False
+    2011-04-05 IDEA open +20% close +4% factor 1 scheme=False
+    2011-04-07 ALOKTEXT open -15% close -1% factor 1 scheme=False
+    2011-08-03 BATAINDIA open -14% close +1% factor 1 scheme=False
+    2011-11-30 PETRONET open -18% close +0% factor 1 scheme=False
+    2012-01-18 JETAIRWAYS open +14% close +5% factor 1 scheme=False
+    2012-02-14 ULTRACEMCO open -13% close +1% factor 1 scheme=False
+    2012-02-28 SATYAMCOMP open +16% close +2% factor 1 scheme=False
+    2012-03-27 DISHTV open -13% close +3% factor 1 scheme=False
+    2012-05-18 FEL open +15% close +5% factor 1 scheme=False
+    2012-06-06 UNITDSPR open -14% close +6% factor 1 scheme=False
+    2012-06-14 IFCI open -17% close -3% factor 1 scheme=False
+    2012-06-15 IFCI open -15% close +2% factor 1 scheme=False
+    2012-06-18 TECHM open +14% close -2% factor 1 scheme=False
+    2012-06-19 SUNTV open -14% close +1% factor 1 scheme=False
+    2012-06-26 TECHM open +13% close -0% factor 1 scheme=False
+    2012-07-13 UBL open +19% close -1% factor 1 scheme=False
+    2012-09-20 UNIONBANK open -12% close +1% factor 1 scheme=False
+    2012-10-18 KTKBANK open -20% close +6% factor 1 scheme=False
+    2012-11-07 NHPC open -16% close -0% factor 1 scheme=False
+    2012-11-12 UNITDSPR open +3% close +35% factor 1 scheme=False
+    2013-01-08 JETAIRWAYS open -14% close -3% factor 1 scheme=False
+    2013-04-25 JETAIRWAYS open +20% close +11% factor 1 scheme=False
+    2013-08-05 63MOONS open -10% close +34% factor 1 scheme=False
+    2013-09-11 63MOONS open -0% close +27% factor 1 scheme=False
+    2015-02-16 SUZLON open +19% close +20% factor 1 scheme=False
+    2015-06-03 ADANIENT open -10% close -83% factor 1 scheme=True
+    2015-11-05 CHENNPETRO open -13% close -9% factor 1 scheme=False

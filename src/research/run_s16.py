@@ -16,14 +16,15 @@ def rank(P, sig, t, memo={}):
     return memo[(id(P), sig, t)]
 
 
-def run(P, sig, stop, T, k, mult=1.0):
-    """T = day indexes, k = start day. Returns trades and the daily marked-to-market equity."""
+def run(P, sig, stop, T, k, mult=1.0, lock=None):
+    """T = day indexes, k = start day. Returns trades and the daily marked-to-market equity. lock = (no_sell, no_buy) day x stock masks: a blocked sale waits for the next open that can trade."""
+    ns, nb = lock if lock else (np.zeros_like(P.U), np.zeros_like(P.U))
     pos, plan, out, cash, eq = {}, {}, [], 0.0, []
 
     def close(s, t, px, why):
         nonlocal cash
         p = pos.pop(s); b, x = p["q"] * p["e"], p["q"] * px * (1 - R.SLIP) / p["cf"]; c = R.cost(b, x, mult); net = x - b + p["div"] - c; cash += net
-        out.append(dict(j=p["j"], sym=str(P.S[p["j"]]), t0=p["t0"], t1=t, d1=P.D[t], buy=b, gross=x - b + p["div"], costs=c, net=net, why=why, days=t - p["t0"] + 1))
+        out.append(dict(j=p["j"], sym=str(P.S[p["j"]]), t0=p["t0"], t1=t, d1=P.D[t], buy=b, gross=x - b + p["div"], costs=c, net=net, why=why, days=t - p["t0"] + 1, stuck=p["stuck"], px=px))
 
     for n, t in enumerate(T):
         for s, p in list(pos.items()):
@@ -33,20 +34,24 @@ def run(P, sig, stop, T, k, mult=1.0):
                 if p["miss"] >= 5: close(s, t, p["last"], "delisted")
             else:
                 p["miss"] = 0
-                if s in plan: close(s, t, P.O[t, j], "rule")
+                if (s in plan or p["must"] or P.O[t, j] <= p["stop"]) and ns[t, j]: p["must"] = p["must"] or ("rule" if s in plan else "gap_stop"); p["stuck"] += 1
+                elif s in plan: close(s, t, P.O[t, j], "rule")
+                elif p["must"]: close(s, t, P.O[t, j], p["must"])
                 elif P.O[t, j] <= p["stop"]: close(s, t, P.O[t, j], "gap_stop")
         for s, c in plan.items():
             for j in c:
                 if s in pos: break
-                if np.isnan(P.O[t, j]) or P.other[t, j] or any(p["j"] == j for p in pos.values()): continue
+                if np.isnan(P.O[t, j]) or nb[t, j] or P.other[t, j] or any(p["j"] == j for p in pos.values()): continue
                 e = P.O[t, j] / P.cf[t, j] * (1 + R.SLIP); q = int(min(R.SLOT // e, R.RISK // (e * stop)))
-                if q >= 1: pos[s] = dict(j=j, t0=t, e=e, q=q, cf=P.cf[t, j], stop=e * (1 - stop) * P.cf[t, j], div=0.0, miss=0, last=P.O[t, j])
+                if q >= 1: pos[s] = dict(j=j, t0=t, e=e, q=q, cf=P.cf[t, j], stop=e * (1 - stop) * P.cf[t, j], div=0.0, miss=0, last=P.O[t, j], must=None, stuck=0)
         plan = {}
         for s, p in list(pos.items()):
             j = p["j"]
             if np.isnan(P.C[t, j]): continue
             p["last"] = P.C[t, j]
-            if P.L[t, j] <= p["stop"]: close(s, t, p["stop"], "stop")
+            if p["must"]: continue
+            if P.L[t, j] <= p["stop"] and ns[t, j]: p["must"] = "gap_stop"; p["stuck"] += 1
+            elif P.L[t, j] <= p["stop"]: close(s, t, p["stop"], "stop")
             elif t + 1 < len(P.D) and P.other[t + 1, j]: close(s, t, P.C[t, j], "event")
         if n == len(T) - 1: [close(s, t, pos[s]["last"], "end") for s in list(pos)]
         eq.append(R.CAP + cash + sum(p["q"] * (p["last"] / p["cf"] - p["e"]) + p["div"] for p in pos.values()))

@@ -24,3 +24,10 @@ def test_no_lookahead():
     z = panel(); full = R.Panel(z); early = R.Panel(cut(z, 340))
     for sig in W.SIG: assert W.rank(full, sig, 339, {}) == W.rank(early, sig, 339, {})
     a, ea = W.run(full, "R126", 0.10, list(range(260, 420)), 3); b, eb = W.run(early, "R126", 0.10, list(range(260, 340)), 3); assert np.allclose(ea[:79], eb[:79])
+
+
+def test_locked_stock_cannot_be_sold_until_it_trades():
+    z = panel(); P = R.Panel(z); T = list(range(260, 420)); base, _ = W.run(P, "M126", 0.10, T, 0); q = next(r for r in base if r["why"] in ("stop", "gap_stop") and r["t1"] < 410)
+    ns = np.zeros_like(P.U); ns[q["t1"]:q["t1"] + 3, q["j"]] = True; out, _ = W.run(P, "M126", 0.10, T, 0, lock=(ns, np.zeros_like(P.U)))
+    r = next(r for r in out if (r["j"], r["t0"]) == (q["j"], q["t0"])); assert r["t1"] == q["t1"] + 3 and r["stuck"] == 3 and abs(r["px"] - P.O[r["t1"], r["j"]]) < 1e-9
+    nb = np.zeros_like(P.U); nb[q["t0"], q["j"]] = True; out, _ = W.run(P, "M126", 0.10, T, 0, lock=(np.zeros_like(P.U), nb)); assert not any((r["j"], r["t0"]) == (q["j"], q["t0"]) for r in out)
