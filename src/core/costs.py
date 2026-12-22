@@ -27,7 +27,7 @@ def equity_intraday_charges(side: str, price: float, qty: int, rates: dict) -> d
     if side not in ("buy", "sell"): raise ValueError("bad side")
     if price <= 0 or qty <= 0: raise ValueError("price and qty must be positive")
     t = price * qty
-    brok = min(rates["eq_brokerage_per_order"], t * rates["eq_brokerage_pct"] / 100)
+    brok = max(min(rates["eq_brokerage_per_order"], t * rates["eq_brokerage_pct"] / 100), rates.get("eq_brokerage_min_per_order", 0))
     stt = t * rates["eq_stt_sell_pct"] / 100 if side == "sell" else 0.0
     exch = t * rates["eq_exch_pct"] / 100
     sebi = t * rates["eq_sebi_per_crore"] / 1e7
