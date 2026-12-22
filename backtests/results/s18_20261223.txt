@@ -1,0 +1,13 @@
+2020 of the 100 eligible stocks, excluded on an average day: 0.1
+2021 of the 100 eligible stocks, excluded on an average day: 0.5
+2022 of the 100 eligible stocks, excluded on an average day: 0.9
+2023 of the 100 eligible stocks, excluded on an average day: 2.6
+2024 of the 100 eligible stocks, excluded on an average day: 3.4
+2025 of the 100 eligible stocks, excluded on an average day: 2.4
+2026 of the 100 eligible stocks, excluded on an average day: 3.5
+2022-01-01.. without  net average  15862 worst  12130 best  23217 up 21/21 | drop average  13225 worst  15372 (22.5%) | worst trade -2428 | 2022:-1065 2023:8741 2024:2616 2025:-2717 2026:8286
+2022-01-01.. with     net average  14000 worst   6822 best  22944 up 21/21 | drop average  10217 worst  12868 (25.4%) | worst trade -2428 | 2022:-2594 2023:8579 2024:5005 2025:-1431 2026:4440
+2025-01-01.. without  net average   7290 worst   3751 best  10288 up 21/21 | drop average   4956 worst   5880 (11.0%) | worst trade -774 | 2025:-869 2026:8159
+2025-01-01.. with     net average   3919 worst    537 best   8515 up 21/21 | drop average   4415 worst   6343 (12.4%) | worst trade -786 | 2025:230 2026:3690
+largest losses of profit by stock: [('CUPID', -6858), ('ADANIPOWER', -2329), ('HFCL', -624), ('SHRIRAMFIN', -577), ('ADANIGREEN', -564), ('COCHINSHIP', -545)]
+largest gains by stock: [('RVNL', 1020), ('GRSE', 1112), ('ATHERENERG', 1232), ('APOLLO', 1266), ('LAURUSLABS', 1345), ('HINDCOPPER', 1812)]

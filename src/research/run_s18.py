@@ -1,20 +1,9 @@
 """S18: the locked momentum rules plus the watch-list exclusion, lists as published on each day. python -m src.research.run_s18"""
-import csv, glob, os
 from collections import Counter
 from multiprocessing import Pool
 import numpy as np
-from src.research import daily_panel as d, paper_m126 as F, run_s14 as R, run_s16 as W
-def blocked(P, asm=True, band=True):
-    """day x stock: ineligible by the list dated that day (or the latest earlier one)."""
-    M, ix, rn = np.zeros(P.U.shape, bool), {str(s): j for j, s in enumerate(P.S)}, d.renames(); have = {os.path.basename(f)[:10]: f for f in glob.glob("data/raw/watch/*.csv")}
-    for t, day in enumerate(P.D):
-        if day not in have:
-            if t and day > min(have): M[t] = M[t - 1]
-            continue
-        for r in csv.reader(open(have[day])):
-            j = ix.get(d.canon(r[0], day, rn))
-            if j is not None and ((band and r[1] in ("2", "5", "10")) or (asm and any(x not in ("", "100", "-", "NA") for x in r[2:5]))): M[t, j] = True
-    return M
+from src.research import paper_m126 as F, run_s14 as R, run_s16 as W
+from src.research.watch import blocked
 def job(a): n, lo, k = a; F.setup(); T = [t for t, x in enumerate(PP[n].D) if lo <= x <= "2026-12-18"]; r, eq = W.run(PP[n], "M126", .10, T, k, lock=LK); pk = np.maximum.accumulate(np.r_[5e4, eq])[1:]; return n, lo, k, r, eq[-1] - 5e4, (pk - eq).max(), ((pk - eq) / pk).max() * 100, {y: eq[max(i for i, t in enumerate(T) if PP[n].D[t][:4] == y)] for y in sorted({PP[n].D[t][:4] for t in T})}
 def main():
     global PP, LK

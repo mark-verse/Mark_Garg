@@ -106,3 +106,7 @@ NEEDS HUMAN DECISION: (1) start a forward PAPER trial of momentum with the 3 slo
 ## Full review (2026-12-22): S16, tested on 2011-2015 data never used before
 Staggered momentum is positive in both periods and beats random stocks, but the version registered in advance failed. Corrected: S14 drawdowns were understated (closed trades only).
 NEEDS HUMAN DECISION: (1) forward PAPER trial of momentum M126 with 10% stop, three staggered stocks; (2) whether a drawdown of about 15-17% is acceptable, because no tested version meets the 8% limit; (3) whether a long-term Nifty/gold ETF holding without a stop-loss is allowed as a core. The agent changed no limit.
+
+## Paper trial of M126_10 (started 2026-12-23 IST by the human)
+Every evening: `python -m src.research.paper_m126 evening`, then commit `state/paper_m126/` and `data/ref/nse_symbolchange.csv`. S17 (Nifty filter) failed and is dropped; S18 (ASM/GSM and tight bands kept out) is part of the locked rules. Over 2011-2021 the rules earned less than the Nifty with dividends (29,037 against 33,533 on Rs 15,000).
+NEEDS HUMAN DECISION: none for the trial. If it is ever real money: the size that fits the 8% limit (about Rs 1,500 per stock) leaves little after fixed charges.

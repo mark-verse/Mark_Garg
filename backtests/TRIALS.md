@@ -432,3 +432,11 @@ NOT untouched data: 2011-2015 was opened for S16 (six versions), 2017-2021 was t
 One version: on a decision day, a stock is not eligible (not bought, and not kept) if NSE's own lists dated that day show it in GSM, long-term ASM or short-term ASM at any stage, or with a 2%, 5% or 10% circuit band. A 20% band or no band is allowed. Lists as published on each day, never today's list applied backwards; if a day has no file, the latest earlier one.
 Data limits: band lists exist from 2019-12-30, ASM/GSM lists only from December 2024. So the full rule can be seen only on 2025-2026. That is too little to prove anything.
 This is a SAFETY rule chosen by the user before seeing its effect. It is not accepted or rejected on profit; the run only shows what it costs. Known before the run: CUPID was in long-term ASM stage 1 at the July 2026 purchase, so its profit will probably disappear.
+
+### S18 RESULT (2026-12-23 IST). File s18_20261223.txt. The rule is kept as decided in advance: a safety rule, not a profit rule
+2022-2026: +14,000 with the lists against +15,862 without; average drop 10,217 against 13,225; worst drop 25.4% (3 of 21 runs just past 25%) against 22.5%. Without the best 3 trades -2,897. NIFTYBEES on Rs 15,000 over the same time +8,229.
+2025-2026, the only stretch with ASM/GSM lists: +3,919 against +7,290. CUPID goes (-6,858 a run); only 1 to 4 of the 100 stocks are excluded on an average day.
+It does NOT prevent the worst trade: ATGL (one share bought 2022-07-29) still had a 20% band when the crash began and lost Rs 2,428 (79%). An earlier chat message said about Rs 3,900: wrong.
+
+### PAPER TRIAL M126_10 with watch lists: started by the human's go-ahead, 2026-12-23 IST
+Rules, kill rule (25%) and bar (beat NIFTYBEES with dividends after all costs) in strategies/M126_10_RULES.md, committed before the first decision. First decision after the close of 2026-12-23. Expected from the backtest: BELOW the bar over 2011-2021. Purpose: test the rules on new data and the daily machinery. No money.

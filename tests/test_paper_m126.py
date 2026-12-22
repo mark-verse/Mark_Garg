@@ -37,3 +37,11 @@ def test_kill_rule_ends_the_trial_and_sells_at_the_next_open(tmp_path, monkeypat
 
 def test_nothing_runs_before_the_go_ahead(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(p, "DIR", str(tmp_path)); monkeypatch.setattr(p, "refresh", lambda: pytest.fail("must not run")); assert p.main(["evening"]) == 0 and "NOT STARTED" in capsys.readouterr().out
+
+
+def test_the_bar_is_judged_once_and_after_all_costs(tmp_path, monkeypatch):
+    monkeypatch.setattr(p, "BAR_SESSIONS", 60); monkeypatch.setattr(p, "BAR_TRADES", 3); z = panel(); d = str(tmp_path); bar = {f"D{i:05d}": 15000. + 40 * (i - 260) for i in range(260, 420)}; hit = []
+    for t in range(260, 400):
+        say = p.record(R.Panel(cut(z, t + 1)), "D00260", d, "now", bar); assert not say[0].startswith("MISMATCH"); hit += [t] * any(x.startswith("VERDICT") for x in say)
+    v = json.load(open(f"{d}/verdict.json")); assert len(hit) == 1 and hit[0] >= 320 and v["nifty_fund"] == 40 * (hit[0] - 260) and ("REJECTED" in v["result"]) == (v["strategy"] <= v["nifty_fund"])
+    e = {r[0]: r for r in p.table("equity", d)}; assert v["strategy"] <= float(e[v["evening"]][1]) - 50000
