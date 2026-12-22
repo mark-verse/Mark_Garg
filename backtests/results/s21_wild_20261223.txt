@@ -1,0 +1,102 @@
+wild days 140 of 1943
+
+put_20_4: 26 wild entries, 381 calm
+  wild: typical credit  13.7 points, price noise median  4.8 / 95th pct  11.1 points, noise bigger than the whole credit in 8% of weeks; median contracts 177862, least 989; net with free fills 6689
+  calm: typical credit   4.8 points, price noise median  5.4 / 95th pct  13.3 points, noise bigger than the whole credit in 58% of weeks; median contracts 305434, least 2163; net with free fills 12091
+  slippage calm 1%, wild  1%: n=407 net    -6761 (t -0.19) worst  -8421 | wild weeks with no credit left, so not traded: 0
+  slippage calm 1%, wild  5%: n=403 net    -9404 (t -0.28) worst  -8308 | wild weeks with no credit left, so not traded: 4
+  slippage calm 1%, wild 10%: n=388 net    -5374 (t -0.17) worst  -8308 | wild weeks with no credit left, so not traded: 19
+  slippage calm 1%, wild 20%: n=381 net    -5928 (t -0.19) worst  -8308 | wild weeks with no credit left, so not traded: 26
+  slippage calm 2%, wild  5%: n=403 net   -27347 (t -0.83) worst  -8322 | wild weeks with no credit left, so not traded: 4
+  slippage calm 2%, wild 10%: n=388 net   -23318 (t -0.74) worst  -8322 | wild weeks with no credit left, so not traded: 19
+  slippage calm 2%, wild 20%: n=381 net   -23871 (t -0.76) worst  -8322 | wild weeks with no credit left, so not traded: 26
+  slippage calm 5%, wild  5%: n=401 net   -80546 (t -2.46) worst  -8364 | wild weeks with no credit left, so not traded: 4
+  slippage calm 5%, wild 10%: n=386 net   -76516 (t -2.46) worst  -8364 | wild weeks with no credit left, so not traded: 19
+  slippage calm 5%, wild 20%: n=379 net   -77070 (t -2.48) worst  -8364 | wild weeks with no credit left, so not traded: 26
+  calm entries only, 1% slippage: net    -5928 (t -0.19) worst  -8308
+   2020-03-06>2020-03-12 Nifty that day -2.5% | PE 10750/10700 at 81.4/69.95 contracts 27104/144685 | credit 11.5 points, noise 4.2 on 25 strikes | net free fills -6196, at 20% slippage nan
+   2020-03-13>2020-03-19 Nifty that day +3.8% | PE 9750/9700 at 283.9/271.55 contracts 989/38617 | credit 12.3 points, noise 10.7 on 24 strikes | net free fills -6846, at 20% slippage nan
+   2020-03-20>2020-03-26 Nifty that day +5.8% | PE 8550/8500 at 305.7/287.85 contracts 2532/123317 | credit 17.8 points, noise 7.5 on 21 strikes | net free fills 3229, at 20% slippage nan
+   2020-03-27>2020-04-01 Nifty that day +0.2% | PE 8450/8400 at 314.85/301.1 contracts 2473/39188 | credit 13.8 points, noise 5.2 on 21 strikes | net free fills -7233, at 20% slippage nan
+   2020-04-03>2020-04-09 Nifty that day -2.1% | PE 7900/7850 at 147.3/132.2 contracts 76616/4038 | credit 15.1 points, noise 5.6 on 20 strikes | net free fills 3006, at 20% slippage nan
+   2020-04-13>2020-04-16 Nifty that day -1.3% | PE 8800/8750 at 108.8/93.0 contracts 163792/12088 | credit 15.8 points, noise 2.4 on 21 strikes | net free fills 2844, at 20% slippage nan
+   2020-04-17>2020-04-23 Nifty that day +3.0% | PE 9050/9000 at 92.3/77.35 contracts 15164/357784 | credit 15.0 points, noise 10.0 on 21 strikes | net free fills 2613, at 20% slippage nan
+   2020-04-24>2020-04-30 Nifty that day -1.7% | PE 8950/8900 at 84.85/70.25 contracts 12455/133007 | credit 14.6 points, noise 2.3 on 22 strikes | net free fills 2584, at 20% slippage nan
+   2024-06-07>2024-06-13 Nifty that day +2.1% | PE 22800/22700 at 66.35/52.7 contracts 1997433/1347217 | credit 13.6 points, noise 6.8 on 55 strikes | net free fills 922, at 20% slippage nan
+
+put_20_8: 27 wild entries, 381 calm
+  wild: typical credit  19.7 points, price noise median  4.7 / 95th pct  11.1 points, noise bigger than the whole credit in 0% of weeks; median contracts 202246, least 989; net with free fills 6582
+  calm: typical credit   8.7 points, price noise median  5.4 / 95th pct  13.3 points, noise bigger than the whole credit in 30% of weeks; median contracts 286780, least 323; net with free fills 58574
+  slippage calm 1%, wild  1%: n=408 net    41336 (t  0.64) worst -14470 | wild weeks with no credit left, so not traded: 0
+  slippage calm 1%, wild  5%: n=406 net    26773 (t  0.41) worst -16198 | wild weeks with no credit left, so not traded: 2
+  slippage calm 1%, wild 10%: n=399 net    27370 (t  0.44) worst -14503 | wild weeks with no credit left, so not traded: 9
+  slippage calm 1%, wild 20%: n=390 net    43311 (t  0.73) worst -14470 | wild weeks with no credit left, so not traded: 18
+  slippage calm 2%, wild  5%: n=406 net    10684 (t  0.17) worst -16198 | wild weeks with no credit left, so not traded: 2
+  slippage calm 2%, wild 10%: n=399 net    11281 (t  0.18) worst -14503 | wild weeks with no credit left, so not traded: 9
+  slippage calm 2%, wild 20%: n=390 net    27221 (t  0.46) worst -14488 | wild weeks with no credit left, so not traded: 18
+  slippage calm 5%, wild  5%: n=406 net   -37857 (t -0.59) worst -16198 | wild weeks with no credit left, so not traded: 2
+  slippage calm 5%, wild 10%: n=399 net   -37260 (t -0.60) worst -14545 | wild weeks with no credit left, so not traded: 9
+  slippage calm 5%, wild 20%: n=390 net   -21319 (t -0.36) worst -14545 | wild weeks with no credit left, so not traded: 18
+  calm entries only, 1% slippage: net    42300 (t  0.71) worst -14470
+   2020-02-28>2020-03-05 Nifty that day -3.7% | PE 10900/10800 at 85.15/65.45 contracts 88298/87178 | credit 19.7 points, noise 3.6 on 22 strikes | net free fills 2865, at 20% slippage nan
+   2020-03-06>2020-03-12 Nifty that day -2.5% | PE 10750/10650 at 81.4/60.45 contracts 27104/20731 | credit 20.9 points, noise 4.2 on 25 strikes | net free fills -12347, at 20% slippage nan
+   2020-03-13>2020-03-19 Nifty that day +3.8% | PE 9750/9650 at 283.9/250.6 contracts 989/1089 | credit 33.3 points, noise 10.7 on 24 strikes | net free fills -11712, at 20% slippage nan
+   2020-03-20>2020-03-26 Nifty that day +5.8% | PE 8550/8500 at 305.7/287.85 contracts 2532/123317 | credit 17.8 points, noise 7.5 on 21 strikes | net free fills 3229, at 20% slippage nan
+   2020-03-27>2020-04-01 Nifty that day +0.2% | PE 8450/8400 at 314.85/301.1 contracts 2473/39188 | credit 13.8 points, noise 5.2 on 21 strikes | net free fills -7233, at 20% slippage nan
+   2020-04-03>2020-04-09 Nifty that day -2.1% | PE 7900/7850 at 147.3/132.2 contracts 76616/4038 | credit 15.1 points, noise 5.6 on 20 strikes | net free fills 3006, at 20% slippage nan
+   2020-04-13>2020-04-16 Nifty that day -1.3% | PE 8800/8750 at 108.8/93.0 contracts 163792/12088 | credit 15.8 points, noise 2.4 on 21 strikes | net free fills 2844, at 20% slippage nan
+   2020-04-17>2020-04-23 Nifty that day +3.0% | PE 9050/9000 at 92.3/77.35 contracts 15164/357784 | credit 15.0 points, noise 10.0 on 21 strikes | net free fills 2613, at 20% slippage nan
+   2020-04-24>2020-04-30 Nifty that day -1.7% | PE 8950/8900 at 84.85/70.25 contracts 12455/133007 | credit 14.6 points, noise 2.3 on 22 strikes | net free fills 2584, at 20% slippage nan
+   2024-06-07>2024-06-13 Nifty that day +2.1% | PE 22800/22600 at 66.35/42.35 contracts 1997433/837852 | credit 24.0 points, noise 6.8 on 55 strikes | net free fills 1666, at 20% slippage 106
+
+condor_20_8: 27 wild entries, 381 calm
+  wild: typical credit  38.1 points, price noise median  4.7 / 95th pct  11.1 points, noise bigger than the whole credit in 0% of weeks; median contracts 244306, least 989; net with free fills 2273
+  calm: typical credit  16.6 points, price noise median  5.4 / 95th pct  13.3 points, noise bigger than the whole credit in 13% of weeks; median contracts 330102, least 294; net with free fills 87458
+  slippage calm 1%, wild  1%: n=408 net    49108 (t  0.57) worst -15398 | wild weeks with no credit left, so not traded: 0
+  slippage calm 1%, wild  5%: n=406 net    13185 (t  0.15) worst -15398 | wild weeks with no credit left, so not traded: 2
+  slippage calm 1%, wild 10%: n=400 net     6920 (t  0.08) worst -15398 | wild weeks with no credit left, so not traded: 8
+  slippage calm 1%, wild 20%: n=394 net    12290 (t  0.15) worst -15398 | wild weeks with no credit left, so not traded: 14
+  slippage calm 2%, wild  5%: n=406 net   -13409 (t -0.16) worst -15417 | wild weeks with no credit left, so not traded: 2
+  slippage calm 2%, wild 10%: n=400 net   -19674 (t -0.23) worst -15417 | wild weeks with no credit left, so not traded: 8
+  slippage calm 2%, wild 20%: n=394 net   -14304 (t -0.17) worst -15417 | wild weeks with no credit left, so not traded: 14
+  slippage calm 5%, wild  5%: n=406 net   -94434 (t -1.10) worst -15483 | wild weeks with no credit left, so not traded: 2
+  slippage calm 5%, wild 10%: n=400 net  -100700 (t -1.19) worst -15483 | wild weeks with no credit left, so not traded: 8
+  slippage calm 5%, wild 20%: n=394 net   -95330 (t -1.14) worst -15483 | wild weeks with no credit left, so not traded: 14
+  calm entries only, 1% slippage: net    59834 (t  0.75) worst -15398
+   2020-02-28>2020-03-05 Nifty that day -3.7% | PE 10900/10800 at 85.15/65.45 contracts 88298/87178; CE 11450/11550 at 52.3/28.65 contracts 63393/82336 | credit 43.3 points, noise 3.6 on 22 strikes | net free fills 6332, at 20% slippage nan
+   2020-03-06>2020-03-12 Nifty that day -2.5% | PE 10750/10650 at 81.4/60.45 contracts 27104/20731; CE 11250/11350 at 31.85/17.15 contracts 70329/46695 | credit 35.6 points, noise 4.2 on 25 strikes | net free fills -10167, at 20% slippage nan
+   2020-03-13>2020-03-19 Nifty that day +3.8% | PE 9750/9650 at 283.9/250.6 contracts 989/1089; CE 10200/10300 at 187.3/150.6 contracts 93163/77937 | credit 70.0 points, noise 10.7 on 24 strikes | net free fills -5666, at 20% slippage nan
+   2020-03-20>2020-03-26 Nifty that day +5.8% | PE 8550/8500 at 305.7/287.85 contracts 2532/123317; CE 8950/9000 at 244.95/223.25 contracts 3933/387006 | credit 39.5 points, noise 7.5 on 21 strikes | net free fills 7222, at 20% slippage nan
+   2020-03-27>2020-04-01 Nifty that day +0.2% | PE 8450/8400 at 314.85/301.1 contracts 2473/39188; CE 8850/8900 at 243.5/219.45 contracts 4725/45449 | credit 37.8 points, noise 5.2 on 21 strikes | net free fills -2745, at 20% slippage nan
+   2020-04-03>2020-04-09 Nifty that day -2.1% | PE 7900/7850 at 147.3/132.2 contracts 76616/4038; CE 8250/8300 at 109.45/91.75 contracts 9578/154583 | credit 32.8 points, noise 5.6 on 20 strikes | net free fills -4028, at 20% slippage nan
+   2020-04-13>2020-04-16 Nifty that day -1.3% | PE 8800/8750 at 108.8/93.0 contracts 163792/12088; CE 9200/9250 at 96.55/82.15 contracts 253177/18956 | credit 30.2 points, noise 2.4 on 21 strikes | net free fills 5433, at 20% slippage nan
+   2020-04-17>2020-04-23 Nifty that day +3.0% | PE 9050/9000 at 92.3/77.35 contracts 15164/357784; CE 9500/9550 at 93.55/77.75 contracts 421337/14018 | credit 30.7 points, noise 10.0 on 21 strikes | net free fills 5378, at 20% slippage nan
+   2020-04-24>2020-04-30 Nifty that day -1.7% | PE 8950/8900 at 84.85/70.25 contracts 12455/133007; CE 9350/9400 at 69.15/55.3 contracts 26963/285204 | credit 28.5 points, noise 2.3 on 22 strikes | net free fills -4222, at 20% slippage nan
+   2024-06-07>2024-06-13 Nifty that day +2.1% | PE 22800/22600 at 66.35/42.35 contracts 1997433/837852; CE 23800/24000 at 40.1/20.5 contracts 1303400/3985744 | credit 43.6 points, noise 6.8 on 55 strikes | net free fills 3020, at 20% slippage 591
+
+FORCED: every week is traded even when the slippage eats the whole credit (otherwise dearer fills make the crash losses disappear from the test)
+  put_20_4     calm 1%, wild  1%: n=407 net    -6774 (t -0.19) worst  -8422 | wild weeks     -839 | March 2020 weeks (6)   -17721
+  put_20_4     calm 1%, wild  5%: n=407 net   -36887 (t -0.98) worst -13180 | wild weeks   -30952 | March 2020 weeks (6)   -34184
+  put_20_4     calm 1%, wild 10%: n=407 net   -74528 (t -1.75) worst -19127 | wild weeks   -68592 | March 2020 weeks (6)   -54763
+  put_20_4     calm 1%, wild 20%: n=407 net  -149809 (t -2.60) worst -31021 | wild weeks  -143874 | March 2020 weeks (6)   -95921
+  put_20_4     calm 2%, wild 10%: n=407 net   -92495 (t -2.18) worst -19127 | wild weeks   -68592 | March 2020 weeks (6)   -54763
+  put_20_4     calm 5%, wild 10%: n=407 net  -146485 (t -3.48) worst -19127 | wild weeks   -68592 | March 2020 weeks (6)   -54763
+  put_20_8     calm 1%, wild  1%: n=408 net    41362 (t  0.64) worst -14469 | wild weeks     -970 | March 2020 weeks (7)   -25591
+  put_20_8     calm 1%, wild  5%: n=408 net    11157 (t  0.17) worst -16201 | wild weeks   -31175 | March 2020 weeks (7)   -42737
+  put_20_8     calm 1%, wild 10%: n=408 net   -26600 (t -0.38) worst -20691 | wild weeks   -68931 | March 2020 weeks (7)   -64169
+  put_20_8     calm 1%, wild 20%: n=408 net  -102113 (t -1.28) worst -31021 | wild weeks  -144444 | March 2020 weeks (7)  -107034
+  put_20_8     calm 2%, wild 10%: n=408 net   -42752 (t -0.62) worst -20691 | wild weeks   -68931 | March 2020 weeks (7)   -64169
+  put_20_8     calm 5%, wild 10%: n=408 net   -91344 (t -1.33) worst -20691 | wild weeks   -68931 | March 2020 weeks (7)   -64169
+  condor_15_8  calm 1%, wild  1%: n=408 net    54218 (t  0.54) worst -14284 | wild weeks    -8195 | March 2020 weeks (7)   -13191
+  condor_15_8  calm 1%, wild  5%: n=408 net    -6514 (t -0.06) worst -14284 | wild weeks   -68927 | March 2020 weeks (7)   -45086
+  condor_15_8  calm 1%, wild 10%: n=408 net   -82429 (t -0.76) worst -24906 | wild weeks  -144841 | March 2020 weeks (7)   -84954
+  condor_15_8  calm 1%, wild 20%: n=408 net  -234258 (t -1.82) worst -47219 | wild weeks  -296670 | March 2020 weeks (7)  -164690
+  condor_15_8  calm 2%, wild 10%: n=408 net  -121039 (t -1.12) worst -24906 | wild weeks  -144841 | March 2020 weeks (7)   -84954
+  condor_15_8  calm 5%, wild 10%: n=408 net  -236939 (t -2.21) worst -24906 | wild weeks  -144841 | March 2020 weeks (7)   -84954
+  condor_20_8  calm 1%, wild  1%: n=408 net    49438 (t  0.58) worst -15394 | wild weeks   -10737 | March 2020 weeks (7)   -14577
+  condor_20_8  calm 1%, wild  5%: n=408 net    -2605 (t -0.03) worst -15394 | wild weeks   -62780 | March 2020 weeks (7)   -43697
+  condor_20_8  calm 1%, wild 10%: n=408 net   -67658 (t -0.73) worst -23579 | wild weeks  -127834 | March 2020 weeks (7)   -80097
+  condor_20_8  calm 1%, wild 20%: n=408 net  -197765 (t -1.75) worst -44414 | wild weeks  -257941 | March 2020 weeks (7)  -152898
+  condor_20_8  calm 2%, wild 10%: n=408 net   -94529 (t -1.02) worst -23579 | wild weeks  -127834 | March 2020 weeks (7)   -80097
+  condor_20_8  calm 5%, wild 10%: n=408 net  -175760 (t -1.91) worst -23579 | wild weeks  -127834 | March 2020 weeks (7)   -80097
+  typical contracts per leg, put_20_8: {'Dec 2019 to mid Feb 2020': np.float64(56903.0), '13 to 27 March 2020': np.float64(2502.5)}
