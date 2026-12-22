@@ -316,3 +316,7 @@ Four candidate FIXES on the gap fade (stop 0.5x, target prev close, both sides),
  F_TOP1 = only the single largest |gap| stock each day.
  F_CONFIRM = enter at the 09:30 bar, only if the 09:29 close has moved from the open back toward the previous close.
 Finalist rule = S11's (>=300 trades; A and B net>0, PF>=1.3, max DD<=8%; 2x-cost net>0; >=3 of 4 years profitable; top stock <40% of wins). TEST 2025-2026 runs once, only for the finalist with the best case-B net, with the S11 gates incl. random-entry p<=0.05. No finalist = TEST untouched. 37 variants in total; a pass would still carry selection bias.
+
+### S12 RESULT (2026-12-22): NO FINALIST of 37 variants; TEST 2025-2026 untouched. File: backtests/results/s12_train_20261222.txt. 60 stocks, TRAIN 2021-2024.
+Case A net (Rs 50,000 start): S8 ORB -60,953 (gross -11,970, costs 48,983) | gap1 -23,673 | gap2 -1,141 | gap3 +10,759 PF 1.08 DD 31% | open=low/high -57,648. Best fix F_IDIO_G3 +17,060 PF 1.17 DD 13.5%, 2x-cost -12,410.
+CROSS-STOCK CHECK FAILED: all 32 gap-fade variants lost money on the 40 stocks never tested before (gap2 -24,736 PF 0.82; gap3 -8,232 PF 0.88; best F_IDIO_G3 -74 PF 1.00). The S9/S11 profit was specific to the first 20 stocks (mostly Adani names) and 2021.
