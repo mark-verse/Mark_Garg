@@ -1,0 +1,48 @@
+== TRAIN  stocks=20 stock-days seen=29483 usable=28544 partial(excluded)=931 corporate-action UNKNOWN(excluded)=8 bars>=15:15 ignored=422232 duplicates=0
+stocks with NO usable day: none
+-- range cutoff R=0.50%  skipped (in-window usable days): {'wide_range': 18410, 'no_signal': 49, 'after_1445': 1}
+  stage-B portfolio skips: {'max_open': 1, 'qty_lt_1': 132, 'halt_consec_losses': 0, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n=  511 net=     -44917 PF=0.57 win=33% avgW=348 avgL=-305 maxDD=47144 (94.3%)
+  A unconstrained, NO costs          n=  511 net=     -12350 PF=0.85 win=38% avgW=367 avgL=-262 maxDD=17122 (34.2%)
+  B portfolio, after costs           n=  378 net=     -28054 PF=0.6 win=31% avgW=347 avgL=-268 maxDD=30033 (60.1%)
+  B portfolio, NO costs              n=  378 net=      -6974 PF=0.87 win=38% avgW=334 avgL=-238 maxDD=13069 (26.1%)
+  B portfolio, 2x costs              n=  378 net=     -49133 PF=0.42 win=28% avgW=336 avgL=-307 maxDD=50708 (101.4%)
+  B total costs paid: 21080
+  B exit reasons: {'stop': 184, 'gap_stop': 11, 'time': 183}
+-- range cutoff R=0.75%  skipped (in-window usable days): {'wide_range': 15744, 'no_signal': 76, 'after_1445': 14}
+  stage-B portfolio skips: {'max_open': 93, 'qty_lt_1': 1672, 'halt_consec_losses': 28, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n= 3137 net=    -229809 PF=0.66 win=36% avgW=396 avgL=-341 maxDD=231621 (463.2%)
+  A unconstrained, NO costs          n= 3137 net=     -28324 PF=0.95 win=42% avgW=406 avgL=-304 maxDD=51054 (102.1%)
+  B portfolio, after costs           n= 1344 net=     -62807 PF=0.7 win=34% avgW=320 avgL=-239 maxDD=63767 (127.5%)
+  B portfolio, NO costs              n= 1344 net=      -3835 PF=0.98 win=40% avgW=313 avgL=-216 maxDD=14085 (28.2%)
+  B portfolio, 2x costs              n= 1344 net=    -121745 PF=0.51 win=28% avgW=345 avgL=-258 maxDD=122089 (244.2%)
+  B total costs paid: 58972
+  B exit reasons: {'stop': 573, 'gap_stop': 18, 'time': 753}
+-- range cutoff R=1.00%  skipped (in-window usable days): {'wide_range': 11892, 'no_signal': 182, 'after_1445': 52}
+  stage-B portfolio skips: {'max_open': 715, 'qty_lt_1': 3958, 'halt_consec_losses': 115, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n= 6845 net=    -497908 PF=0.67 win=38% avgW=395 avgL=-357 maxDD=504409 (1008.8%)
+  A unconstrained, NO costs          n= 6845 net=     -61606 PF=0.95 win=43% avgW=408 avgL=-322 maxDD=88804 (177.6%)
+  B portfolio, after costs           n= 2057 net=     -79270 PF=0.71 win=36% avgW=270 avgL=-209 maxDD=79873 (159.7%)
+  B portfolio, NO costs              n= 2057 net=      -2617 PF=0.99 win=42% avgW=263 avgL=-192 maxDD=14639 (29.3%)
+  B portfolio, 2x costs              n= 2055 net=    -155901 PF=0.52 win=30% avgW=281 avgL=-227 maxDD=156173 (312.3%)
+  B total costs paid: 76653
+  B exit reasons: {'stop': 787, 'gap_stop': 26, 'time': 1244}
+-- range cutoff R=1.50%  skipped (in-window usable days): {'wide_range': 6235, 'after_1445': 134, 'no_signal': 435}
+  stage-B portfolio skips: {'max_open': 2817, 'qty_lt_1': 6375, 'halt_consec_losses': 288, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n=12167 net=    -829053 PF=0.68 win=39% avgW=376 avgL=-350 maxDD=836374 (1672.7%)
+  A unconstrained, NO costs          n=12167 net=     -76233 PF=0.96 win=44% avgW=388 avgL=-319 maxDD=108344 (216.7%)
+  B portfolio, after costs           n= 2687 net=     -79573 PF=0.74 win=36% avgW=235 avgL=-180 maxDD=80383 (160.8%)
+  B portfolio, NO costs              n= 2687 net=      10855 PF=1.04 win=43% avgW=231 avgL=-165 maxDD=9044 (18.1%)
+  B portfolio, 2x costs              n= 2683 net=    -169956 PF=0.54 win=30% avgW=247 avgL=-195 maxDD=170462 (340.9%)
+  B total costs paid: 90428
+  B exit reasons: {'stop': 913, 'gap_stop': 30, 'time': 1744}
+-- range cutoff R=2.00%  skipped (in-window usable days): {'wide_range': 3405, 'no_signal': 680, 'after_1445': 191}
+  stage-B portfolio skips: {'max_open': 4316, 'qty_lt_1': 7163, 'halt_consec_losses': 369, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n=14695 net=    -935207 PF=0.69 win=39% avgW=365 avgL=-340 maxDD=939436 (1878.9%)
+  A unconstrained, NO costs          n=14695 net=     -41824 PF=0.98 win=45% avgW=376 avgL=-311 maxDD=88305 (176.6%)
+  B portfolio, after costs           n= 2847 net=    -101170 PF=0.69 win=36% avgW=218 avgL=-181 maxDD=101980 (204.0%)
+  B portfolio, NO costs              n= 2847 net=      -6678 PF=0.98 win=43% avgW=216 avgL=-166 maxDD=17183 (34.4%)
+  B portfolio, 2x costs              n= 2844 net=    -195650 PF=0.5 win=30% avgW=227 avgL=-197 maxDD=196155 (392.3%)
+  B total costs paid: 94491
+  B exit reasons: {'stop': 921, 'gap_stop': 31, 'time': 1895}
+SELECTION (best stage-B TRAIN net after costs with >=300 trades): R=0.50%  (all 5 variants are logged above)
