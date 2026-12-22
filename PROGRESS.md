@@ -90,3 +90,6 @@ Brokerage fixed at the standard Angel One rate (lower of Rs 20 or 0.1%, min Rs 5
 
 ## S11 gap-fade search REJECTED (2026-12-22)
 24 variants, both brokerage cases: 0 finalists. The apparent gap-fade profit is a 2021 effect (+34,473 in 2021, negative 2022-2024) concentrated in Adani stocks and short trades. TEST untouched. No strategy has passed any gate. NEEDS HUMAN DECISION: (1) accept that these 20-stock intraday cash strategies do not work after costs and stop, or (2) provide new data/ideas (more stocks once the download finishes; options or a different horizon). Download still running (about 2,660 of 7,800 windows).
+
+## Data check (2026-12-22, 63 stocks, 33.9M minute bars)
+13 bars are impossible (open outside the high/low range, or high < low), one per stock in 13 stocks, all at 09:15, mostly 2023-03-03 plus JIOFIN's listing day 2023-08-21. AXISBANK and BANKBARODA (one bar each) are in the 20 tested stocks; the effect on the S8-S11 results is UNKNOWN but at most 2 of ~29,000 usable stock-days. Data left as received from Angel One; nothing edited or filled. HYUNDAI (from 2024-10-22) and JIOFIN (from 2023-08-21) have short histories because they listed then.
