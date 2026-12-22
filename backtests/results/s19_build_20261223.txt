@@ -1,0 +1,33 @@
+data/raw/cache_old: 100 stocks, 1099 days 2021-01-01..2025-06-18, gaps >= 2%: 3623, kept out by NSE lists: 420
+
+THE 12 VERSIONS
+G2_R50_V2          n= 693 before charges    25677 ( 12.4bp) charges   39444 (19.0bp) NET   -13767 PF 0.91 win 47% DD 40.1% | without 2021  -14316 | 2021:549 2022:-3298 2023:-5681 2024:-6340 2025:1002
+G2_R50_V4          n= 428 before charges    23587 ( 18.6bp) charges   24268 (19.1bp) NET     -681 PF 0.99 win 47% DD 28.2% | without 2021   -5470 | 2021:4789 2022:-1689 2023:-4903 2024:-1689 2025:2810
+G2_R75_V2          n= 447 before charges     2133 (  1.6bp) charges   25566 (18.6bp) NET   -23433 PF 0.80 win 44% DD 55.6% | without 2021  -17646 | 2021:-5788 2022:-1994 2023:-7688 2024:-8127 2025:164
+G2_R75_V4          n= 238 before charges     9444 ( 13.2bp) charges   13515 (18.8bp) NET    -4072 PF 0.94 win 45% DD 24.4% | without 2021   -6052 | 2021:1981 2022:-2007 2023:-4543 2024:-921 2025:1418
+G3_R50_V2          n= 376 before charges    14250 ( 15.7bp) charges   20464 (22.6bp) NET    -6214 PF 0.92 win 49% DD 28.7% | without 2021   -3281 | 2021:-2933 2022:5136 2023:-9606 2024:-2333 2025:3522
+G3_R50_V4          n= 251 before charges    12996 ( 21.6bp) charges   13605 (22.7bp) NET     -609 PF 0.99 win 49% DD 20.0% | without 2021   -1279 | 2021:671 2022:2642 2023:-6213 2024:-1409 2025:3702
+G3_R75_V2          n= 237 before charges     3897 (  6.8bp) charges   12899 (22.5bp) NET    -9002 PF 0.85 win 46% DD 30.9% | without 2021   -3930 | 2021:-5072 2022:976 2023:-7557 2024:-145 2025:2795
+G3_R75_V4          n= 137 before charges     6651 ( 20.3bp) charges    7395 (22.6bp) NET     -744 PF 0.98 win 47% DD 14.6% | without 2021     879 | 2021:-1623 2022:569 2023:-3906 2024:1319 2025:2898
+G4_R50_V2          n= 182 before charges     6396 ( 17.4bp) charges    9413 (25.6bp) NET    -3017 PF 0.92 win 49% DD 14.9% | without 2021   -2443 | 2021:-574 2022:-1561 2023:-2153 2024:639 2025:631
+G4_R50_V4          n= 130 before charges     6927 ( 26.4bp) charges    6702 (25.6bp) NET      225 PF 1.01 win 50% DD  7.7% | without 2021    1117 | 2021:-892 2022:263 2023:-795 2024:628 2025:1021
+G4_R75_V2          n= 116 before charges     2415 ( 10.3bp) charges    5999 (25.6bp) NET    -3584 PF 0.87 win 47% DD 12.7% | without 2021   -2754 | 2021:-829 2022:-1320 2023:-2216 2024:1576 2025:-794
+G4_R75_V4          n=  74 before charges     4543 ( 30.6bp) charges    3795 (25.6bp) NET      748 PF 1.04 win 50% DD  6.1% | without 2021    1639 | 2021:-892 2022:-24 2023:-858 2024:2170 2025:352
+
+REFERENCE ONLY (filters off; cannot be chosen)
+G2_plain           n=1137 before charges    12739 (  3.9bp) charges   64001 (19.6bp) NET   -51262 PF 0.80 win 45% DD 116.2% | without 2021  -56739 | 2021:5478 2022:-18059 2023:-15219 2024:-17908 2025:-5553
+G3_plain           n= 614 before charges     8730 (  6.0bp) charges   33378 (22.8bp) NET   -24648 PF 0.81 win 46% DD 56.4% | without 2021  -25282 | 2021:634 2022:-2380 2023:-14379 2024:-6679 2025:-1844
+G4_plain           n= 293 before charges     -595 ( -1.0bp) charges   15137 (25.6bp) NET   -15732 PF 0.75 win 46% DD 39.8% | without 2021  -12796 | 2021:-2936 2022:-5551 2023:-7217 2024:-853 2025:826
+G2_range50_only    n= 936 before charges    31148 ( 11.2bp) charges   53091 (19.1bp) NET   -21943 PF 0.90 win 47% DD 58.8% | without 2021  -26778 | 2021:4835 2022:-10430 2023:-8016 2024:-7171 2025:-1161
+G3_range50_only    n= 477 before charges    18252 ( 15.9bp) charges   25958 (22.6bp) NET    -7706 PF 0.92 win 48% DD 34.6% | without 2021   -8859 | 2021:1153 2022:3602 2023:-11497 2024:-1992 2025:1028
+G4_range50_only    n= 231 before charges     1369 (  2.9bp) charges   11932 (25.6bp) NET   -10563 PF 0.79 win 46% DD 28.3% | without 2021   -8305 | 2021:-2259 2022:-3746 2023:-5456 2024:599 2025:299
+G2_vol2_only       n= 941 before charges    16597 (  6.1bp) charges   53115 (19.5bp) NET   -36518 PF 0.83 win 46% DD 88.8% | without 2021  -37517 | 2021:999 2022:-11995 2023:-10077 2024:-15638 2025:193
+G3_vol2_only       n= 518 before charges     5754 (  4.6bp) charges   28159 (22.7bp) NET   -22404 PF 0.80 win 47% DD 54.3% | without 2021  -19182 | 2021:-3222 2022:-1233 2023:-12500 2024:-7445 2025:1996
+G4_vol2_only       n= 248 before charges     5784 ( 11.6bp) charges   12817 (25.6bp) NET    -7033 PF 0.86 win 49% DD 26.8% | without 2021   -6012 | 2021:-1021 2022:-3779 2023:-4395 2024:-813 2025:2975
+
+MAY OPEN THE BOX: ['G4_R50_V4']
+CHOSEN G4_R50_V4
+  top stocks: [('MUTHOOTFIN', 1719), ('MOTHERSON', 1348), ('CGPOWER', 1316), ('BEL', 1276)] | worst: [('ABB', -1949), ('TVSMOTOR', -1282), ('VEDL', -1252)] | without 5 best trades: -6068
+  short / long: [-3209, 3434] | exits: {'target': 24, 'stop': 41, 'gap_stop': 1, 'time': 64} | worst trade: -609 | random-sign p 0.110
+  charges doubled: n= 130 before charges     6927 ( 26.4bp) charges   13404 (51.1bp) NET    -6477 PF 0.78 win 47% DD 17.0% | with
+  slippage 0.10%:  n= 130 before charges     2910 ( 11.1bp) charges    6702 (25.6bp) NET    -3792 PF 0.87 win 48% DD 12.7% | with

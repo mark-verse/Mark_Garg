@@ -1,0 +1,6 @@
+old way (Angel close, all stocks, any order size)   n= 1549 after slippage    58349 ( 16.6bp) charges   74315 net   -15966
++ official gap (dividends, splits, holidays)        n= 1523 after slippage    71674 ( 20.7bp) charges   73032 net    -1358
++ stocks on NSE tight bands kept out                 n= 1316 after slippage     6263 (  2.0bp) charges   63424 net   -57161
++ no order under Rs 15,000                           n= 1019 after slippage    10700 (  3.6bp) charges   57585 net   -46885
+trades of the 2nd row in kept-out stocks: 314 59364 [('ADANIPOWER', 124), ('ADANIENSOL', 74), ('ADANIGREEN', 63), ('CGPOWER', 16), ('ETERNAL', 8), ('IRFC', 8), ('JIOFIN', 6), ('HINDZINC', 6)] by side {1: 29054, -1: 30311} {'2021': 35696, '2022': 9686, '2023': 14528, '2024': -545}
+order size: [('<15k', 329, -6984), ('>=15k', 987, 13247)]
