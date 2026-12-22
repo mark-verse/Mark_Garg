@@ -1,0 +1,3 @@
+LOCKED WINDOW 2025-06-19..2026-12-18 G4_R50_V4
+n=  42 before charges     -245 ( -2.9bp) charges    2146 (25.6bp) NET    -2391 PF 0.73 win 38% DD  5.1% | without 2021   -2391 | 2025:-1500 2026:-891
+FAIL: DROPPED
