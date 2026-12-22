@@ -9,3 +9,4 @@ S4: {status: NOT_VALIDATED, name: India VIX variance-risk-premium study, evidenc
 S5: {status: REJECTED, name: VIX-gated NIFTY bull-put spread, evidence: "backtests/TRIALS.md S5; IS random-subset p 0.27, OOS PF 0.61", decided: 2026-12-18}
 S6: {status: NOT_VALIDATED, name: NIFTY positioning signals (PCR, basis, VIX chg, buildup), evidence: "backtests/TRIALS.md S6; 0/8 IS |t|>=2.8, OOS not run", decided: 2026-12-20}
 S7: {status: REJECTED, name: S1 spread with mark-to-market stop (x3 credit), evidence: "backtests/TRIALS.md S7; IS net -10,972 PF 0.44; OOS not run", decided: 2026-12-20}
+S8: {status: REJECTED, name: Opening Range Breakout on 20 NIFTY 100 cash stocks (Amendment 2 universe), evidence: "backtests/TRIALS.md S8; backtests/results/s8_train_20261222.txt + s8_test_20261222.txt; TRAIN all 5 cutoffs net<0 after costs; TEST R=0.50% net -12,089 PF 0.55 maxDD 24.4% 2x-cost net -21,676 random-entry p 0.721; 0/5 gates", decided: 2026-12-22}

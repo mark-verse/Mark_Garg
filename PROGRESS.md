@@ -75,3 +75,6 @@ NEEDS HUMAN DECISION:
 3. An intraday + bid/ask + implied-volatility data source (or a broker API) so S1-style structures can be tested on real fills.
 4. GitHub write access for the pushing identity (11 commits unpushed; push returned 403).
 Resume trigger: any of 1-3 arrives. First task then: re-run S1 family with real fills under a new pre-registration; do not retry EOD stop/filter variants (D-023).
+
+## S8 (ORB, 20 finished stocks) REJECTED (2026-12-22, human "go" on 20 stocks)
+TRAIN all cutoffs net<0 after costs; TEST (run once, R=0.50%) n=170 net -12,089 PF 0.55 maxDD 24.4%, no-cost PF 0.88, random-entry p 0.721, 0/5 gates. Details: backtests/TRIALS.md S8 RESULT. Download of remaining 80 stocks still running in the cloud; do not re-run S8 on the same TEST window. NEEDS HUMAN DECISION: next strategy or stop the download; also change Angel One PIN/TOTP/API key and verify cost rates.

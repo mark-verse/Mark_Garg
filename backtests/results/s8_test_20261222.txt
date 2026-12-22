@@ -1,0 +1,17 @@
+== TEST  stocks=20 stock-days seen=29483 usable=28544 partial(excluded)=931 corporate-action UNKNOWN(excluded)=8 bars>=15:15 ignored=422232 duplicates=0
+stocks with NO usable day: none
+-- range cutoff R=0.50%  skipped (in-window usable days): {'wide_range': 9338, 'after_1445': 1}
+  stage-B portfolio skips: {'max_open': 3, 'qty_lt_1': 61, 'halt_consec_losses': 0, 'halt_daily_loss': 0}
+  A unconstrained, after costs       n=  234 net=     -17927 PF=0.57 win=38% avgW=267 avgL=-284 maxDD=18054 (36.1%)
+  A unconstrained, NO costs          n=  234 net=      -2893 PF=0.91 win=44% avgW=290 avgL=-246 maxDD=4393 (8.8%)
+  B portfolio, after costs           n=  170 net=     -12089 PF=0.55 win=37% avgW=231 avgL=-249 maxDD=12216 (24.4%)
+  B portfolio, NO costs              n=  170 net=      -2501 PF=0.88 win=44% avgW=246 avgL=-221 maxDD=4132 (8.3%)
+  B portfolio, 2x costs              n=  170 net=     -21676 PF=0.34 win=29% avgW=227 avgL=-275 maxDD=21676 (43.4%)
+  B total costs paid: 9588
+  B exit reasons: {'stop': 76, 'gap_stop': 0, 'time': 94}
+CONTROL random-entry (stage A basis, 1000 draws): p(random >= real) = 0.721  (real stage-A net -17927)
+SENSITIVITY slippage 0.00% (reported only, not used to choose):
+    B after costs                    n=  170 net=      -7798 PF=0.68 win=38% avgW=250 avgL=-229 maxDD=8103 (16.2%)
+SENSITIVITY slippage 0.10% (reported only, not used to choose):
+    B after costs                    n=  170 net=     -22164 PF=0.34 win=29% avgW=228 avgL=-276 maxDD=22164 (44.3%)
+GATES: {'net_pos': False, 'pf': False, 'costs2x_pos': False, 'dd': False, 'p': False} -> REJECTED
