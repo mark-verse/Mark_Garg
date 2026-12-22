@@ -1,0 +1,156 @@
+PORTFOLIO TRADES, 100 stocks 2021-2024 unless stated
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+Opening-range breakout           1138 |     18537   -22898   -54498    -58858 |    1.79      4.9    20.3 |  41% /  26%   |     310     -181  1.71  37%
+Gap fade 1%                      2583 |     98647   -29763  -106430    -37546 |    4.73     19.9    27.4 |  47% /  36%   |     353     -220  1.60  38%
+Gap fade 2%                      1809 |     83873   -23222   -83899    -23248 |    4.27     21.7    27.7 |  48% /  41%   |     382     -287  1.33  43%
+Gap fade 3%                      1049 |     64468   -12690   -50083      1695 |    4.10     30.5    29.7 |  48% /  43%   |     416     -309  1.35  43%
+Open = low/high                  2390 |     53818   -30438   -82228    -58848 |    2.79     10.6    22.2 |  27% /  14%   |     592     -124  4.77  17%
+ORB 2025-26 test (20 stocks)      170 |      1795    -4296    -9761    -12263 |    0.47      2.5    19.6 |  46% /  35%   |     246     -241  1.02  49%
+Big move (u60, 2021-26)           733 |     73054   -18422   -45461      9171 |    4.18     23.8    20.8 |  47% /  43%   |     595     -424  1.40  42%
+Big move (n40, 2021-26)           486 |     27758   -11769   -29870    -13880 |    2.08     14.1    21.2 |  47% /  42%   |     533     -435  1.23  45%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+Opening-range breakout            526   46% |     55 ( 10%) |   202 ( 38%) |        no target |     -129332   -137511      -8179 (15467)
+Gap fade 1%                      1020   39% |    183 ( 18%) |   531 ( 52%) |       151 ( 15%) |     -308734   -312067      -3334 (36623)
+Gap fade 2%                       632   35% |    121 ( 19%) |   273 ( 43%) |        58 (  9%) |     -255189   -256252      -1063 (32014)
+Gap fade 3%                       304   29% |     54 ( 18%) |   115 ( 38%) |        15 (  5%) |     -146265   -140721      +5544 (23489)
+Open = low/high                  1675   70% |    258 ( 15%) |  1149 ( 69%) |        no target |     -246911   -291745     -44834 (63306)
+ORB 2025-26 test (20 stocks)       76   45% |      6 (  8%) |    31 ( 41%) |        no target |      -23616    -23063       +553 (6012)
+Big move (u60, 2021-26)           290   40% |     46 ( 16%) |    97 ( 33%) |        no target |     -155772   -139633     +16139 (22798)
+Big move (n40, 2021-26)           196   40% |     22 ( 11%) |    54 ( 28%) |        no target |     -105632   -108511      -2880 (16169)
+
+cost detail (Rs)
+Opening-range breakout         brokerage=34710 stt=9540 exchange=2343 sebi=76 stamp=1145 gst=6683 slippage=22898
+Gap fade 1%                    brokerage=75273 stt=12410 exchange=3046 sebi=99 stamp=1487 gst=14115 slippage=29763
+Gap fade 2%                    brokerage=59457 stt=9683 exchange=2376 sebi=77 stamp=1160 gst=11144 slippage=23222
+Gap fade 3%                    brokerage=36079 stt=5294 exchange=1299 sebi=42 stamp=634 gst=6736 slippage=12690
+Open = low/high                brokerage=54429 stt=12685 exchange=3115 sebi=101 stamp=1522 gst=10376 slippage=30438
+ORB 2025-26 test (20 stocks)   brokerage=6119 stt=1790 exchange=440 sebi=14 stamp=215 gst=1183 slippage=4296
+Big move (u60, 2021-26)        brokerage=29289 stt=7683 exchange=1885 sebi=61 stamp=920 gst=5622 slippage=18422
+Big move (n40, 2021-26)        brokerage=19414 stt=4906 exchange=1204 sebi=39 stamp=588 gst=3718 slippage=11769
+
+EVERY SIGNAL (no portfolio limits)
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+Opening-range breakout           3134 |     37813   -91893  -201951   -256031 |    1.86      2.5    19.2 |  42% /  34%   |     304     -284  1.07  48%
+Gap fade 1%                     13031 |    501375  -352541  -818289   -669455 |    3.95      8.5    19.9 |  45% /  41%   |     441     -395  1.12  47%
+Gap fade 2%                      3649 |    140256   -74579  -211077   -145399 |    2.07     11.3    23.0 |  46% /  43%   |     493     -435  1.13  47%
+Gap fade 3%                      1531 |     41636   -21479   -79702    -59546 |    1.14     11.6    28.3 |  46% /  41%   |     429     -371  1.16  46%
+Open = low/high                 17090 |    408749  -504873 -1105194  -1201318 |    4.59      4.9    19.1 |  30% /  27%   |     575     -309  1.86  35%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+Opening-range breakout           1410   45% |    166 ( 12%) |   495 ( 35%) |        no target |     -494984   -539474     -44490 (29413)
+Gap fade 1%                      6423   49% |   1840 ( 29%) |  3729 ( 58%) |      1131 ( 18%) |    -2856735  -3213387    -356652 (146174)
+Gap fade 2%                      1425   39% |    279 ( 20%) |   595 ( 42%) |       116 (  8%) |     -799163   -855071     -55908 (67100)
+Gap fade 3%                       491   32% |     78 ( 16%) |   169 ( 34%) |        24 (  5%) |     -268361   -280662     -12301 (33380)
+Open = low/high                 11440   67% |   2914 ( 25%) |  7217 ( 63%) |        no target |    -3737981  -3806954     -68974 (173146)
+
+cost detail (Rs)
+Opening-range breakout         brokerage=125098 stt=38282 exchange=9403 sebi=306 stamp=4595 gst=24265 slippage=91893
+Gap fade 1%                    brokerage=516778 stt=146911 exchange=36076 sebi=1175 stamp=17625 gst=99725 slippage=352541
+Gap fade 2%                    brokerage=141498 stt=31083 exchange=7632 sebi=249 stamp=3728 gst=26888 slippage=74579
+Gap fade 3%                    brokerage=56778 stt=8952 exchange=2198 sebi=72 stamp=1074 gst=10629 slippage=21479
+Open = low/high                brokerage=683600 stt=210352 exchange=51664 sebi=1683 stamp=25245 gst=132650 slippage=504873
+
+ALL OTHER VARIANTS, portfolio
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+F_CONFIRM_G2                     1139 |     30311   -16693   -56031    -42413 |    2.39     10.9    26.1 |  55% /  46%   |     273     -305  0.90  53%
+F_CONFIRM_G3                      565 |     16304    -7296   -28066    -19059 |    1.79     13.4    29.1 |  54% /  47%   |     285     -316  0.90  53%
+F_IDIO_G2                        1531 |     75471   -20007   -73274    -17810 |    4.06     22.6    28.0 |  47% /  42%   |     399     -304  1.31  43%
+F_IDIO_G3                         849 |     58132    -9954   -40314      7864 |    4.10     35.0    30.3 |  48% /  44%   |     422     -313  1.35  43%
+F_MKT_G2                          557 |     26939    -6632   -24667     -4360 |    2.46     24.3    28.3 |  50% /  42%   |     359     -276  1.30  43%
+F_MKT_G3                          326 |     15544    -3924   -15445     -3824 |    1.82     23.7    29.6 |  49% /  43%   |     386     -315  1.23  45%
+F_TOP1_G2                         822 |     26458   -12863   -42944    -29348 |    1.92     12.3    26.0 |  47% /  43%   |     420     -380  1.10  48%
+F_TOP1_G3                         595 |     29498    -7441   -29024     -6968 |    2.60     23.8    29.4 |  49% /  44%   |     406     -343  1.19  46%
+G2_both_m0.5_f0.5                1672 |     44421   -21971   -78414    -55964 |    2.76     12.1    27.4 |  53% /  44%   |     282     -278  1.02  50%
+G2_both_m0.5_f1.0                1809 |     83873   -23222   -83899    -23248 |    4.27     21.7    27.7 |  48% /  41%   |     382     -287  1.33  43%
+G2_both_m1.0_f0.5                1755 |     26982   -15598   -68873    -57489 |    2.14     10.4    32.5 |  60% /  51%   |     167     -241  0.69  59%
+G2_both_m1.0_f1.0                1911 |     52571   -16913   -74841    -39183 |    3.51     18.6    32.5 |  55% /  49%   |     223     -254  0.88  53%
+G2_long_m0.5_f0.5                 724 |      9792   -10264   -35608    -36081 |    0.88      5.7    26.8 |  48% /  41%   |     297     -295  1.01  50%
+G2_long_m0.5_f1.0                 798 |     21907   -11367   -39220    -28679 |    1.55     11.6    26.7 |  42% /  37%   |     428     -305  1.40  42%
+G2_long_m1.0_f0.5                 739 |      5990    -6292   -28002    -28304 |    0.79      5.7    32.7 |  53% /  46%   |     164     -209  0.78  56%
+G2_long_m1.0_f1.0                 820 |     13709    -7068   -31399    -24759 |    1.45     11.6    32.7 |  48% /  42%   |     231     -219  1.05  49%
+G2_short_m0.5_f0.5               1104 |     38848   -16114   -53838    -31104 |    2.84     14.5    26.0 |  57% /  46%   |     290     -305  0.95  51%
+G2_short_m0.5_f1.0               1221 |     77971   -17320   -58900      1751 |    4.64     27.0    26.4 |  52% /  45%   |     396     -318  1.24  45%
+G2_short_m1.0_f0.5               1154 |     21926   -10911   -47630    -36615 |    2.00     12.1    32.2 |  64% /  54%   |     171     -268  0.64  61%
+G2_short_m1.0_f1.0               1284 |     45174   -12081   -52875    -19782 |    3.53     22.4    32.2 |  59% /  53%   |     225     -286  0.79  56%
+G3_both_m0.5_f0.5                 960 |     35762   -11637   -45955    -21830 |    2.82     18.4    29.7 |  53% /  46%   |     301     -300  1.00  50%
+G3_both_m0.5_f1.0                1049 |     64468   -12690   -50083      1695 |    4.10     30.5    29.7 |  48% /  43%   |     416     -309  1.35  43%
+G3_both_m1.0_f0.5                 954 |     20518    -6318   -28763    -14564 |    2.52     19.5    33.3 |  58% /  51%   |     156     -196  0.79  56%
+G3_both_m1.0_f1.0                1050 |     34114    -7013   -31913     -4812 |    3.47     29.2    33.3 |  53% /  48%   |     213     -203  1.05  49%
+G3_long_m0.5_f0.5                 424 |     11254    -5002   -20074    -13821 |    1.38     13.5    30.1 |  47% /  42%   |     305     -275  1.11  47%
+G3_long_m0.5_f1.0                 464 |     21326    -5491   -21995     -6160 |    1.98     23.3    30.1 |  41% /  38%   |     450     -291  1.55  39%
+G3_long_m1.0_f0.5                 420 |      5734    -2632   -12031     -8929 |    1.16     13.1    33.4 |  50% /  45%   |     156     -163  0.95  51%
+G3_long_m1.0_f1.0                 461 |      8281    -2925   -13360     -8004 |    1.28     17.0    33.4 |  44% /  40%   |     229     -181  1.27  44%
+G3_short_m0.5_f0.5                565 |     22975    -7348   -28138    -12511 |    2.26     18.7    29.0 |  57% /  49%   |     307     -343  0.89  53%
+G3_short_m0.5_f1.0                630 |     45250    -8181   -31300      5769 |    3.64     33.1    28.9 |  52% /  47%   |     417     -345  1.21  45%
+G3_short_m1.0_f0.5                564 |     14480    -3903   -17718     -7141 |    2.25     22.2    33.2 |  64% /  56%   |     157     -229  0.69  59%
+G3_short_m1.0_f1.0                635 |     26683    -4435   -20127      2121 |    3.55     36.0    33.2 |  59% /  53%   |     207     -224  0.92  52%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+F_CONFIRM_G2                      342   30% |     62 ( 18%) |   134 ( 39%) |        46 ( 13%) |     -147779   -161942     -14163 (28928)
+F_CONFIRM_G3                      136   24% |     18 ( 13%) |    39 ( 29%) |        11 (  8%) |      -67363    -70330      -2967 (14372)
+F_IDIO_G2                         512   33% |     97 ( 19%) |   205 ( 40%) |        36 (  7%) |     -224570   -229475      -4905 (30201)
+F_IDIO_G3                         231   27% |     44 ( 19%) |    84 ( 36%) |        12 (  5%) |     -116734   -110967      +5766 (21606)
+F_MKT_G2                          190   34% |     31 ( 16%) |    78 ( 41%) |        17 (  9%) |      -73591    -79975      -6384 (14205)
+F_MKT_G3                           96   29% |     11 ( 11%) |    30 ( 31%) |         2 (  2%) |      -45810    -53936      -8127 (10500)
+F_TOP1_G2                         271   33% |     56 ( 21%) |   113 ( 42%) |        17 (  6%) |     -148088   -141934      +6155 (24908)
+F_TOP1_G3                         172   29% |     33 ( 19%) |    68 ( 40%) |         4 (  2%) |      -92022    -86237      +5785 (18172)
+G2_both_m0.5_f0.5                 515   31% |    111 ( 22%) |   218 ( 42%) |        74 ( 14%) |     -216223   -221919      -5696 (29715)
+G2_both_m0.5_f1.0                 632   35% |    121 ( 19%) |   273 ( 43%) |        58 (  9%) |     -255189   -256252      -1063 (32014)
+G2_both_m1.0_f0.5                 248   14% |     25 ( 10%) |    56 ( 23%) |        19 (  8%) |     -129006   -134550      -5544 (15805)
+G2_both_m1.0_f1.0                 292   15% |     29 ( 10%) |    66 ( 23%) |        13 (  4%) |     -151112   -154800      -3688 (17037)
+G2_long_m0.5_f0.5                 211   29% |     36 ( 17%) |    83 ( 39%) |        27 ( 13%) |      -96281   -102480      -6199 (19290)
+G2_long_m0.5_f1.0                 270   34% |     46 ( 17%) |   106 ( 39%) |        29 ( 11%) |     -120262   -120141       +121 (21142)
+G2_long_m1.0_f0.5                  77   10% |      8 ( 10%) |    20 ( 26%) |         8 ( 10%) |      -40216    -44177      -3961 (8966)
+G2_long_m1.0_f1.0                  91   11% |     10 ( 11%) |    23 ( 25%) |         7 (  8%) |      -47612    -51177      -3565 (10338)
+G2_short_m0.5_f0.5                358   32% |     87 ( 24%) |   159 ( 44%) |        56 ( 16%) |     -158276   -159576      -1299 (26055)
+G2_short_m0.5_f1.0                440   36% |     91 ( 21%) |   199 ( 45%) |        38 (  9%) |     -189324   -186843      +2481 (28079)
+G2_short_m1.0_f0.5                194   17% |     20 ( 10%) |    43 ( 22%) |        14 (  7%) |     -101709   -103703      -1994 (14175)
+G2_short_m1.0_f1.0                232   18% |     25 ( 11%) |    56 ( 24%) |        11 (  5%) |     -121142   -119190      +1952 (14972)
+G3_both_m0.5_f0.5                 245   26% |     58 ( 24%) |    92 ( 38%) |        31 ( 13%) |     -121308   -114348      +6960 (20462)
+G3_both_m0.5_f1.0                 304   29% |     54 ( 18%) |   115 ( 38%) |        15 (  5%) |     -146265   -140721      +5544 (23489)
+G3_both_m1.0_f0.5                  98   10% |     10 ( 10%) |    15 ( 15%) |         8 (  8%) |      -50417    -50884       -467 (7907)
+G3_both_m1.0_f1.0                 110   10% |      8 (  7%) |    17 ( 15%) |         3 (  3%) |      -56793    -58845      -2052 (8859)
+G3_long_m0.5_f0.5                  96   23% |     16 ( 17%) |    29 ( 30%) |        10 ( 10%) |      -48080    -50093      -2013 (10724)
+G3_long_m0.5_f1.0                 126   27% |     14 ( 11%) |    35 ( 28%) |         6 (  5%) |      -61258    -67389      -6132 (13849)
+G3_long_m1.0_f0.5                  29    7% |      4 ( 14%) |     6 ( 21%) |         4 ( 14%) |      -14623    -13588      +1036 (3975)
+G3_long_m1.0_f1.0                  35    8% |      3 (  9%) |     6 ( 17%) |         2 (  6%) |      -17807    -19631      -1824 (5635)
+G3_short_m0.5_f0.5                162   29% |     46 ( 28%) |    68 ( 42%) |        25 ( 15%) |      -82838    -73876      +8962 (18195)
+G3_short_m0.5_f1.0                195   31% |     43 ( 22%) |    84 ( 43%) |        11 (  6%) |      -98476    -84640     +13835 (19559)
+G3_short_m1.0_f0.5                 73   13% |      8 ( 11%) |    11 ( 15%) |         6 (  8%) |      -37841    -37663       +178 (7353)
+G3_short_m1.0_f1.0                 80   13% |      7 (  9%) |    13 ( 16%) |         3 (  4%) |      -41580    -40175      +1405 (7664)
+
+cost detail (Rs)
+F_CONFIRM_G2                   brokerage=39117 stt=6957 exchange=1708 sebi=56 stamp=834 gst=7359 slippage=16693
+F_CONFIRM_G3                   brokerage=20127 stt=3041 exchange=747 sebi=24 stamp=365 gst=3762 slippage=7296
+F_IDIO_G2                      brokerage=52065 stt=8343 exchange=2047 sebi=67 stamp=1000 gst=9752 slippage=20007
+F_IDIO_G3                      brokerage=29171 stt=4154 exchange=1019 sebi=33 stamp=497 gst=5440 slippage=9954
+F_MKT_G2                       brokerage=17579 stt=2766 exchange=679 sebi=22 stamp=331 gst=3290 slippage=6632
+F_MKT_G3                       brokerage=11122 stt=1636 exchange=402 sebi=13 stamp=196 gst=2077 slippage=3924
+F_TOP1_G2                      brokerage=29946 stt=5361 exchange=1316 sebi=43 stamp=643 gst=5635 slippage=12863
+F_TOP1_G3                      brokerage=20866 stt=3103 exchange=761 sebi=25 stamp=372 gst=3897 slippage=7441
+G2_both_m0.5_f0.5              brokerage=55439 stt=9158 exchange=2248 sebi=73 stamp=1098 gst=10397 slippage=21971
+G2_both_m0.5_f1.0              brokerage=59457 stt=9683 exchange=2376 sebi=77 stamp=1160 gst=11144 slippage=23222
+G2_both_m1.0_f0.5              brokerage=50550 stt=6500 exchange=1596 sebi=52 stamp=780 gst=9396 slippage=15598
+G2_both_m1.0_f1.0              brokerage=54946 stt=7052 exchange=1731 sebi=56 stamp=845 gst=10212 slippage=16913
+G2_long_m0.5_f0.5              brokerage=25032 stt=4277 exchange=1050 sebi=34 stamp=513 gst=4701 slippage=10264
+G2_long_m0.5_f1.0              brokerage=27540 stt=4738 exchange=1163 sebi=38 stamp=568 gst=5173 slippage=11367
+G2_long_m1.0_f0.5              brokerage=20577 stt=2621 exchange=644 sebi=21 stamp=315 gst=3824 slippage=6292
+G2_long_m1.0_f1.0              brokerage=23067 stt=2946 exchange=723 sebi=24 stamp=353 gst=4286 slippage=7068
+G2_short_m0.5_f0.5             brokerage=37547 stt=6717 exchange=1649 sebi=54 stamp=805 gst=7065 slippage=16114
+G2_short_m0.5_f1.0             brokerage=41230 stt=7224 exchange=1772 sebi=58 stamp=865 gst=7751 slippage=17320
+G2_short_m1.0_f0.5             brokerage=34895 stt=4548 exchange=1117 sebi=36 stamp=545 gst=6489 slippage=10911
+G2_short_m1.0_f1.0             brokerage=38752 stt=5038 exchange=1236 sebi=40 stamp=604 gst=7205 slippage=12081
+G3_both_m0.5_f0.5              brokerage=33111 stt=4852 exchange=1191 sebi=39 stamp=582 gst=6181 slippage=11637
+G3_both_m0.5_f1.0              brokerage=36079 stt=5294 exchange=1299 sebi=42 stamp=634 gst=6736 slippage=12690
+G3_both_m1.0_f0.5              brokerage=21208 stt=2634 exchange=647 sebi=21 stamp=316 gst=3938 slippage=6318
+G3_both_m1.0_f1.0              brokerage=23528 stt=2926 exchange=718 sebi=23 stamp=350 gst=4368 slippage=7013
+G3_long_m0.5_f0.5              brokerage=14505 stt=2085 exchange=512 sebi=17 stamp=250 gst=2706 slippage=5002
+G3_long_m0.5_f1.0              brokerage=15886 stt=2290 exchange=562 sebi=18 stamp=274 gst=2964 slippage=5491
+G3_long_m1.0_f0.5              brokerage=8876 stt=1097 exchange=269 sebi=9 stamp=132 gst=1648 slippage=2632
+G3_long_m1.0_f1.0              brokerage=9855 stt=1220 exchange=299 sebi=10 stamp=146 gst=1830 slippage=2925
+G3_short_m0.5_f0.5             brokerage=20162 stt=3064 exchange=752 sebi=24 stamp=367 gst=3769 slippage=7348
+G3_short_m0.5_f1.0             brokerage=22422 stt=3413 exchange=837 sebi=27 stamp=409 gst=4192 slippage=8181
+G3_short_m1.0_f0.5             brokerage=13058 stt=1628 exchange=399 sebi=13 stamp=195 gst=2425 slippage=3903
+G3_short_m1.0_f1.0             brokerage=14832 stt=1851 exchange=454 sebi=15 stamp=221 gst=2754 slippage=4435
+other variants: 32 | gross > 0: 32 | net > 0: 5 | gross t >= 2: 21

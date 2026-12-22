@@ -1,0 +1,112 @@
+S14: registered schedule
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+MOM126_F0 2017-21                  90 |     24060    -1430    -5396     17234 |    1.08    341.8    97.0 |  22% /  22%   |    2755     -541  5.09  16%
+MOM126_F1 2017-21                  86 |     12719    -1348    -5115      6256 |    0.61    190.2    96.7 |  20% /  20%   |    2564     -541  4.74  17%
+MOM252_F0 2017-21                  73 |     33356    -1166    -4388     27802 |    1.30    588.1    97.9 |  21% /  19%   |    4210     -528  7.98  11%
+MOM252_F1 2017-21                  67 |     29130    -1062    -4011     24058 |    1.20    563.2    98.1 |  25% /  22%   |    3388     -515  6.58  13%
+BRK_F0 2017-21                    195 |     -1552    -3026   -11543    -16120 |   -0.15    -10.2    96.1 |  33% /  30%   |     742     -432  1.72  37%
+BRK_F1 2017-21                    178 |     -2890    -2764   -10540    -16193 |   -0.33    -20.9    96.0 |  34% /  30%   |     683     -428  1.60  39%
+REV_F0 2017-21                    941 |     20624   -14623   -55744    -49744 |    1.95     28.2    96.3 |  64% /  49%   |     179     -274  0.65  60%
+REV_F1 2017-21                    823 |     13698   -12779   -48733    -47815 |    1.45     21.4    96.3 |  64% /  48%   |     173     -272  0.64  61%
+PULL_F0 2017-21                   550 |      7298    -8708   -32951    -34360 |    0.55     16.8    95.7 |  49% /  41%   |     390     -375  1.04  49%
+PULL_F1 2017-21                   499 |      4747    -7929   -29961    -33143 |    0.37     12.0    95.5 |  49% /  41%   |     385     -381  1.01  50%
+DRIFT10_F0 2017-21                421 |     33273    -6637   -25151      1484 |    2.06    100.6    96.1 |  42% /  39%   |     730     -460  1.59  39%
+DRIFT10_F1 2017-21                347 |     30607    -5473   -20736      4398 |    2.06    112.3    96.2 |  44% /  39%   |     716     -446  1.60  38%
+DRIFT40_F0 2017-21                202 |     20085    -3224   -12156      4705 |    1.23    125.2    95.9 |  31% /  30%   |    1331     -542  2.45  29%
+DRIFT40_F1 2017-21                164 |      7207    -2597    -9824     -5214 |    0.51     55.6    95.8 |  27% /  27%   |    1330     -531  2.50  29%
+MOM126_F0 2022-24                  59 |     19359     -932    -3525     14902 |    1.01    423.2    97.4 |  25% /  25%   |    2513     -518  4.85  17%
+MOM252_F0 2022-24                  49 |      8490     -760    -2897      4834 |    0.92    225.6    97.2 |  24% /  24%   |    1952     -502  3.89  20%
+MOM252_F1 2022-24                  46 |      -533     -693    -2676     -3902 |   -0.07    -15.3    96.9 |  17% /  17%   |    1941     -511  3.80  21%
+MOM126_F0 2025-26                  48 |    -10514     -696    -2732    -13942 |   -2.75   -297.4    97.0 |  19% /  17%   |     710     -491  1.45  41%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+MOM126_F0 2017-21                  70   78% |     21 ( 30%) |    52 ( 74%) |        no target |      -37866    -27614     +10253 (51304)
+MOM126_F1 2017-21                  69   80% |     17 ( 25%) |    52 ( 75%) |        no target |      -37329    -19002     +18327 (49997)
+MOM252_F0 2017-21                  57   78% |     19 ( 33%) |    43 ( 75%) |        no target |      -30775     -2324     +28451 (35363)
+MOM252_F1 2017-21                  49   73% |     16 ( 33%) |    35 ( 71%) |        no target |      -26355    -12797     +13558 (21604)
+BRK_F0 2017-21                    185   95% |     84 ( 45%) |   144 ( 78%) |        no target |      -26474    -17925      +8550 (34427)
+BRK_F1 2017-21                    169   95% |     78 ( 46%) |   131 ( 78%) |        no target |      -22769        91     +22860 (31825)
+REV_F0 2017-21                    184   20% |     17 (  9%) |    36 ( 20%) |        no target |     -100257    -98946      +1311 (17290)
+REV_F1 2017-21                    164   20% |     17 ( 10%) |    32 ( 20%) |        no target |      -88651    -71149     +17502 (11229)
+PULL_F0 2017-21                   172   31% |     25 ( 15%) |    52 ( 30%) |        no target |      -95910    -91025      +4885 (19445)
+PULL_F1 2017-21                   160   32% |     22 ( 14%) |    49 ( 31%) |        no target |      -89946    -85811      +4135 (19237)
+DRIFT10_F0 2017-21                195   46% |     34 ( 17%) |    82 ( 42%) |        no target |     -107276   -116839      -9564 (26224)
+DRIFT10_F1 2017-21                152   44% |     23 ( 15%) |    56 ( 37%) |        no target |      -83881    -94533     -10652 (19200)
+DRIFT40_F0 2017-21                136   67% |     37 ( 27%) |    87 ( 64%) |        no target |      -75221    -98697     -23476 (40853)
+DRIFT40_F1 2017-21                113   69% |     30 ( 27%) |    71 ( 63%) |        no target |      -62312    -79506     -17194 (35589)
+MOM126_F0 2022-24                  43   73% |     11 ( 26%) |    30 ( 70%) |        no target |      -22622    -19249      +3373 (20739)
+MOM252_F0 2022-24                  35   71% |      8 ( 23%) |    25 ( 71%) |        no target |      -18250    -13729      +4520 (33962)
+MOM252_F1 2022-24                  38   83% |      6 ( 16%) |    25 ( 66%) |        no target |      -19432    -33157     -13725 (34666)
+MOM126_F0 2025-26                  37   77% |     15 ( 41%) |    27 ( 73%) |        no target |      -19199     18913     +38112 (26225)
+
+cost detail (Rs)
+MOM126_F0 2017-21              brokerage=1426 stt=1430 exchange=44 sebi=1 stamp=106 gst=589 dp=1800 slippage=1430
+MOM126_F1 2017-21              brokerage=1344 stt=1348 exchange=41 sebi=1 stamp=100 gst=559 dp=1720 slippage=1348
+MOM252_F0 2017-21              brokerage=1162 stt=1166 exchange=36 sebi=1 stamp=85 gst=479 dp=1460 slippage=1166
+MOM252_F1 2017-21              brokerage=1060 stt=1062 exchange=33 sebi=1 stamp=78 gst=438 dp=1340 slippage=1062
+BRK_F0 2017-21                 brokerage=3029 stt=3026 exchange=93 sebi=3 stamp=227 gst=1264 dp=3900 slippage=3026
+BRK_F1 2017-21                 brokerage=2766 stt=2764 exchange=85 sebi=3 stamp=208 gst=1154 dp=3560 slippage=2764
+REV_F0 2017-21                 brokerage=14636 stt=14623 exchange=449 sebi=15 stamp=1096 gst=6105 dp=18820 slippage=14623
+REV_F1 2017-21                 brokerage=12792 stt=12779 exchange=392 sebi=13 stamp=959 gst=5338 dp=16460 slippage=12779
+PULL_F0 2017-21                brokerage=8715 stt=8708 exchange=267 sebi=9 stamp=653 gst=3598 dp=11000 slippage=8708
+PULL_F1 2017-21                brokerage=7935 stt=7929 exchange=243 sebi=8 stamp=595 gst=3270 dp=9980 slippage=7929
+DRIFT10_F0 2017-21             brokerage=6639 stt=6637 exchange=204 sebi=7 stamp=496 gst=2749 dp=8420 slippage=6637
+DRIFT10_F1 2017-21             brokerage=5474 stt=5473 exchange=168 sebi=5 stamp=409 gst=2266 dp=6940 slippage=5473
+DRIFT40_F0 2017-21             brokerage=3224 stt=3224 exchange=99 sebi=3 stamp=241 gst=1326 dp=4040 slippage=3224
+DRIFT40_F1 2017-21             brokerage=2598 stt=2597 exchange=80 sebi=3 stamp=195 gst=1073 dp=3280 slippage=2597
+MOM126_F0 2022-24              brokerage=930 stt=932 exchange=29 sebi=1 stamp=69 gst=385 dp=1180 slippage=932
+MOM252_F0 2022-24              brokerage=760 stt=760 exchange=23 sebi=1 stamp=56 gst=317 dp=980 slippage=760
+MOM252_F1 2022-24              brokerage=694 stt=693 exchange=21 sebi=1 stamp=52 gst=294 dp=920 slippage=693
+MOM126_F0 2025-26              brokerage=699 stt=696 exchange=21 sebi=1 stamp=53 gst=303 dp=960 slippage=696
+
+S16: all 21 start days pooled, then divided by 21 for the rupee columns below (overlapping, so not 21 independent samples)
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+M126 stop 6% 2017-2026           3751 |     61556    -2825   -10673     48058 |    1.71    444.6    97.5 |  23% /  22%   |    3119     -527  5.92  14%
+M126 stop 10% 2017-2026          2899 |     43558    -1284    -6391     35884 |    1.93    700.6   123.4 |  34% /  33%   |    1744     -467  3.74  21%
+M252 stop 6% 2017-2026           2786 |     71909    -2107    -7950     61852 |    2.53    705.2    98.6 |  24% /  24%   |    3630     -534  6.80  13%
+M252 stop 10% 2017-2026          2266 |     35527     -988    -4976     29562 |    2.17    744.1   124.9 |  33% /  32%   |    1830     -473  3.87  21%
+R126 stop 6% 2017-2026           3522 |     66380    -2619    -9944     53817 |    1.51    519.1    98.2 |  24% /  23%   |    3047     -509  5.98  14%
+R126 stop 10% 2017-2026          2834 |     44173    -1250    -6238     36685 |    1.82    731.0   123.9 |  34% /  31%   |    1825     -441  4.14  19%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+M126 stop 6% 2017-2026           2849   76% |   1091 ( 38%) |  2175 ( 76%) |        no target |      -72815      1975     +74790 (11568)
+M126 stop 10% 2017-2026          1773   61% |    470 ( 27%) |  1052 ( 59%) |        no target |      -41899    -23602     +18297 (4553)
+M252 stop 6% 2017-2026           2111   76% |    817 ( 39%) |  1527 ( 72%) |        no target |      -53377     21421     +74798 (13176)
+M252 stop 10% 2017-2026          1427   63% |    411 ( 29%) |   814 ( 57%) |        no target |      -33479     -9283     +24196 (5400)
+R126 stop 6% 2017-2026           2568   73% |    877 ( 34%) |  1807 ( 70%) |        no target |      -64362      6791     +71153 (10328)
+R126 stop 10% 2017-2026          1617   57% |    344 ( 21%) |   836 ( 52%) |        no target |      -38241    -23076     +15165 (3735)
+
+cost detail (Rs)
+M126 stop 6% 2017-2026         brokerage=2813 stt=2825 exchange=87 sebi=3 stamp=208 gst=1165 dp=3572 slippage=2825
+M126 stop 10% 2017-2026        brokerage=1447 stt=1284 exchange=39 sebi=1 stamp=93 gst=765 dp=2761 slippage=1284
+M252 stop 6% 2017-2026         brokerage=2102 stt=2107 exchange=65 sebi=2 stamp=153 gst=868 dp=2653 slippage=2107
+M252 stop 10% 2017-2026        brokerage=1130 stt=988 exchange=30 sebi=1 stamp=72 gst=597 dp=2158 slippage=988
+R126 stop 6% 2017-2026         brokerage=2608 stt=2619 exchange=80 sebi=3 stamp=192 gst=1088 dp=3354 slippage=2619
+R126 stop 10% 2017-2026        brokerage=1412 stt=1250 exchange=38 sebi=1 stamp=91 gst=747 dp=2699 slippage=1250
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+M126 stop 6% 2011-2015           1920 |     20825    -1486    -5561     13778 |    1.35    283.9    96.1 |  19% /  19%   |    3192     -551  5.79  15%
+M126 stop 10% 2011-2015          1467 |     14906     -677    -3262     10967 |    0.81    449.7   118.8 |  30% /  30%   |    1705     -502  3.40  23%
+M252 stop 6% 2011-2015           1538 |     10410    -1172    -4413      4825 |    1.32    178.9    96.0 |  17% /  17%   |    3033     -532  5.70  15%
+M252 stop 10% 2011-2015          1045 |     10325     -468    -2306      7551 |    1.48    449.9   120.9 |  31% /  30%   |    1652     -493  3.35  23%
+R126 stop 6% 2011-2015           1695 |     12004    -1287    -4855      5862 |    1.05    188.0    96.2 |  25% /  24%   |    1976     -537  3.68  21%
+R126 stop 10% 2011-2015          1327 |      9787     -596    -2924      6267 |    1.45    333.3   119.9 |  37% /  36%   |    1158     -493  2.35  30%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+M126 stop 6% 2011-2015           1524   79% |    477 ( 31%) |  1171 ( 77%) |        no target |      -40673    -14369     +26304 (9069)
+M126 stop 10% 2011-2015           939   64% |    247 ( 26%) |   556 ( 59%) |        no target |      -23744    -15055      +8689 (3104)
+M252 stop 6% 2011-2015           1238   80% |    529 ( 43%) |  1067 ( 86%) |        no target |      -32111     -3158     +28953 (6374)
+M252 stop 10% 2011-2015           682   65% |    214 ( 31%) |   469 ( 69%) |        no target |      -16783     -9445      +7338 (2654)
+R126 stop 6% 2011-2015           1248   74% |    541 ( 43%) |   978 ( 78%) |        no target |      -32605       850     +33455 (6743)
+R126 stop 10% 2011-2015           783   59% |    309 ( 39%) |   533 ( 68%) |        no target |      -19524     -2641     +16883 (3227)
+
+cost detail (Rs)
+M126 stop 6% 2011-2015         brokerage=1484 stt=1486 exchange=46 sebi=1 stamp=110 gst=605 dp=1829 slippage=1486
+M126 stop 10% 2011-2015        brokerage=730 stt=677 exchange=21 sebi=1 stamp=50 gst=387 dp=1397 slippage=677
+M252 stop 6% 2011-2015         brokerage=1170 stt=1172 exchange=36 sebi=1 stamp=87 gst=481 dp=1465 slippage=1172
+M252 stop 10% 2011-2015        brokerage=518 stt=468 exchange=14 sebi=0 stamp=34 gst=275 dp=995 slippage=468
+R126 stop 6% 2011-2015         brokerage=1287 stt=1287 exchange=40 sebi=1 stamp=96 gst=530 dp=1614 slippage=1287
+R126 stop 10% 2011-2015        brokerage=653 stt=596 exchange=18 sebi=1 stamp=44 gst=348 dp=1264 slippage=596
+design M126 stop 6%: holding instead was better in 21/21 schedules (min 38966, max 118990); median held result -398; worse than the stop in 44% of stops; worst -67% (PCJEWELLER, Rs -5578); held loss beyond 20%: 16%; held loss over Rs 1,000: 29%
+design M126 stop 10%: holding instead was better in 21/21 schedules (min 6973, max 27364); median held result -414; worse than the stop in 46% of stops; worst -84% (CCAVENUE, Rs -4176); held loss beyond 20%: 23%; held loss over Rs 1,000: 18%
+unseen M126 stop 6%: holding instead was better in 21/21 schedules (min 9110, max 47059); median held result -599; worse than the stop in 52% of stops; worst -81% (GITANJALI, Rs -6511); held loss beyond 20%: 16%; held loss over Rs 1,000: 32%
+unseen M126 stop 10%: holding instead was better in 21/21 schedules (min 3804, max 17437); median held result -451; worse than the stop in 43% of stops; worst -85% (GITANJALI, Rs -3923); held loss beyond 20%: 20%; held loss over Rs 1,000: 19%

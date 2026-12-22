@@ -1,0 +1,101 @@
+
+== nifty (option bp are of the maximum loss; futures are one lot per leg)
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+NIFTY put spread to Dec 2025       58 |     18660    -8647    -2958      7055 |    5.17    477.2   296.8 |  97% /  95%   |     192    -1172  0.16  86%
+  with VIX filter to Dec 2025      32 |     10230    -3533    -1598      5099 |    7.99    448.1   224.8 | 100% / 100%   |     159        0   nan   0%
+  with 3x-credit stop to Dec 2025     58 |      7181   -14513    -3641    -10972 |    1.29    183.7   464.2 |  81% /  79%   |     187    -1631  0.11  90%
+NIFTY put spread 2026              49 |     -2837   -11039    -2693    -16569 |   -0.21    -94.3   456.4 |  90% /  88%   |     318    -5040  0.06  94%
+  with VIX filter 2026             17 |      1271    -2882     -887     -2498 |    0.18    120.3   356.9 |  94% /  88%   |     263    -3222  0.08  92%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+NIFTY put spread to Dec 2025   no stop-loss exits
+  with VIX filter to Dec 2025  no stop-loss exits
+  with 3x-credit stop to Dec 2025     12   21% |      9 ( 75%) |     9 ( 75%) |        no target |      -19570     -1543     +18027 (13553)
+NIFTY put spread 2026          no stop-loss exits
+  with VIX filter 2026         no stop-loss exits
+
+cost detail (Rs)
+NIFTY put spread to Dec 2025   brokerage=2320 stt=147 exchange=60 sebi=0 stamp=2 gst=428 slippage=8647
+  with VIX filter to Dec 2025  brokerage=1280 stt=58 exchange=25 sebi=0 stamp=1 gst=235 slippage=3533
+  with 3x-credit stop to Dec 2025 brokerage=2800 stt=212 exchange=102 sebi=0 stamp=4 gst=522 slippage=14513
+NIFTY put spread 2026          brokerage=1960 stt=286 exchange=77 sebi=0 stamp=3 gst=367 slippage=11039
+  with VIX filter 2026         brokerage=680 stt=60 exchange=20 sebi=0 stamp=1 gst=126 slippage=2882
+
+== all is (option bp are of the maximum loss; futures are one lot per leg)
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+All-stock option spreads to Dec 2025     59 |      7141   -81226    -6499    -80584 |    0.72    141.9  1743.2 |  69% /  22%   |     324    -1843  0.18  85%
+  with 60% stop to Dec 2025        53 |      1702   -80178    -5923    -84398 |    0.15     37.8  1913.6 |  68% /  21%   |     394    -2113  0.19  84%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+All-stock option spreads to Dec 2025 no stop-loss exits
+  with 60% stop to Dec 2025         6   11% |      0 (  0%) |     0 (  0%) |        no target |      -44815    -34592     +10223 (12871)
+
+cost detail (Rs)
+All-stock option spreads to Dec 2025 brokerage=4720 stt=569 exchange=293 sebi=1 stamp=14 gst=902 slippage=81226
+  with 60% stop to Dec 2025    brokerage=4240 stt=562 exchange=291 sebi=1 stamp=14 gst=816 slippage=80178
+
+== all oos (option bp are of the maximum loss; futures are one lot per leg)
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+All-stock option spreads 2026      47 |     -1712   -73406    -5307    -80425 |   -0.12    -42.9  1972.1 |  70% /  36%   |     280    -2840  0.10  91%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+All-stock option spreads 2026  no stop-loss exits
+
+cost detail (Rs)
+All-stock option spreads 2026  brokerage=3760 stt=531 exchange=276 sebi=1 stamp=13 gst=727 slippage=73406
+
+== fut is (option bp are of the maximum loss; futures are one lot per leg)
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+Futures REV1 2025                 814 |      2695  -351761  -368516   -717582 |    0.00      0.0    12.3 |  51% /  49%   |   15814   -16776  0.94  51%
+Futures REV5 2025                 476 |    419985  -206707  -216543     -3265 |    0.76     12.2    12.3 |  52% /  51%   |   18747   -19897  0.94  51%
+Futures MOM20 2025                234 |    483196  -104577  -109297    269322 |    0.55     27.9    12.4 |  51% /  50%   |   34565   -32840  1.05  49%
+Futures MOM60 2025                114 |    -78430   -52037   -54194   -184661 |   -0.11     -9.1    12.3 |  47% /  46%   |   47938   -44679  1.07  48%
+Futures OIPRICE 2025              474 |   -160179  -207643  -217188   -585010 |   -0.28     -4.6    12.3 |  50% /  49%   |   19127   -20920  0.91  52%
+Futures BASIS 2025                476 |   -590979  -212877  -222090  -1025946 |   -0.97    -16.7    12.3 |  48% /  47%   |   19488   -21232  0.92  52%
+Futures LOWVOL 2025               114 |    150840   -64269   -65728     20843 |    0.39     14.2    12.3 |  53% /  51%   |   47106   -48417  0.97  51%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+Futures REV1 2025              no stop-loss exits
+Futures REV5 2025              no stop-loss exits
+Futures MOM20 2025             no stop-loss exits
+Futures MOM60 2025             no stop-loss exits
+Futures OIPRICE 2025           no stop-loss exits
+Futures BASIS 2025             no stop-loss exits
+Futures LOWVOL 2025            no stop-loss exits
+
+cost detail (Rs)
+Futures REV1 2025              brokerage=32560 stt=293047 exchange=20285 sebi=1173 stamp=11729 gst=9723 slippage=351761
+Futures REV5 2025              brokerage=19040 stt=172309 exchange=11920 sebi=689 stamp=6888 gst=5697 slippage=206707
+Futures MOM20 2025             brokerage=9360 stt=87242 exchange=6031 sebi=349 stamp=3482 gst=2833 slippage=104577
+Futures MOM60 2025             brokerage=4560 stt=43332 exchange=3001 sebi=173 stamp=1736 gst=1392 slippage=52037
+Futures OIPRICE 2025           brokerage=18960 stt=172944 exchange=11974 sebi=692 stamp=6925 gst=5693 slippage=207643
+Futures BASIS 2025             brokerage=19040 stt=177196 exchange=12276 sebi=710 stamp=7104 gst=5765 slippage=212877
+Futures LOWVOL 2025            brokerage=4560 stt=53579 exchange=3706 sebi=214 stamp=2141 gst=1526 slippage=64269
+
+== fut oos (option bp are of the maximum loss; futures are one lot per leg)
+strategy                       trades |     GROSS slippage  charges       NET | gross t gross bp cost bp | win gross/net | avg win avg loss ratio need
+Futures REV1 2026                 942 |    712198  -434493  -452364   -174660 |    0.73      9.8    12.2 |  51% /  49%   |   19568   -19118  1.02  49%
+Futures REV5 2026                 560 |  -2152551  -254741  -264966  -2672258 |   -2.55    -50.8    12.3 |  47% /  46%   |   23596   -28489  0.83  55%
+Futures MOM20 2026                270 |    910622  -123227  -128599    658796 |    0.91     44.5    12.3 |  53% /  53%   |   36872   -35758  1.03  49%
+Futures MOM60 2026                130 |   1388902   -65208   -67661   1256033 |    1.47    128.8    12.3 |  60% /  59%   |   60119   -63644  0.94  51%
+Futures OIPRICE 2026              560 |   -181444  -258743  -269195   -709381 |   -0.24     -4.2    12.3 |  49% /  48%   |   24694   -25437  0.97  51%
+Futures BASIS 2026                562 |   -273890  -257836  -268415   -800141 |   -0.33     -6.4    12.3 |  50% /  49%   |   24099   -25533  0.94  51%
+Futures LOWVOL 2026               131 |   -431881   -72260   -73888   -578029 |   -0.40    -35.6    12.1 |  49% /  47%   |   54851   -56056  0.98  51%
+
+strategy                        stops share | winner if held | back to entry | target hit later | stopped P&L   if held difference (+/- 2se)
+Futures REV1 2026              no stop-loss exits
+Futures REV5 2026              no stop-loss exits
+Futures MOM20 2026             no stop-loss exits
+Futures MOM60 2026             no stop-loss exits
+Futures OIPRICE 2026           no stop-loss exits
+Futures BASIS 2026             no stop-loss exits
+Futures LOWVOL 2026            no stop-loss exits
+
+cost detail (Rs)
+Futures REV1 2026              brokerage=37680 stt=362147 exchange=25056 sebi=1448 stamp=14480 gst=11553 slippage=434493
+Futures REV5 2026              brokerage=22400 stt=211682 exchange=14690 sebi=849 stamp=8515 gst=6829 slippage=254741
+Futures MOM20 2026             brokerage=10800 stt=102886 exchange=7106 sebi=411 stamp=4100 gst=3297 slippage=123227
+Futures MOM60 2026             brokerage=5200 stt=54671 exchange=3760 sebi=217 stamp=2160 gst=1652 slippage=65208
+Futures OIPRICE 2026           brokerage=22400 stt=215509 exchange=14921 sebi=862 stamp=8629 gst=6873 slippage=258743
+Futures BASIS 2026             brokerage=22480 stt=214730 exchange=14869 sebi=859 stamp=8600 gst=6877 slippage=257836
+Futures LOWVOL 2026            brokerage=5240 stt=60090 exchange=4167 sebi=241 stamp=2414 gst=1737 slippage=72260
