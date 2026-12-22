@@ -1,0 +1,11 @@
+== test ('2025-01-01', '2026-12-18') stocks=60 signals=643 on 262 days
+  A standard                         n= 262 gross=    3929 costs=  16392 net=  -12463 PF=0.80 win=41% avgW=466 avgL=-408 DD=30.8% netbp=-11.0
+  B flat Rs 20                       n= 262 gross=    3929 costs=  16393 net=  -12464 PF=0.80 win=41% avgW=466 avgL=-408 DD=30.8% netbp=-11.0
+  2x costs                           n= 262 gross=    3929 costs=  32785 net=  -28855 PF=0.60 win=39% avgW=425 avgL=-457 DD=63.0% netbp=-25.4
+  report: 0.03% brokerage            n= 262 gross=    3929 costs=  12061 net=   -8132 PF=0.87 win=42% avgW=479 avgL=-394 DD=22.3% netbp=-7.2
+  report: up to 2x cash              n= 262 gross=    4299 costs=  16841 net=  -12542 PF=0.81 win=42% avgW=502 avgL=-439 DD=31.2% netbp=-9.9
+  report: slippage 0.10%             n= 262 gross=  -12739 costs=  16391 net=  -29130 PF=0.60 win=38% avgW=429 avgL=-445 DD=63.6% netbp=-25.7
+  by year: {'2025': (118, -948), '2026': (144, -11515)} | long/short: [-9285, -3178] | exits: {'gap_stop': 1, 'time': 161, 'stop': 100}
+  top stocks: [('ADANIGREEN', 2804), ('BAJFINANCE', 2095), ('BSE', 2013), ('HDFCAMC', 1903)] | net without 5 best trades: -21081
+  coin-flip direction control: p=0.066, average random net=-23614
+  GATES: {'A': False, 'B': False, 'x2': False, 'p': False}

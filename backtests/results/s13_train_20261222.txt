@@ -1,0 +1,28 @@
+== train ('2021-01-01', '2023-12-31') stocks=60 signals=621 on 342 days
+-- s0.5_k1
+  A standard                         n= 340 gross=   41018 costs=  21048 net=   19970 PF=1.25 win=44% avgW=673 avgL=-426 DD=11.3% netbp=14.1
+  B flat Rs 20                       n= 340 gross=   41018 costs=  21068 net=   19951 PF=1.25 win=44% avgW=673 avgL=-426 DD=11.3% netbp=14.1
+-- s0.5_k2
+  A standard                         n= 478 gross=   34447 costs=  26614 net=    7834 PF=1.11 win=42% avgW=406 avgL=-269 DD=16.6% netbp=6.8
+  B flat Rs 20                       n= 478 gross=   34447 costs=  26649 net=    7798 PF=1.11 win=42% avgW=406 avgL=-269 DD=16.6% netbp=6.8
+-- s1.0_k1
+  A standard                         n= 293 gross=   17732 costs=  15918 net=    1814 PF=1.04 win=45% avgW=351 avgL=-280 DD=12.3% netbp=2.5
+  B flat Rs 20                       n= 293 gross=   17732 costs=  16371 net=    1361 PF=1.03 win=45% avgW=352 avgL=-280 DD=12.9% netbp=1.9
+-- s1.0_k2
+  A standard                         n= 410 gross=   17526 costs=  21913 net=   -4387 PF=0.92 win=44% avgW=296 avgL=-255 DD=25.0% netbp=-4.9
+  B flat Rs 20                       n= 410 gross=   17526 costs=  22525 net=   -4999 PF=0.91 win=44% avgW=296 avgL=-256 DD=25.8% netbp=-5.6
+SELECTED s0.5_k1
+  A standard                         n= 340 gross=   41018 costs=  21048 net=   19970 PF=1.25 win=44% avgW=673 avgL=-426 DD=11.3% netbp=14.1
+  B flat Rs 20                       n= 340 gross=   41018 costs=  21068 net=   19951 PF=1.25 win=44% avgW=673 avgL=-426 DD=11.3% netbp=14.1
+  2x costs                           n= 340 gross=   41018 costs=  42096 net=   -1078 PF=0.99 win=42% avgW=638 avgL=-474 DD=24.1% netbp=-0.8
+  report: 0.03% brokerage            n= 340 gross=   41018 costs=  15027 net=   25991 PF=1.33 win=46% avgW=665 avgL=-423 DD=10.4% netbp=18.4
+  report: up to 2x cash              n= 340 gross=   47941 costs=  21610 net=   26331 PF=1.31 win=44% avgW=744 avgL=-449 DD=10.3% netbp=16.8
+  report: slippage 0.10%             n= 340 gross=   24095 costs=  21045 net=    3050 PF=1.03 win=42% avgW=647 avgL=-454 DD=20.0% netbp=2.2
+  by year: {'2021': (93, 3355), '2022': (102, 10085), '2023': (145, 6531)} | long/short: [18597, 1374] | exits: {'time': 206, 'gap_stop': 6, 'stop': 128}
+  top stocks: [('ADANIPORTS', 4278), ('ETERNAL', 3998), ('APOLLOHOSP', 3609), ('ICICIBANK', 3068)] | net without 5 best trades: 6788
+  random entry time control: p=0.233, average random net=14629
+  GATES: {'A': False, 'B': False, 'x2': np.False_, 'p': False}
+
+real	0m40.103s
+user	0m39.289s
+sys	0m0.930s

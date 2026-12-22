@@ -1,0 +1,11 @@
+== 2024 ('2024-01-01', '2024-12-31') stocks=60 signals=257 on 131 days
+  A standard                         n= 131 gross=    9685 costs=   8021 net=    1664 PF=1.05 win=43% avgW=636 avgL=-453 DD=13.0% netbp=3.2
+  B flat Rs 20                       n= 131 gross=    9685 costs=   8037 net=    1648 PF=1.05 win=43% avgW=636 avgL=-453 DD=13.0% netbp=3.2
+  2x costs                           n= 131 gross=    9685 costs=  16042 net=   -6357 PF=0.84 win=40% avgW=609 avgL=-495 DD=16.8% netbp=-12.2
+  report: 0.03% brokerage            n= 131 gross=    9685 costs=   5549 net=    4135 PF=1.13 win=44% avgW=642 avgL=-439 DD=12.1% netbp=7.9
+  report: up to 2x cash              n= 131 gross=   11856 costs=   8149 net=    3707 PF=1.11 win=43% avgW=692 avgL=-467 DD=13.8% netbp=6.6
+  report: slippage 0.10%             n= 131 gross=    -530 costs=   8017 net=   -8547 PF=0.77 win=40% avgW=564 avgL=-480 DD=19.7% netbp=-16.4
+  by year: {'2024': (131, 1664)} | long/short: [-112, 1776] | exits: {'stop': 52, 'time': 76, 'gap_stop': 3}
+  top stocks: [('AMBUJACEM', 3813), ('HINDZINC', 3023), ('BSE', 1674), ('BRITANNIA', 1392)] | net without 5 best trades: -10967
+  coin-flip direction control: p=0.107, average random net=-6461
+  GATES: {'A': False, 'B': False, 'x2': False, 'p': False}

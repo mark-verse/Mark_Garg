@@ -93,3 +93,7 @@ Brokerage fixed at the standard Angel One rate (lower of Rs 20 or 0.1%, min Rs 5
 
 ## Data check (2026-12-22, 63 stocks, 33.9M minute bars)
 13 bars are impossible (open outside the high/low range, or high < low), one per stock in 13 stocks, all at 09:15, mostly 2023-03-03 plus JIOFIN's listing day 2023-08-21. AXISBANK and BANKBARODA (one bar each) are in the 20 tested stocks; the effect on the S8-S11 results is UNKNOWN but at most 2 of ~29,000 usable stock-days. Data left as received from Angel One; nothing edited or filled. HYUNDAI (from 2024-10-22) and JIOFIN (from 2023-08-21) have short histories because they listed then.
+
+## S12 (60 stocks) and S13 (deep analysis) REJECTED (2026-12-22)
+S12: 0 of 37 variants pass; the gap-fade profit did not carry over to 40 new stocks. S13: best new rule +19,970 (2021-23), +1,664 (2024), -12,463 (2025-26 test). New data asset: official NSE ex-dates, dividends, splits/bonuses, results dates and raw prices (scripts/fetch_nse_pr.py, src/data/nse_events.py); results dates are missing in the NSE bulletins for 2022-03..2022-12. Angel prices are only partly split-adjusted (CANBK, HAL, NESTLEIND older history).
+NEEDS HUMAN DECISION: intraday large-cap cash on Rs 50,000 shows no edge that survives costs. Options: (a) multi-day swing holding with official daily data, (b) wait for the remaining stocks, (c) stop.

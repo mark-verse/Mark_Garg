@@ -22,7 +22,7 @@ def parse_purpose(p: str) -> dict:
     if m: out["factor"] *= (int(m[1]) + int(m[2])) / int(m[2])
     m = re.search(r"SPL\w*\s+F\w*M?\s*R[SE]\.?\s*([\d.]+)\s*TO\s*R[SE]\.?\s*([\d.]+)", u)
     if m: out["factor"] *= float(m[1]) / float(m[2])
-    if re.search(r"RIGHT|DEMERG|SCH|SPIN|ARRANG|CAPITAL", u): out["other"] = True
+    if re.search(r"RIGHT|RGHT|DEMERG|SCH|SPIN|ARRANG|CAPITAL", u): out["other"] = True
     if "DIV" in u:
         a = [float(x) for x in re.findall(r"R[SE]\s*\.?\s*-?\s*(\d+(?:\.\d+)?)", u)] if out["factor"] == 1.0 else []
         out["div"] = sum(a) if a else None

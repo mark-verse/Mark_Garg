@@ -1,0 +1,10 @@
+gap2 trades 1415
+  order Rs      0-  5000: n= 103 gross=     550 costs=   1268 net=    -718 cost= 85.8bp gross= 37.2bp
+  order Rs   5000- 15000: n= 252 gross=    -213 costs=   7313 net=   -7526 cost= 27.1bp gross= -0.8bp
+  order Rs  15000- 30000: n= 676 gross=   50676 costs=  36282 net=   14394 cost= 23.9bp gross= 33.3bp
+  order Rs  30000- 50000: n= 384 gross=   16049 costs=  23340 net=   -7291 cost= 15.9bp gross= 10.9bp
+orb trades 962
+  order Rs      0-  5000: n= 236 gross=     -68 costs=   2870 net=   -2937 cost=120.0bp gross= -2.8bp
+  order Rs   5000- 15000: n=  17 gross=    -336 costs=    343 net=    -679 cost= 27.1bp gross=-26.5bp
+  order Rs  15000- 30000: n=   3 gross=    1391 costs=    170 net=    1221 cost= 21.9bp gross=179.0bp
+  order Rs  30000- 50000: n= 706 gross=  -12958 costs=  45600 net=  -58557 cost= 13.2bp gross= -3.7bp

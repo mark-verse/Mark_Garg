@@ -1,0 +1,11 @@
+== fresh ('2021-01-01', '2026-12-18') stocks=6 signals=68 on 56 days
+  A standard                         n=  52 gross=   11358 costs=   3159 net=    8199 PF=1.70 win=50% avgW=765 avgL=-450 DD=6.9% netbp=41.2
+  B flat Rs 20                       n=  52 gross=   11358 costs=   3161 net=    8198 PF=1.70 win=50% avgW=765 avgL=-450 DD=6.9% netbp=41.2
+  2x costs                           n=  52 gross=   11358 costs=   6319 net=    5040 PF=1.38 win=46% avgW=764 avgL=-475 DD=8.4% netbp=25.3
+  report: 0.03% brokerage            n=  52 gross=   11358 costs=   2113 net=    9245 PF=1.83 win=50% avgW=785 avgL=-429 DD=6.5% netbp=46.4
+  report: up to 2x cash              n=  52 gross=   12026 costs=   3249 net=    8777 PF=1.70 win=50% avgW=822 avgL=-484 DD=6.9% netbp=39.1
+  report: slippage 0.10%             n=  52 gross=    9143 costs=   3159 net=    5984 PF=1.48 win=48% avgW=741 avgL=-464 DD=7.9% netbp=30.0
+  by year: {'2021': (7, -629), '2022': (8, 3690), '2023': (8, -1449), '2024': (9, 4104), '2025': (4, 1461), '2026': (16, 1022)} | long/short: [-1599, 9798] | exits: {'stop': 21, 'time': 31}
+  top stocks: [('PNB', 6269), ('SBIN', 809), ('POWERINDIA', 518), ('BOSCHLTD', 357)] | net without 5 best trades: -4666
+  coin-flip direction control: p=0.014, average random net=-1606
+  GATES: {'A': True, 'B': True, 'x2': True, 'p': True}

@@ -330,3 +330,13 @@ Rule BIGMOVE: at the open of the 10:15 bar, z = (price / official adjusted previ
 Loss-reduction design: few, full-size trades instead of many small ones. Risk per trade <= Rs 500; qty = min(500/stop distance, cash/slots); orders below Rs 15,000 are skipped (brokerage too large a share).
 Variants (4, no others): stop {0.5, 1.0} x ATR14, slots {1, 2}. Selection on 2021-2023: best case-A net after costs. Then ONE look at 2024 for that variant. Continue only if 2024 case-A net > 0. Then ONE look at TEST 2025-01-01..2026-12-18, and at the stocks never used in any run ("fresh": finished stocks outside the 60 and later downloads), all years.
 Final gates (TEST): case A and case B net > 0, PF >= 1.3, max DD <= 8%, 2x-cost net > 0, random-entry p <= 0.05 (same stock, day, side and stop size, random entry 09:35-14:40, 1,000 draws). Even a PASS only earns >= 20 forward paper trades. Report-only: notional up to 2x cash (intraday margin about 40% of capital, inside the 50% rule), 0.03% brokerage, slippage 0.10%.
+
+### S13 TRAIN 2021-2023 + AMENDMENT 1 (before 2024 was opened). File: backtests/results/s13_train_20261222.txt
+Case A net: s0.5_k1 +19,970 PF 1.25 DD 11.3% (n=340) | s0.5_k2 +7,834 | s1.0_k1 +1,814 | s1.0_k2 -4,387. SELECTED s0.5_k1. Weak points: 2x-cost net -1,078; slippage 0.10% leaves +3,050; net without the 5 best trades +6,788.
+Amendment 1: the registered random-entry-time control is INVALID for this rule: entries drawn before 10:15 already use the direction known only at 10:15 (hindsight; average random net +14,629, p=0.233). Replaced by a coin-flip DIRECTION at the same minute, same stock-days and stops; gate p <= 0.05 unchanged.
+
+### S13 RESULT (2026-12-22): REJECTED. TEST 2025-2026 is now SPENT for this rule. Files: s13_2024_20261222.txt, s13_test_20261222.txt, s13_fresh_20261222.txt
+2024 (one look): case A +1,664 PF 1.05 DD 13% (n=131), continued per the written rule. TEST (one look): case A -12,463 PF 0.80 DD 30.8% (n=262; gross only +3,929 vs costs 16,392), B -12,464, 2x -28,855, coin-flip p=0.066. All gates fail.
+Fresh stocks (6 only, incl. 4 with short histories): +8,199 PF 1.70, n=52, but PNB alone is +6,269 and net without the 5 best trades is -4,666: too few trades, not evidence. No re-tuning on the spent window.
+Decay of gross edge per trade: 2021-23 Rs 121, 2024 Rs 74, 2025-26 Rs 15, against a cost of Rs 61-63 per trade.
+### ORDER-SIZE DIAGNOSTIC (TRAIN, 60 stocks; order_size_cost_20261222.txt): costs take 86-120 bp on orders under Rs 5,000, 27 bp at 5-15k, 22-24 bp at 15-30k, 13-16 bp at 30-50k. Gap 2%: the 355 orders under Rs 15,000 lost 8,244 net. ORB: 253 such orders lost 3,616. Rule adopted for future backtests: no order under Rs 15,000. It reduces losses; it does not create an edge.
