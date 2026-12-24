@@ -115,3 +115,8 @@ NEEDS HUMAN DECISION: none for the trial. If it is ever real money: the size tha
 S22: 184 buys of joining stocks 2015-2026, +0.04% a trade after costs; 2022-2026 -1.50%, behind the Nifty in 4 of 5 years. The effect is gone, as the pass rule warned.
 AI shadow: `strategies/AI_SHADOW_RULES.md`. Every paper signal gets go/no-go and a confidence for each candidate, before the next open; it never changes a trade. After the evening run: `python -m src.research.ai_shadow todo`, `log`, `score`. Verdict once, at 60 scored names from 12 signals.
 NEEDS HUMAN DECISION: none.
+
+## Paper trial, 2026-12-24: the first evening run was a day late
+The scheduled run of 2026-12-23 fired but reached the session only on 2026-12-24 at 20:41 IST. The first decision was therefore not written down before the open: the fill (6 KALYANKJIL at 718.42) comes from replaying the locked rules on the lists dated 23 December, and is marked LATE. Ranking of that evening, recomputed on 24 December: KALYANKJIL, LAURUSLABS, ETERNAL, COFORGE, PAYTM, GLENMARK.
+AI shadow: this signal was never rated (six names). It is not filled in later. The score program cannot show it as MISSED because no decision row exists, so it is recorded here.
+NEEDS HUMAN DECISION: add a second run early in the morning as a safety net, so that a late evening run is still caught before 09:15.
