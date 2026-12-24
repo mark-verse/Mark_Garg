@@ -61,6 +61,10 @@ def test_idle_cash_earns_nothing_until_the_liquid_fund_exists():
     assert S.core(DAYS, np.ones(6), np.ones(6), L, 9, (1, 0), 0.0)["net"] == 0
 
 
+def test_core_works_when_the_liquid_fund_has_no_price_in_the_whole_window():
+    r = S.core(DAYS, np.array([100, 50, 100, 100, 100, 100.0]), np.ones(6), np.full(6, np.nan), 6, (1, 0), .5); assert np.isfinite(r["eq"]).all() and r["drop"] == pytest.approx(25, abs=.2)
+
+
 def test_core_takes_from_the_liquid_fund_what_the_april_reset_needs():
     N = np.array([100, 50, 50, 50, 50, 50.0]); r = S.core(DAYS, N, np.ones(6), np.ones(6), 0, (1, 0), .5); w = r["weights"]["2020-04-01"]
     assert w[0] == pytest.approx(.5, abs=.003) and w[2] == pytest.approx(.5, abs=.005)

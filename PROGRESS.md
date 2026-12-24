@@ -120,3 +120,13 @@ NEEDS HUMAN DECISION: none.
 The scheduled run of 2026-12-23 fired but reached the session only on 2026-12-24 at 20:41 IST. The first decision was therefore not written down before the open: the fill (6 KALYANKJIL at 718.42) comes from replaying the locked rules on the lists dated 23 December, and is marked LATE. Ranking of that evening, recomputed on 24 December: KALYANKJIL, LAURUSLABS, ETERNAL, COFORGE, PAYTM, GLENMARK.
 AI shadow: this signal was never rated (six names). It is not filled in later. The score program cannot show it as MISSED because no decision row exists, so it is recorded here.
 NEEDS HUMAN DECISION: add a second run early in the morning as a safety net, so that a late evening run is still caught before 09:15.
+
+## S23, ideas from 11 broker guides (2026-12-25): one of the three ideas with a pass rule passes
+Read completely; most of it (open interest, option chain, scalping, option spreads) was already tested here and dropped. New and tested on NSE prices, rules pushed before the run:
+- PASS: the Rs 35,000 the trial leaves idle, in a growth-type liquid ETF (LIQUIDCASE): 1,635 in the last 252 sessions after costs, 1,125 after 31.2% tax, deepest fall 0.01%. Limit orders only: in 2024-25 it often opened 0.5% to 4.5% too high.
+- FAIL: a momentum index fund instead of three stocks; a Nifty core, the guides' 75/15/10 mix and a half Nifty/half gold mix under the 8% limit.
+- Tax, never counted before: about 9% of the strategy's profit, nothing for the Nifty fund. After tax 0 of 21 runs beat the fund in 2011-2021 and 17 of 21 in 2022-2026. The trial's bar is unchanged.
+- The worst fall stayed within Rs 4,000 in 0 of 42 runs: at its present size the trial cannot become real money under the 8% limit.
+- A GTT stop at Angel One would have failed on 17 of 979 stops.
+- Arithmetic from the savings guide: Rs 1,000 saved a month adds Rs 12,000 a year; the locked rules averaged Rs 2,578 a year after tax in 2022-2026.
+NEEDS HUMAN DECISION: show the idle Rs 35,000 in LIQUIDCASE as a second paper account beside the locked trial, with an after-tax line. It is a holding without a stop-loss, so PROMPT.md section 6 needs the human's exception. Nothing is started.

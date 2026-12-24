@@ -1,0 +1,38 @@
+A 2011-2021 strategy, 21 runs: before tax 29037, tax 2741, after tax 26296 (worst 20149, best 31876), average worst fall Rs 9577
+  Nifty fund on Rs 15,000, dividends in: after costs 32584, tax 0, worst fall Rs 12109 | runs above it: before tax 3/21, after tax 0/21
+  added after the first run: runs whose worst fall stayed within Rs 4,000 (the 8% limit) 0/21; after tax a year 2392
+  trades held over 12 months: 51 of 3066, with 21% of all winnings
+A 2022-2026 strategy, 21 runs: before tax 14000, tax 1226, after tax 12774 (worst 6822, best 20455), average worst fall Rs 10217
+  Nifty fund on Rs 15,000, dividends in: after costs 8113, tax 0, worst fall Rs 3508 | runs above it: before tax 17/21, after tax 17/21
+  added after the first run: runs whose worst fall stayed within Rs 4,000 (the 8% limit) 0/21; after tax a year 2578
+  trades held over 12 months: 18 of 1672, with 23% of all winnings
+B growth-type liquid funds, Rs crore traded a day: {'LIQUIDCASE': 255.3, 'LIQUID1': 93.5, 'LIQUIDADD': 60.5, 'LIQUIDPLUS': 39.2, 'LIQUIDBETF': 28.8, 'CASHIETF': 23.4, 'SBILIQETF': 14.2, 'LIQGRWBEES': 7.3, 'GROWWLIQID': 3.4, 'AONELIQUID': 3.2, 'ELIQUID': 2.7, 'HDFCLIQUID': 2.5, 'LIQUIDSHRI': 0.6} -> LIQUIDCASE
+  LIQUIDCASE 2024-01-24..2026-12-18 (2.90 years): 5.65% a year before charges, last 252 sessions 5.14% | Rs 35,000 over the whole time: 5888 after costs; after tax at 0 / 5.2 / 20.8 / 31.2%: [5888, 5582, 4664, 4051]
+  469 stretches of 252 sessions, after costs: worst 498, best 3183, latest 1635 (after 31.2% tax 1125) | deepest fall below the highest close 0.010%, days with a lower close 1%
+  added after the first run, not part of the rule: opened more than 0.5% above the last close on 150 of 719 days {'2024': 70, '2025': 80, '2026': 0}, highest +4.5%; bought at a closing price instead of the open: worst 1596, best 2120, latest 1638
+  PASS RULE {'every 252 sessions above 0': True, 'never more than 0.5% below its highest close': True, 'above 0 after 31.2% tax': True} -> PASS
+  data check 2024-11-21..2026-12-18: fund 11.42%, Nifty 1D Rate Index 12.03%
+C momentum fund 2022-09-01..2026-12-18 on Rs 15,000: after costs 8529, tax 0, worst fall Rs 9341
+C Nifty fund    2022-09-01..2026-12-18 on Rs 15,000: after costs 7671, tax 0, worst fall Rs 3441
+C M126_10, 21 runs: before tax 15872, after tax 14371 (worst 8996, best 19264), average worst fall Rs 9193 | runs above the momentum fund 21/21, above the Nifty fund 21/21
+  PASS RULE {'above the Nifty fund': True, 'above M126_10': False, 'smaller worst fall than M126_10': False} -> FAIL
+  by year, momentum fund {'2022': '-1.5%', '2023': '+40.4%', '2024': '+20.5%', '2025': '-5.0%', '2026': '-1.6%'} | Nifty fund {'2022': '+3.2%', '2023': '+21.0%', '2024': '+10.4%', '2025': '+11.7%', '2026': '-0.4%'}
+  data check, closes 2022-11-01..2026-12-18, % a year: {'ICICIMOM30': 10.7, 'HDFCMOMENT': 11.0, 'MOMOMENTUM': 10.6, 'MOMENTUM': 10.9, 'NIFTYBEES': 10.1}
+D cash fund from 2024-01-24, idle before | to beat in 2022-2026 after costs and tax: M126_10 with the rest idle 12774, everything in cash 5800
+  NIFTY only     2011-2021 worst fall % by share 10..100%: [3.9, 7.7, 11.5, 15.2, 18.8, 22.4, 26.0, 29.5, 32.9, 36.3]
+    share 20% 2011-2021: after costs 16168, tax 0, after tax 16168; worst fall 7.7% (Rs 4570, low 2020-03-23); M126_10 after tax 26296
+    share 20% 2022-2026: after costs 11942, tax 2192, after tax 9750; worst fall 3.3% (Rs 1639, low 2022-06-17); M126_10 after tax 12774
+    profit per rupee of worst fall: 3.54 5.95
+  PASS RULE {'fall at most 8% in 2022-2026': True, 'above M126_10 with the rest idle': False, 'above everything in cash': True} -> FAIL
+  GUIDE 75/15/10 2011-2021 worst fall % by share 10..100%: [2.9, 5.7, 8.5, 11.3, 14.0, 16.6, 19.2, 21.8, 24.3, 26.8]
+    share 20% 2011-2021: after costs 13080, tax 153, after tax 12927; worst fall 5.7% (Rs 3319, low 2020-03-23); M126_10 after tax 26296
+    share 20% 2022-2026: after costs 12543, tax 2480, after tax 10063; worst fall 2.5% (Rs 1526, low 2026-03-23); M126_10 after tax 12774
+    profit per rupee of worst fall: 3.9 6.59
+  PASS RULE {'fall at most 8% in 2022-2026': True, 'above M126_10 with the rest idle': False, 'above everything in cash': True, 'more profit per rupee of fall than NIFTY only, 2011-2021': True, 'same, 2022-2026': True} -> FAIL
+  HALF 50/50     2011-2021 worst fall % by share 10..100%: [2.3, 4.5, 6.7, 8.7, 10.7, 12.7, 14.5, 16.3, 18.0, 19.7]
+    share 30% 2011-2021: after costs 19658, tax 882, after tax 18776; worst fall 6.7% (Rs 4208, low 2020-03-23); M126_10 after tax 26296
+    share 30% 2022-2026: after costs 19486, tax 3254, after tax 16232; worst fall 7.1% (Rs 5081, low 2026-03-23); M126_10 after tax 12774
+    profit per rupee of worst fall: 4.46 3.19
+  PASS RULE {'fall at most 8% in 2022-2026': True, 'above M126_10 with the rest idle': True, 'above everything in cash': True, 'more profit per rupee of fall than NIFTY only, 2011-2021': True, 'same, 2022-2026': False} -> FAIL
+E 2011-2021: 1902 stops in 21 runs, 644 different ones: filled at once 608, filled later that day 26, FAILED 10 (1.6%) | after a failure, selling at the next open instead of that open changes the result by Rs -187 on average, worst -446
+E 2022-2026: 961 stops in 21 runs, 335 different ones: filled at once 315, filled later that day 13, FAILED 7 (2.1%) | after a failure, selling at the next open instead of that open changes the result by Rs -105 on average, worst -356

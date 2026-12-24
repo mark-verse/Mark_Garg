@@ -101,6 +101,7 @@ def part_a():
         X = load(w); f = hold("NIFTYBEES", X["D"][0], X["D"][-1]); b = [x["net"] for x in X["runs"]]; a = [after(x) for x in X["runs"]]; n = [t for x in X["runs"] for t in x["trades"]]; lt = [t for t in n if longterm(t["a"], t["b"])]
         print(f"A {w} strategy, 21 runs: before tax {np.mean(b):.0f}, tax {np.mean(b) - np.mean(a):.0f}, after tax {np.mean(a):.0f} (worst {min(a):.0f}, best {max(a):.0f}), average worst fall Rs {np.mean([x['drop'] for x in X['runs']]):.0f}")
         print(f"  Nifty fund on Rs 15,000, dividends in: after costs {f['net']:.0f}, tax {f['tax']:.0f}, worst fall Rs {f['drop']:.0f} | runs above it: before tax {sum(x > f['net'] for x in b)}/21, after tax {sum(x > f['after'] for x in a)}/21")
+        print(f"  added after the first run: runs whose worst fall stayed within Rs 4,000 (the 8% limit) {sum(x['drop'] <= 4000 for x in X['runs'])}/21; after tax a year {np.mean(a) / span(X['D'][0], X['D'][-1]):.0f}")
         print(f"  trades held over 12 months: {len(lt)} of {len(n)}, with {sum(t['gain'] for t in lt if t['gain'] > 0) / sum(t['gain'] for t in n if t['gain'] > 0):.0%} of all winnings")
 
 
@@ -112,10 +113,12 @@ def parking():
 
 def part_b():
     s, c = parking(); D, O, C = series(s); n = sum(d <= END for d in D); D, O, C = D[:n], O[:n], C[:n]; print("B growth-type liquid funds, Rs crore traded a day:", {k: round(v / 1e7, 1) for k, v in sorted(c.items(), key=lambda a: -a[1])}, "->", s)
-    def net(i, j): x = 35_000 * C[j] / (O[i] * (1 + SLIP)) * (1 - SLIP); return x - 35_000 - charge(35_000, 0, "cash") - charge(0, x, "cash")
+    def net(i, j, X=O): x = 35_000 * C[j] / (X[i] * (1 + SLIP)) * (1 - SLIP); return x - 35_000 - charge(35_000, 0, "cash") - charge(0, x, "cash")
     w = [net(i, i + 251) for i in range(n - 251)]; fall = 1 - C / np.maximum.accumulate(C); full = net(0, n - 1); y = span(D[0], D[-1])
     print(f"  {s} {D[0]}..{D[-1]} ({y:.2f} years): {(C[-1] / C[0]) ** (1 / y) - 1:.2%} a year before charges, last 252 sessions {C[-1] / C[-253] - 1:.2%} | Rs 35,000 over the whole time: {full:.0f} after costs; after tax at 0 / 5.2 / 20.8 / 31.2%: {[round(full * (1 - t)) for t in (0, .052, .208, .312)]}")
     print(f"  {len(w)} stretches of 252 sessions, after costs: worst {min(w):.0f}, best {max(w):.0f}, latest {w[-1]:.0f} (after 31.2% tax {w[-1] * .688:.0f}) | deepest fall below the highest close {fall.max():.3%}, days with a lower close {np.mean(C[1:] < C[:-1]):.0%}")
+    g = O[1:] / C[:-1] - 1; z = [net(i, i + 251, C) for i in range(n - 251)]; up = [d[:4] for d, x in zip(D[1:], g) if x > .005]
+    print(f"  added after the first run, not part of the rule: opened more than 0.5% above the last close on {len(up)} of {n - 1} days {({y: up.count(y) for y in ('2024', '2025', '2026')})}, highest {g.max():+.1%}; bought at a closing price instead of the open: worst {min(z):.0f}, best {max(z):.0f}, latest {z[-1]:.0f}")
     verdict({"every 252 sessions above 0": min(w) > 0, "never more than 0.5% below its highest close": fall.max() <= .005, "above 0 after 31.2% tax": full * (1 - SLAB) > 0}); q, ix = dict(zip(D, C)), {}
     for f in sorted(glob.glob("data/raw/ind/*.csv")):
         for r in csv.reader(open(f, errors="replace")):
@@ -136,7 +139,7 @@ def part_c():
     print(f"C M126_10, 21 runs: before tax {np.mean([x['net'] for x in X]):.0f}, after tax {np.mean(a):.0f} (worst {min(a):.0f}, best {max(a):.0f}), average worst fall Rs {d:.0f} | runs above the momentum fund {sum(x > m['after'] for x in a)}/21, above the Nifty fund {sum(x > n['after'] for x in a)}/21")
     verdict({"above the Nifty fund": m["after"] > n["after"], "above M126_10": m["after"] > np.mean(a), "smaller worst fall than M126_10": m["drop"] < d})
     print("  by year, momentum fund", by_year("ICICIMOM30", a0), "| Nifty fund", by_year("NIFTYBEES", a0)); Q = {s: dict(zip(*[series(s)[i] for i in (0, 2)])) for s in ("ICICIMOM30", "HDFCMOMENT", "MOMOMENTUM", "MOMENTUM", "NIFTYBEES")}
-    k = sorted(x for x in set.intersection(*map(set, Q.values())) if "2022-11-01" <= x <= END); print(f"  data check, closes {k[0]}..{k[-1]}, % a year:", {s: round(100 * ((v[k[-1]] / v[k[0]]) ** (1 / span(k[0], k[-1])) - 1), 1) for s, v in Q.items()})
+    k = sorted(x for x in set.intersection(*map(set, Q.values())) if "2022-11-01" <= x <= END); print(f"  data check, closes {k[0]}..{k[-1]}, % a year:", {s: round(100 * float((v[k[-1]] / v[k[0]]) ** (1 / span(k[0], k[-1])) - 1), 1) for s, v in Q.items()})
 
 
 def core(D, N, G, L, l0, w, s):
@@ -149,6 +152,7 @@ def core(D, N, G, L, l0, w, s):
         if m > 1: q = (m - charge(m, 0, K[a])) / (X[a][i] * (1 + SLIP)); cash -= m; lots[a].append([q, D[i], m / q])
     def sell(a, i, m):
         nonlocal cash
+        if not lots[a]: return
         q = min(m / X[a][i], sum(u for u, _, _ in lots[a]))
         if q * X[a][i] <= 1: return
         x = q * X[a][i] * (1 - SLIP); x -= charge(0, x, K[a]); cash += x; p = x / q
@@ -177,7 +181,7 @@ def part_d():
     for i in range(1, len(L)): L[i] = L[i - 1] if np.isnan(L[i]) else L[i]      # a day without a trade in the liquid fund keeps its last price
     m = {w: np.mean([after(x) for x in load(w)["runs"]]) for w in ("2011-2021", "2022-2026")}; c = core(*B, (0, 0), 0.0); print(f"D cash fund from {B[0][B[4]]}, idle before | to beat in 2022-2026 after costs and tax: M126_10 with the rest idle {m['2022-2026']:.0f}, everything in cash {c['after']:.0f}")
     for k, w in MIX.items():
-        t = {s: core(*A, w, s / 10) for s in range(1, 11)}; print(f"  {k:14s} 2011-2021 worst fall % by share 10..100%: {[round(x['drop'], 1) for x in t.values()]}"); s = max((s for s, x in t.items() if x["drop"] <= 8), default=0)
+        t = {s: core(*A, w, s / 10) for s in range(1, 11)}; print(f"  {k:14s} 2011-2021 worst fall % by share 10..100%: {[round(float(x['drop']), 1) for x in t.values()]}"); s = max((s for s, x in t.items() if x["drop"] <= 8), default=0)
         if not s: print("   no share stays within 8%"); continue
         a, b = R1[k], R2[k] = t[s], core(*B, w, s / 10)
         for n, x in (("2011-2021", a), ("2022-2026", b)): print(f"    share {s * 10}% {n}: after costs {x['net']:.0f}, tax {x['tax']:.0f}, after tax {x['after']:.0f}; worst fall {x['drop']:.1f}% (Rs {x['rs']:.0f}, low {x['low']}); M126_10 after tax {m[n]:.0f}")
