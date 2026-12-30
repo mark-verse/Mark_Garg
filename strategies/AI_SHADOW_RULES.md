@@ -8,6 +8,10 @@ Written 2026-12-23 (IST), before the first M126_10 decision. The human's wording
 4. What it may look at, the same list every time: the facts printed by `ai_shadow todo` (momentum, last five sessions, swings, distance from the high, value traded, board meetings and corporate actions already announced) and public news up to that evening: results due, fraud, regulator or court trouble, promoter pledges or sales, big order or guidance news.
 5. Deadline: written, committed and pushed before 09:15 on the next session. The program refuses a rating after that; the signal is then listed as missed and never filled in later. A rating is written once and never changed.
 
+## Red-flag search list (added 2026-12-30 IST, before the first rating; 0 names rated until then)
+Taken from the user's `m_daily` report. For every name, search for each of these: statutory auditor resigning; qualified or adverse audit opinion, accounts withdrawn or restated; forensic audit, debarment, suspension or insolvency; results overdue; promoter pledge at 50% or more, or up 10 points; sudden exit of the CEO, CFO or managing director; repeated share issues.
+The reason names what was found, or says "none found in public news". Never "clean" or "clear": not finding something is not proof it is not there.
+
 ## How a rating is scored
 Paper trade with the trial's own numbers: buy at the next open plus 0.10%, whole shares, at most Rs 5,000; stop 10% below; otherwise sold at the open after 21 sessions, less 0.10%; Angel One delivery charges; dividends included; a rights issue or demerger is sold the evening before. A name that cannot be bought at that open is not scored. (In the trial itself a stock can be held longer than 21 sessions; the fixed length makes names comparable.)
 

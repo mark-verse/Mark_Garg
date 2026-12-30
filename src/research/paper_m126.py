@@ -104,10 +104,19 @@ def record(P, first, d=None, now=None, bar=None):
     v = b["equity"][-1]; closed = sum(f[2] == "SELL" for f in new); out = sum(R.cost(p["q"] * p["e"], p["q"] * p["last"] / p["cf"]) + .001 * p["q"] * p["last"] / p["cf"] for p in b["pos"].values()); mine, nifty = v[1] - out - CAP, bar.get(day, FUND) - FUND; vf = f"{d}/verdict.json"
     say.append(f"BAR: strategy {mine:+,.0f} after all costs, Nifty fund with dividends {nifty:+,.0f} on Rs 15,000 (session {len(b['days']) - 1}, {closed} closed trades; judged at {BAR_SESSIONS} sessions and {BAR_TRADES} trades)")
     if bar and len(b["days"]) - 1 >= BAR_SESSIONS and closed >= BAR_TRADES and not os.path.exists(vf):
-        json.dump(dict(evening=day, strategy=round(mine, 2), nifty_fund=round(nifty, 2), result="ABOVE THE BAR" if mine > nifty else "BELOW THE BAR: REJECTED", logged_at=now), open(vf, "w")); say.append(f"VERDICT: {'above the bar; real money is now a question for the human' if mine > nifty else 'below the bar; rejected'}")
+        json.dump(dict(evening=day, strategy=round(mine, 2), nifty_fund=round(nifty, 2), result="ABOVE THE BAR" if mine > nifty else "BELOW THE BAR: REJECTED", logged_at=now), open(vf, "w")); say.append(f"VERDICT: {'above the bar; real money is now a question for the human' if mine > nifty else 'below the bar; rejected'}"); say.append(luck_line(d))
     say.append(f"{v[0]}: value Rs {v[1]:,.0f}, drop from peak Rs {v[3]:,.0f} ({v[4]}%), {len(b['pos'])} open, {sum(f[2] == 'SELL' for f in new)} closed trades")
     if v[4] >= LIMIT * 100: say.append("NOTE: past the 8% limit set for real money. The trial goes on; real money would not.")
     return say
+
+
+def luck_line(d):
+    """Printed beside the verdict (backtests/TRIALS.md S24). It informs the human and changes nothing; a failure here must not stop the evening run."""
+    try:
+        from src.research import luck
+        return luck.line(d)
+    except Exception as e:
+        return f"LUCK CHECK could not be computed ({type(e).__name__}); run python -m src.research.luck paper"
 
 
 def announce(P, d=None):

@@ -545,3 +545,10 @@ PER TRADE: excess = net profit after Angel One costs / money paid, minus the NIF
 MORE THAN LUCK only if ALL hold: (1) average excess above 0; (2) the middle trade's excess above 0; (3) average above 0 without the 3 best trades; (4) average at least 2 standard errors above 0. The standard error treats trades as independent, which is generous, because the three slots overlap.
 ALSO, on the account as the bar measures it: month by month, strategy profit minus the profit of Rs 15,000 in the fund; same "2 standard errors" test. And how many trades would be needed for 2 standard errors at the average and spread seen.
 Reported as well: trades closed as delisted (and the average if each had been a total loss), and what the same trades would have cost at Dhan's delivery charges instead of Angel One's (read from dhan.co/pricing on 2026-12-30; information only, the trial keeps Angel One).
+
+### S24 RESULT (run once, 2026-12-30 IST): the lead over the fund is NOT shown to be more than luck
+Raw output: `backtests/results/s24_luck_20261230.txt`. 0 of 21 runs pass in either window.
+2011-2021: average trade +1.65% against the fund, middle -7.91%, without the best 3 -2.22%, 0.58 standard errors (2 needed); about 1,620 trades would be needed, at 13 a year. On the account: Rs -28 a month against the fund.
+2022-2026: +2.56%, -5.92%, -1.51%, 0.81 standard errors; about 429 trades needed, at 16 a year. On the account: Rs +98 a month, 0.49 standard errors.
+So the trial's verdict at 30 trades cannot tell skill from luck. Part of the failure is how momentum works (many small losses, a few large wins), which the middle-trade and best-3 tests punish; the standard-error test does not, and it fails too.
+No trade was closed as delisted. The same trades at Dhan's charges would have been Rs 281 to 339 a year cheaper.
