@@ -54,3 +54,31 @@ def test_the_verdict_is_followed_by_the_luck_check(tmp_path, monkeypatch):
         say = p.record(R.Panel(cut(z, t + 1)), "D00260", str(tmp_path), "now", bar); v = [i for i, x in enumerate(say) if x.startswith("VERDICT")]
         if v: assert say[v[0] + 1] == "LUCK CHECK here"; return
     raise AssertionError("no verdict")
+
+
+def bulletin(folder, day, rows):
+    """rows: {symbol: (previous close, close)}"""
+    (folder / "pd").mkdir(exist_ok=True)
+    head = "MKT,SERIES,SYMBOL,SECURITY,PREV_CL_PR,OPEN_PRICE,HIGH_PRICE,LOW_PRICE,CLOSE_PRICE\n"
+    (folder / "pd" / f"{day}.txt").write_text(head + "".join(f"N,EQ,{s},x,{a:.2f},{c},{c},{c},{c:.2f}\n" for s, (a, c) in rows.items()))
+
+
+def three_days(folder):
+    for day, n in (("2026-12-01", 0), ("2026-12-02", 1), ("2026-12-03", 2)):
+        bulletin(folder, day, {f"S{i}": (100 + i + n - 1, 100 + i + n) for i in range(30)})
+
+
+def test_a_complete_run_of_bulletins_has_no_gap(tmp_path):
+    three_days(tmp_path)
+    assert p.gaps(str(tmp_path), "2026-12-01") == []
+
+
+def test_a_skipped_session_is_found_from_the_previous_closes(tmp_path):
+    three_days(tmp_path); (tmp_path / "pd" / "2026-12-02.txt").unlink()
+    assert p.gaps(str(tmp_path), "2026-12-01") == [("2026-12-01", "2026-12-03")]
+
+
+def test_the_evening_run_stops_and_writes_nothing_when_a_session_is_missing(tmp_path, monkeypatch, capsys):
+    (tmp_path / "start.json").write_text('{"first_decision_day": "2026-12-23"}')
+    monkeypatch.setattr(p, "DIR", str(tmp_path)); monkeypatch.setattr(p, "refresh", lambda: []); monkeypatch.setattr(p, "gaps", lambda: [("2026-12-28", "2026-12-30")]); monkeypatch.setattr(p, "record", lambda *a, **k: pytest.fail("must not write"))
+    assert p.main(["evening"]) == 1 and "STOP" in capsys.readouterr().out

@@ -135,4 +135,6 @@ NEEDS HUMAN DECISION: show the idle Rs 35,000 in LIQUIDCASE as a second paper ac
 - Luck test (defined before the run): the momentum rules' lead over the Nifty fund is not shown to be more than luck (0.6 to 0.8 standard errors, 2 needed; 429 to 1,620 trades needed). It now prints beside the trial's verdict; the bar is unchanged.
 - Added: tests that fail on order-placing code or a credential in a file; all tests run with the network blocked; a red-flag search list for the AI shadow rating, before its first use. The evening code blocks any ASM/GSM stage, so m_daily's stage-reading bug cannot occur here.
 - Not taken: fundamentals, pump and mood scores (untested weights, no past data to test them; re-filtering a locked trial is ruled out).
-NEEDS HUMAN DECISION: (1) NSE's terms of use restrict automated collection and storing of its website content; choose how the daily files are collected (by hand, or as now). (2) Who can see this repository.
+- NSE files, decided by the human 2026-12-30: collection stays automatic (they first chose by hand, then asked for automation), knowing NSE's terms of use restrict automated collection and storing. NSE's own MCP server is the sanctioned route but, as used in m_daily, gives prices and corporate actions, not the band or ASM/GSM lists the trial needs.
+- The evening run now stops, writing nothing, if a session is missing between NSE's files (checked from each file's previous closes).
+NEEDS HUMAN DECISION: who can see this repository.

@@ -3,7 +3,7 @@
   python -m src.research.paper_m126 evening            every evening after the NSE bulletin is out
   python -m src.research.paper_m126 check              the frozen files are unchanged
 Each evening the frozen engine is replayed from the first decision day. Rows already written may never change: any difference is reported and nothing is written."""
-import csv, datetime as dt, hashlib, json, os, sys
+import csv, datetime as dt, glob, hashlib, json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from src.core.clock import ist_now
@@ -147,6 +147,20 @@ def refresh():
     return bad
 
 
+def gaps(root="data/raw/nse_pr", since=FROM):
+    """Sessions missing between the downloaded files, as (day before, day after). Each day's file states every stock's previous close, so it must match the file before it; this needs no holiday calendar."""
+    last, day0, out = None, None, []
+    for f in sorted(glob.glob(f"{root}/pd/*.txt")):
+        day = os.path.basename(f)[:10]
+        if day < since: continue
+        now = {r[2].strip(): (r[4].strip(), r[8].strip()) for r in csv.reader(open(f, errors="replace")) if len(r) > 8 and r[1].strip() == "EQ"}
+        if last is not None:
+            both = [s for s in now if s in last and now[s][0] and last[s][1]]
+            if sum(abs(float(now[s][0]) - float(last[s][1])) < .005 for s in both) < .9 * max(len(both), 1): out.append((day0, day))
+        last, day0 = now, day
+    return out
+
+
 def listed(day):
     f = f"{watchlists.OUT}/{day}.csv"
     if not os.path.exists(f): return False
@@ -163,7 +177,9 @@ def main(a):
         os.makedirs(DIR, exist_ok=True); json.dump(dict(first_decision_day=a[1], logged_at=now.isoformat(timespec="seconds"), rules=digest()), open(sf, "w"), indent=1); print("trial starts with the close of", a[1]); return 0
     if a[:1] != ["evening"]: print(__doc__); return 2
     if not os.path.exists(sf): print("NOT STARTED: waiting for the human's go-ahead"); return 0
-    bad = refresh(); P = R.Panel(np.load(PANEL))
+    bad = refresh(); holes = gaps()
+    if holes: print("STOP: a trading session is missing from NSE's files (between " + ", ".join(f"{a} and {b}" for a, b in holes) + "); nothing was decided or written. Run again later."); return 1
+    P = R.Panel(np.load(PANEL))
     if not listed(P.D[-1]): print(f"STOP: NSE's ASM/GSM and band lists for {P.D[-1]} are not available; nothing was decided or written. Run again later."); return 1
     P.U &= ~watch.blocked(P); first = json.load(open(sf))["first_decision_day"]; ann = announce(P); say = record(P, first, bar=fund([x for x in P.D if x >= first], first)); print("\n".join(say))
     if say[0][:3] not in ("NOT", "MIS"):
